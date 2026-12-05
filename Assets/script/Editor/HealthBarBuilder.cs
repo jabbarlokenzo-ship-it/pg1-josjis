@@ -23,6 +23,9 @@ namespace RFCatacombs.Editor
     public static class HealthBarBuilder
     {
         private const string HealthBarTexturePath = "Assets/asset/UI/HealthBar.png";
+        private const string GameOverImagePath = "Assets/asset/UI/GameOver_YouDied.jpg";
+        private const string RetryButtonAssetPath = "Assets/asset/UI/Btn_Retry.png";
+        private const string MainMenuButtonAssetPath = "Assets/asset/UI/Btn_MainMenu.png";
         private const string PlayerPrefabPath = "Assets/asset/Characters/Swordsman/Prefabs/Player_Swordsman.prefab";
         private const string SpikePrefabPath = "Assets/asset/RF_Catacombs/Prefabs/Spike.prefab";
         private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
@@ -61,7 +64,13 @@ namespace RFCatacombs.Editor
                 return false;
 
             string sceneText = File.ReadAllText(GameplayScenePath);
-            if (!sceneText.Contains("Gameplay_HUD") || !sceneText.Contains("HealthBarImage"))
+            if (!sceneText.Contains("Gameplay_HUD")
+                || !sceneText.Contains("HealthBarImage")
+                || !sceneText.Contains("GameOverCard")
+                || !sceneText.Contains("GameOverBannerImage")
+                || !HasAssetInScene(sceneText, GameOverImagePath)
+                || !HasAssetInScene(sceneText, RetryButtonAssetPath)
+                || !HasAssetInScene(sceneText, MainMenuButtonAssetPath))
                 return true;
 
             if (File.Exists(PlayerPrefabPath))
@@ -79,6 +88,14 @@ namespace RFCatacombs.Editor
             }
 
             return false;
+        }
+
+        private static bool HasAssetInScene(string sceneText, string assetPath)
+        {
+            if (!File.Exists(assetPath))
+                return true;
+            string guid = AssetDatabase.AssetPathToGUID(assetPath);
+            return !string.IsNullOrEmpty(guid) && sceneText.Contains(guid);
         }
 
         [MenuItem("Tools/RF Catacombs/Add Health Bar & Trap System to Gameplay")]
@@ -115,6 +132,9 @@ namespace RFCatacombs.Editor
             }
 
             Sprite[] orderedSprites = SliceHealthBarSprites();
+            Sprite gameOverSprite = ConfigureSlicedUISprite(GameOverImagePath, "GameOver_YouDied_Compact", new Rect(28f, 46f, 180f, 74f));
+            Sprite retryBtnSprite = ConfigureSlicedUISprite(RetryButtonAssetPath, "Btn_Retry_Tight", new Rect(1f, 27f, 448f, 134f));
+            Sprite mainMenuBtnSprite = ConfigureSlicedUISprite(MainMenuButtonAssetPath, "Btn_MainMenu_Tight", new Rect(1f, 27f, 448f, 134f));
             EnsurePlayerHealthOnPrefab();
             EnsureTrapHazardOnSpikePrefab();
 
@@ -160,7 +180,7 @@ namespace RFCatacombs.Editor
                 eventSysGo.AddComponent<InputSystemUIInputModule>();
             }
 
-            CreateOrReplaceGameplayHud(orderedSprites, playerHealth);
+            CreateOrReplaceGameplayHud(orderedSprites, gameOverSprite, retryBtnSprite, mainMenuBtnSprite, playerHealth);
 
             EditorSceneManager.MarkSceneDirty(gameplayScene);
             EditorSceneManager.SaveScene(gameplayScene, GameplayScenePath);
@@ -245,6 +265,53 @@ namespace RFCatacombs.Editor
             return ordered;
         }
 
+        private static Sprite ConfigureSlicedUISprite(string assetPath, string spriteName, Rect cropRect)
+        {
+            if (!File.Exists(assetPath))
+                return null;
+
+            var importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+            if (importer == null)
+                return null;
+
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Multiple;
+            importer.filterMode = FilterMode.Bilinear;
+            importer.textureCompression = TextureImporterCompression.CompressedHQ;
+            importer.mipmapEnabled = false;
+            importer.wrapMode = TextureWrapMode.Clamp;
+            importer.SaveAndReimport();
+
+            var factory = new SpriteDataProviderFactories();
+            factory.Init();
+            var dataProvider = factory.GetSpriteEditorDataProviderFromObject(importer);
+            dataProvider.InitSpriteEditorDataProvider();
+
+            var spriteRect = new SpriteRect
+            {
+                name = spriteName,
+                rect = cropRect,
+                alignment = SpriteAlignment.Center,
+                pivot = new Vector2(0.5f, 0.5f),
+                spriteID = GUID.Generate()
+            };
+            dataProvider.SetSpriteRects(new[] { spriteRect });
+
+            var nameFileId = dataProvider.GetDataProvider<ISpriteNameFileIdDataProvider>();
+            if (nameFileId != null)
+                nameFileId.SetNameFileIdPairs(new[] { new SpriteNameFileIdPair(spriteRect.name, spriteRect.spriteID) });
+
+            dataProvider.Apply();
+            importer.SaveAndReimport();
+
+            foreach (var obj in AssetDatabase.LoadAllAssetsAtPath(assetPath))
+            {
+                if (obj is Sprite spr && spr.name == spriteName)
+                    return spr;
+            }
+            return AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+        }
+
         private static void EnsurePlayerHealthOnPrefab()
         {
             if (!File.Exists(PlayerPrefabPath))
@@ -271,7 +338,12 @@ namespace RFCatacombs.Editor
             PrefabUtility.UnloadPrefabContents(root);
         }
 
-        private static void CreateOrReplaceGameplayHud(Sprite[] orderedSprites, PlayerHealth playerHealth)
+        private static void CreateOrReplaceGameplayHud(
+            Sprite[] orderedSprites,
+            Sprite gameOverSprite,
+            Sprite retryBtnSprite,
+            Sprite mainMenuBtnSprite,
+            PlayerHealth playerHealth)
         {
             var existingHud = GameObject.Find("Gameplay_HUD");
             if (existingHud != null)
@@ -352,11 +424,11 @@ namespace RFCatacombs.Editor
             hpText.raycastTarget = false;
             AddTextOutlineAndShadow(hpTextGo);
 
-            // 3. Game Over Overlay Panel (hidden until player health reaches 0)
+            // 3. Compact Centered Game Over Overlay Panel (hidden until player health reaches 0)
             var gameOverGo = CreateUIObject("GameOverPanel", canvasGo.transform);
             StretchFull(gameOverGo);
             var gameOverBackdrop = gameOverGo.AddComponent<Image>();
-            gameOverBackdrop.color = new Color(0.03f, 0.02f, 0.04f, 0.82f);
+            gameOverBackdrop.color = new Color(0f, 0f, 0f, 0.55f);
 
             var cardGo = CreateUIObject("GameOverCard", gameOverGo.transform);
             var cardRt = cardGo.GetComponent<RectTransform>();
@@ -364,52 +436,51 @@ namespace RFCatacombs.Editor
             cardRt.anchorMax = new Vector2(0.5f, 0.5f);
             cardRt.pivot = new Vector2(0.5f, 0.5f);
             cardRt.anchoredPosition = Vector2.zero;
-            cardRt.sizeDelta = new Vector2(480f, 300f);
+            cardRt.sizeDelta = new Vector2(420f, 320f);
 
             var cardImg = cardGo.AddComponent<Image>();
-            cardImg.color = new Color(0.09f, 0.07f, 0.12f, 0.96f);
+            cardImg.color = new Color(0f, 0f, 0f, 0.96f);
             var cardOutline = cardGo.AddComponent<Outline>();
-            cardOutline.effectColor = new Color(0.75f, 0.22f, 0.22f, 0.9f);
-            cardOutline.effectDistance = new Vector2(2.5f, -2.5f);
+            cardOutline.effectColor = new Color(0.58f, 0.14f, 0.14f, 0.90f);
+            cardOutline.effectDistance = new Vector2(2f, -2f);
 
-            var titleGo = CreateUIObject("GameOverTitle", cardGo.transform);
-            var titleRt = titleGo.GetComponent<RectTransform>();
-            titleRt.anchorMin = new Vector2(0f, 1f);
-            titleRt.anchorMax = new Vector2(1f, 1f);
-            titleRt.pivot = new Vector2(0.5f, 1f);
-            titleRt.anchoredPosition = new Vector2(0f, -28f);
-            titleRt.sizeDelta = new Vector2(-40f, 60f);
+            var bannerImgGo = CreateUIObject("GameOverBannerImage", cardGo.transform);
+            var bannerRt = bannerImgGo.GetComponent<RectTransform>();
+            bannerRt.anchorMin = new Vector2(0.5f, 1f);
+            bannerRt.anchorMax = new Vector2(0.5f, 1f);
+            bannerRt.pivot = new Vector2(0.5f, 1f);
+            bannerRt.anchoredPosition = new Vector2(0f, -14f);
+            bannerRt.sizeDelta = new Vector2(340f, 112f);
 
-            var titleTxt = titleGo.AddComponent<Text>();
-            titleTxt.font = uiFont;
-            titleTxt.text = "YOU DIED";
-            titleTxt.fontSize = 46;
-            titleTxt.fontStyle = FontStyle.Bold;
-            titleTxt.color = new Color(0.95f, 0.26f, 0.26f, 1f);
-            titleTxt.alignment = TextAnchor.MiddleCenter;
-            titleTxt.raycastTarget = false;
-            AddTextOutlineAndShadow(titleGo);
+            if (gameOverSprite != null)
+            {
+                var bannerImg = bannerImgGo.AddComponent<Image>();
+                bannerImg.sprite = gameOverSprite;
+                bannerImg.preserveAspect = true;
+                bannerImg.color = Color.white;
+                bannerImg.raycastTarget = false;
+            }
+            else
+            {
+                var fallbackTxt = bannerImgGo.AddComponent<Text>();
+                fallbackTxt.font = uiFont;
+                fallbackTxt.text = "YOU DIED";
+                fallbackTxt.fontSize = 46;
+                fallbackTxt.fontStyle = FontStyle.Bold;
+                fallbackTxt.color = new Color(0.62f, 0.08f, 0.08f, 1f);
+                fallbackTxt.alignment = TextAnchor.MiddleCenter;
+                fallbackTxt.raycastTarget = false;
+                AddTextOutlineAndShadow(bannerImgGo);
+            }
 
-            var subGo = CreateUIObject("GameOverSubtitle", cardGo.transform);
-            var subRt = subGo.GetComponent<RectTransform>();
-            subRt.anchorMin = new Vector2(0f, 1f);
-            subRt.anchorMax = new Vector2(1f, 1f);
-            subRt.pivot = new Vector2(0.5f, 1f);
-            subRt.anchoredPosition = new Vector2(0f, -92f);
-            subRt.sizeDelta = new Vector2(-48f, 36f);
-
-            var subTxt = subGo.AddComponent<Text>();
-            subTxt.font = uiFont;
-            subTxt.text = "Fell to the catacomb traps";
-            subTxt.fontSize = 20;
-            subTxt.color = new Color(0.84f, 0.80f, 0.76f, 1f);
-            subTxt.alignment = TextAnchor.MiddleCenter;
-            subTxt.raycastTarget = false;
-
-            var retryBtn = CreateActionButton("RetryButton", cardGo.transform, uiFont, "RETRY",
-                new Vector2(0f, -34f), new Color(0.45f, 0.14f, 0.14f, 1f), new Color(0.88f, 0.68f, 0.34f, 1f));
-            var menuBtn = CreateActionButton("MainMenuButton", cardGo.transform, uiFont, "MAIN MENU",
-                new Vector2(0f, -104f), new Color(0.16f, 0.14f, 0.22f, 1f), new Color(0.62f, 0.52f, 0.32f, 1f));
+            var retryBtn = retryBtnSprite != null
+                ? CreateSpriteActionButton("RetryButton", cardGo.transform, retryBtnSprite, new Vector2(0f, -22f), new Vector2(250f, 75f))
+                : CreateActionButton("RetryButton", cardGo.transform, uiFont, "RETRY",
+                    new Vector2(0f, -22f), new Color(0.45f, 0.14f, 0.14f, 1f), new Color(0.88f, 0.68f, 0.34f, 1f));
+            var menuBtn = mainMenuBtnSprite != null
+                ? CreateSpriteActionButton("MainMenuButton", cardGo.transform, mainMenuBtnSprite, new Vector2(0f, -106f), new Vector2(250f, 75f))
+                : CreateActionButton("MainMenuButton", cardGo.transform, uiFont, "MAIN MENU",
+                    new Vector2(0f, -106f), new Color(0.16f, 0.14f, 0.22f, 1f), new Color(0.62f, 0.52f, 0.32f, 1f));
 
             gameOverGo.SetActive(false);
 
@@ -451,6 +522,39 @@ namespace RFCatacombs.Editor
             var shadow = go.AddComponent<Shadow>();
             shadow.effectColor = new Color(0f, 0f, 0f, 0.85f);
             shadow.effectDistance = new Vector2(2f, -2f);
+        }
+
+        private static Button CreateSpriteActionButton(
+            string name,
+            Transform parent,
+            Sprite sprite,
+            Vector2 anchoredPos,
+            Vector2 size)
+        {
+            var go = CreateUIObject(name, parent);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = anchoredPos;
+            rt.sizeDelta = size;
+
+            var img = go.AddComponent<Image>();
+            img.sprite = sprite;
+            img.preserveAspect = true;
+            img.color = Color.white;
+
+            var btn = go.AddComponent<Button>();
+            btn.targetGraphic = img;
+            var colors = btn.colors;
+            colors.normalColor = new Color(0.94f, 0.94f, 0.94f, 1f);
+            colors.highlightedColor = Color.white;
+            colors.selectedColor = Color.white;
+            colors.pressedColor = new Color(0.72f, 0.72f, 0.72f, 1f);
+            colors.colorMultiplier = 1f;
+            colors.fadeDuration = 0.08f;
+            btn.colors = colors;
+            return btn;
         }
 
         private static Button CreateActionButton(
