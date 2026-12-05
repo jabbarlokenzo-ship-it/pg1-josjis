@@ -29,6 +29,8 @@ namespace RFCatacombs.Editor
         private const string MainMenuMusicAssetPath = "Assets/asset/Audio/MainMenu_BGM.mp3";
         private const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
         private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
+        private const string Gameplay2ScenePath = "Assets/Scenes/Gameplay2.unity";
+        private const string Gameplay3ScenePath = "Assets/Scenes/Gameplay3.unity";
         private const string SampleScenePath = "Assets/Scenes/SampleScene.unity";
 
         static MainMenuBuilder()
@@ -51,6 +53,30 @@ namespace RFCatacombs.Editor
 
             if (File.Exists(BackgroundAssetPath) && NeedsMainMenuBuild())
                 BuildMainMenu();
+            else if (NeedsBuildSettingsUpdate())
+                RegisterBuildSettingsScenes();
+        }
+
+        private static bool NeedsBuildSettingsUpdate()
+        {
+            string[] required = { MainMenuScenePath, GameplayScenePath, Gameplay2ScenePath, Gameplay3ScenePath };
+            var existing = EditorBuildSettings.scenes;
+            foreach (string path in required)
+            {
+                if (!File.Exists(path)) continue;
+                bool foundEnabled = false;
+                foreach (var s in existing)
+                {
+                    if (s.path == path && s.enabled)
+                    {
+                        foundEnabled = true;
+                        break;
+                    }
+                }
+                if (!foundEnabled)
+                    return true;
+            }
+            return false;
         }
 
         private static bool NeedsMainMenuBuild()
@@ -561,10 +587,12 @@ namespace RFCatacombs.Editor
         private static void RegisterBuildSettingsScenes()
         {
             var scenes = new List<EditorBuildSettingsScene>();
-            if (File.Exists(MainMenuScenePath))
-                scenes.Add(new EditorBuildSettingsScene(MainMenuScenePath, true));
-            if (File.Exists(GameplayScenePath))
-                scenes.Add(new EditorBuildSettingsScene(GameplayScenePath, true));
+            string[] orderedPaths = { MainMenuScenePath, GameplayScenePath, Gameplay2ScenePath, Gameplay3ScenePath };
+            foreach (string path in orderedPaths)
+            {
+                if (File.Exists(path))
+                    scenes.Add(new EditorBuildSettingsScene(path, true));
+            }
             if (File.Exists(SampleScenePath))
                 scenes.Add(new EditorBuildSettingsScene(SampleScenePath, false));
 

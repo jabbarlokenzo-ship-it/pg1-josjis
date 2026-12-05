@@ -11,6 +11,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Gameplay.unity
     guid: a6fccbca0eda64e458bd4447fd7973cc
+  - enabled: 1
+    path: Assets/Scenes/Gameplay2.unity
+    guid: 41d51ad568d000448964897ad22db4ab
+  - enabled: 1
+    path: Assets/Scenes/Gameplay3.unity
+    guid: dbc8781c342c1de448c3a28c5e93358e
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

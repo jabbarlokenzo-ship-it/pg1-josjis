@@ -131,10 +131,7 @@ namespace RFCatacombs.Editor
                 return;
             }
 
-            Sprite[] orderedSprites = SliceHealthBarSprites();
-            Sprite gameOverSprite = ConfigureSlicedUISprite(GameOverImagePath, "GameOver_YouDied_Compact", new Rect(28f, 46f, 180f, 74f));
-            Sprite retryBtnSprite = ConfigureSlicedUISprite(RetryButtonAssetPath, "Btn_Retry_Tight", new Rect(1f, 27f, 448f, 134f));
-            Sprite mainMenuBtnSprite = ConfigureSlicedUISprite(MainMenuButtonAssetPath, "Btn_MainMenu_Tight", new Rect(1f, 27f, 448f, 134f));
+            PrepareHudSprites(out Sprite[] orderedSprites, out Sprite gameOverSprite, out Sprite retryBtnSprite, out Sprite mainMenuBtnSprite);
             EnsurePlayerHealthOnPrefab();
             EnsureTrapHazardOnSpikePrefab();
 
@@ -161,7 +158,43 @@ namespace RFCatacombs.Editor
                 EditorUtility.SetDirty(hazardPits);
             }
 
-            // Ensure player in scene has PlayerHealth
+            PlayerHealth playerHealth = EnsurePlayerAndEventSystem();
+            CreateOrReplaceGameplayHud(orderedSprites, gameOverSprite, retryBtnSprite, mainMenuBtnSprite, playerHealth);
+
+            EditorSceneManager.MarkSceneDirty(gameplayScene);
+            EditorSceneManager.SaveScene(gameplayScene, GameplayScenePath);
+
+            if (!string.IsNullOrEmpty(previousScenePath) && previousScenePath != GameplayScenePath && File.Exists(previousScenePath))
+                EditorSceneManager.OpenScene(previousScenePath, OpenSceneMode.Single);
+        }
+
+        /// <summary>
+        /// Attaches Gameplay_HUD and EventSystem to the currently open scene.
+        /// </summary>
+        public static void SetupHudInActiveScene()
+        {
+            if (!File.Exists(HealthBarTexturePath))
+                return;
+
+            PrepareHudSprites(out Sprite[] orderedSprites, out Sprite gameOverSprite, out Sprite retryBtnSprite, out Sprite mainMenuBtnSprite);
+            PlayerHealth playerHealth = EnsurePlayerAndEventSystem();
+            CreateOrReplaceGameplayHud(orderedSprites, gameOverSprite, retryBtnSprite, mainMenuBtnSprite, playerHealth);
+        }
+
+        private static void PrepareHudSprites(
+            out Sprite[] orderedSprites,
+            out Sprite gameOverSprite,
+            out Sprite retryBtnSprite,
+            out Sprite mainMenuBtnSprite)
+        {
+            orderedSprites = SliceHealthBarSprites();
+            gameOverSprite = ConfigureSlicedUISprite(GameOverImagePath, "GameOver_YouDied_Compact", new Rect(28f, 46f, 180f, 74f));
+            retryBtnSprite = ConfigureSlicedUISprite(RetryButtonAssetPath, "Btn_Retry_Tight", new Rect(1f, 27f, 448f, 134f));
+            mainMenuBtnSprite = ConfigureSlicedUISprite(MainMenuButtonAssetPath, "Btn_MainMenu_Tight", new Rect(1f, 27f, 448f, 134f));
+        }
+
+        private static PlayerHealth EnsurePlayerAndEventSystem()
+        {
             PlayerHealth playerHealth = null;
             var playerGo = GameObject.Find("Player_Swordsman");
             if (playerGo != null)
@@ -172,7 +205,6 @@ namespace RFCatacombs.Editor
                 EditorUtility.SetDirty(playerGo);
             }
 
-            // Ensure EventSystem exists for Game Over buttons
             if (UnityEngine.Object.FindFirstObjectByType<EventSystem>() == null)
             {
                 var eventSysGo = new GameObject("EventSystem");
@@ -180,13 +212,7 @@ namespace RFCatacombs.Editor
                 eventSysGo.AddComponent<InputSystemUIInputModule>();
             }
 
-            CreateOrReplaceGameplayHud(orderedSprites, gameOverSprite, retryBtnSprite, mainMenuBtnSprite, playerHealth);
-
-            EditorSceneManager.MarkSceneDirty(gameplayScene);
-            EditorSceneManager.SaveScene(gameplayScene, GameplayScenePath);
-
-            if (!string.IsNullOrEmpty(previousScenePath) && previousScenePath != GameplayScenePath && File.Exists(previousScenePath))
-                EditorSceneManager.OpenScene(previousScenePath, OpenSceneMode.Single);
+            return playerHealth;
         }
 
         private static Sprite[] SliceHealthBarSprites()

@@ -2020,6 +2020,7 @@ Transform:
   - {fileID: 1403695424}
   - {fileID: 1644179100}
   - {fileID: 461203287}
+  - {fileID: 754465860}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &265922386
@@ -90340,6 +90341,84 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7519738206521011910, guid: 19fd562aee07b634fafdb848e0767a9f, type: 3}
   m_PrefabInstance: {fileID: 752751937}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &754465859
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 754465860}
+  - component: {fileID: 754465861}
+  m_Layer: 0
+  m_Name: RoomChests
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &754465860
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 754465859}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1801336645}
+  - {fileID: 1415867663}
+  - {fileID: 1229225008}
+  - {fileID: 782053276}
+  - {fileID: 1441615124}
+  m_Father: {fileID: 253805667}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &754465861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 754465859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd7573e56b8f9424fbd2077c3698b98d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RFCatacombs.Gameplay.ChestRandomizer
+  minChests: 4
+  maxChests: 5
+  goldenArrowSprite: {fileID: -479642304, guid: f81630690b5214e4a870812a2980c361, type: 3}
+  chestPool:
+  - {fileID: 1801336646}
+  - {fileID: 1415867664}
+  - {fileID: 1229225009}
+  - {fileID: 782053277}
+  - {fileID: 1441615125}
+  candidatePositions:
+  - {x: 0, y: 6.5, z: 0}
+  - {x: -18.5, y: 5, z: 0}
+  - {x: 17.5, y: -5.5, z: 0}
+  - {x: -41, y: 6.5, z: 0}
+  - {x: 39.5, y: -7, z: 0}
+  - {x: -60, y: 6.5, z: 0}
+  - {x: 59.5, y: 6.5, z: 0}
+  - {x: -27, y: 20.5, z: 0}
+  - {x: 18.5, y: 26.5, z: 0}
+  - {x: 6.5, y: 20.5, z: 0}
+  - {x: -46.5, y: 26.5, z: 0}
+  - {x: 45.5, y: 20.5, z: 0}
+  - {x: 0, y: 45.5, z: 0}
+  - {x: 3.5, y: -25.5, z: 0}
+  - {x: -33, y: -26, z: 0}
+  - {x: 29, y: -24.5, z: 0}
+  - {x: -63.5, y: -26, z: 0}
+  - {x: 62.5, y: -26, z: 0}
+  - {x: 0, y: -49, z: 0}
 --- !u!1001 &758554315
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -90557,6 +90636,79 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7519738206521011910, guid: 19fd562aee07b634fafdb848e0767a9f, type: 3}
   m_PrefabInstance: {fileID: 777302789}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &782053275
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 754465860}
+    m_Modifications:
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 39.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -7
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8458929687200845104, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_Name
+      value: SkullChest_Slot_4
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+--- !u!4 &782053276 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+  m_PrefabInstance: {fileID: 782053275}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &782053277 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8150737956612230050, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+  m_PrefabInstance: {fileID: 782053275}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8c7b265aa569584f92ef2701e472879, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RFCatacombs.Gameplay.SkullChestInteractable
 --- !u!1 &790051599
 GameObject:
   m_ObjectHideFlags: 0
@@ -138616,6 +138768,83 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7519738206521011910, guid: 19fd562aee07b634fafdb848e0767a9f, type: 3}
   m_PrefabInstance: {fileID: 1221357121}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1229225007
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 754465860}
+    m_Modifications:
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -49
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8150737956612230050, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: hasReward
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8458929687200845104, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_Name
+      value: SkullChest_Slot_3
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+--- !u!4 &1229225008 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+  m_PrefabInstance: {fileID: 1229225007}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1229225009 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8150737956612230050, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+  m_PrefabInstance: {fileID: 1229225007}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8c7b265aa569584f92ef2701e472879, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RFCatacombs.Gameplay.SkullChestInteractable
 --- !u!1001 &1233141917
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -140014,6 +140243,79 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6288713566620916934, guid: 908cfdbc4ae73cf429ed16bf416e025f, type: 3}
   m_PrefabInstance: {fileID: 1403958245}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1415867662
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 754465860}
+    m_Modifications:
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 59.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8458929687200845104, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_Name
+      value: SkullChest_Slot_2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+--- !u!4 &1415867663 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+  m_PrefabInstance: {fileID: 1415867662}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1415867664 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8150737956612230050, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+  m_PrefabInstance: {fileID: 1415867662}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8c7b265aa569584f92ef2701e472879, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RFCatacombs.Gameplay.SkullChestInteractable
 --- !u!1001 &1416302395
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -140076,6 +140378,83 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7519738206521011910, guid: 19fd562aee07b634fafdb848e0767a9f, type: 3}
   m_PrefabInstance: {fileID: 1416302395}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1441615123
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 754465860}
+    m_Modifications:
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8458929687200845104, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_Name
+      value: SkullChest_Slot_5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8458929687200845104, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+--- !u!4 &1441615124 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+  m_PrefabInstance: {fileID: 1441615123}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1441615125 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8150737956612230050, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+  m_PrefabInstance: {fileID: 1441615123}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8c7b265aa569584f92ef2701e472879, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RFCatacombs.Gameplay.SkullChestInteractable
 --- !u!1 &1448933628
 GameObject:
   m_ObjectHideFlags: 0
@@ -143018,6 +143397,79 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7519738206521011910, guid: 19fd562aee07b634fafdb848e0767a9f, type: 3}
   m_PrefabInstance: {fileID: 1797144608}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1801336644
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 754465860}
+    m_Modifications:
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 45.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 20.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8458929687200845104, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+      propertyPath: m_Name
+      value: SkullChest_Slot_1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+--- !u!4 &1801336645 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 350661940154015973, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+  m_PrefabInstance: {fileID: 1801336644}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1801336646 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8150737956612230050, guid: a2cd9dd9d66651a4a9775e654c008f1f, type: 3}
+  m_PrefabInstance: {fileID: 1801336644}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8c7b265aa569584f92ef2701e472879, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RFCatacombs.Gameplay.SkullChestInteractable
 --- !u!1001 &1814198901
 PrefabInstance:
   m_ObjectHideFlags: 0
