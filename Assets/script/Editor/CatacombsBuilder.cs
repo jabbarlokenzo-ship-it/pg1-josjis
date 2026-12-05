@@ -41,25 +41,39 @@ namespace RFCatacombs.Editor
             if (Application.isBatchMode)
                 return;
 
-            EditorApplication.delayCall += () =>
+            EditorApplication.delayCall += TryAutoBuild;
+            EditorApplication.playModeStateChanged += state =>
             {
-                if (File.Exists(MainTilesetPng) && (!File.Exists(ScenePath) || NeedsExpandedRebuild()))
-                {
-                    BuildAll();
-                }
+                if (state == PlayModeStateChange.EnteredEditMode)
+                    EditorApplication.delayCall += TryAutoBuild;
             };
+        }
+
+        private static void TryAutoBuild()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                return;
+
+            if (File.Exists(MainTilesetPng) && (!File.Exists(ScenePath) || NeedsExpandedRebuild()))
+                BuildAll();
         }
 
         private static bool NeedsExpandedRebuild()
         {
             if (!File.Exists(ScenePath)) return true;
             string content = File.ReadAllText(ScenePath);
-            return content.Contains("m_Tiles: {}") || !content.Contains("GhostGates");
+            return content.Contains("m_Tiles: {}") || !content.Contains("Zone_North_Crown");
         }
 
         [MenuItem("Tools/RF Catacombs/Build Everything")]
         public static void BuildAll()
         {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogWarning("[RF Catacombs] Exit Play Mode before building CatacombsScene.");
+                return;
+            }
+
             try
             {
                 EnsureFolders();
@@ -628,12 +642,12 @@ namespace RFCatacombs.Editor
             var tiles = LoadTileDictionary();
             var prefabs = LoadPrefabDictionary();
 
-            // Camera (frames the expanded 7-zone Catacombs dungeon cleanly)
+            // Camera (frames the grand 11-zone Catacombs dungeon cleanly)
             var camGo = new GameObject("Main Camera") { tag = "MainCamera" };
             camGo.transform.position = new Vector3(-0.5f, 0f, -10f);
             var cam = camGo.AddComponent<Camera>();
             cam.orthographic = true;
-            cam.orthographicSize = 29f;
+            cam.orthographicSize = 37f;
             cam.backgroundColor = new Color(0.043f, 0.039f, 0.059f, 1f);
             cam.clearFlags = CameraClearFlags.SolidColor;
             camGo.AddComponent<AudioListener>();
@@ -737,187 +751,249 @@ namespace RFCatacombs.Editor
             }
 
             // =========================================================================
-            // 1. FLOOR LAYOUT (7 Interconnected Catacombs Zones + Corridors)
+            // 1. FLOOR LAYOUT (11 Spacious Interconnected Zones + Corridors)
             // =========================================================================
 
-            // Zone 1: Central Sanctum (-10..9, -8..7)
-            FillFloorPattern(-10, 9, -8, 7, 52, 21, 2, 2);
-            FillFloorPattern(-5, 4, -5, 4, 46, 24, 2, 3); // Inner dais
+            // Zone 1: Central Sanctum (-12..11, -9..8)
+            FillFloorPattern(-12, 11, -9, 8, 52, 21, 2, 2);
+            FillFloorPattern(-6, 5, -6, 5, 46, 24, 2, 3); // Inner dais
 
-            // Corridors from Central Sanctum (main routes + upper Ghost Shortcut passages)
-            FillFloorPattern(-13, -11, -2, 0, 49, 21, 2, 2);  // West corridor
-            FillFloorPattern(-13, -11,  3, 5, 49, 21, 2, 2);  // West upper Ghost Shortcut
-            FillFloorPattern(10, 12, -2, 0, 49, 21, 2, 2);    // East corridor
-            FillFloorPattern(10, 12,  3, 5, 49, 21, 2, 2);    // East upper Ghost Shortcut
-            FillFloorPattern(-2, 1, -15, -9, 49, 21, 2, 2);   // South corridor
+            // Corridors from Central Sanctum
+            FillFloorPattern(-15, -13, -2, 1, 49, 21, 2, 2);  // West main corridor (4 tall)
+            FillFloorPattern(-15, -13,  4, 6, 49, 21, 2, 2);  // West upper Ghost Shortcut
+            FillFloorPattern(12, 14, -2, 1, 49, 21, 2, 2);    // East main corridor (4 tall)
+            FillFloorPattern(12, 14,  4, 6, 49, 21, 2, 2);    // East upper Ghost Shortcut
+            FillFloorPattern(-2, 1, -18, -10, 49, 21, 2, 2);  // South corridor
 
-            // Zone 2: West Ossuary & Prison Wing (-27..-14, -8..7)
-            FillFloorPattern(-27, -14, -8, 7, 58, 10, 4, 4);
+            // Zone 2: West Ossuary & Prison Hall (-31..-16, -9..8)
+            FillFloorPattern(-31, -16, -9, 8, 58, 10, 4, 4);
 
-            // Zone 3: East Treasure Vault & Well (13..26, -8..7)
-            FillFloorPattern(13, 26, -8, 7, 46, 10, 4, 4);
+            // Zone 3: East Treasure Vault & Well (15..30, -9..8)
+            FillFloorPattern(15, 30, -9, 8, 46, 10, 4, 4);
 
-            // Zone 4: South Abyssal Crossroads (-14..13, -27..-16)
-            FillFloorPattern(-14, 13, -27, -16, 52, 15, 2, 2);
-            FillFloorPattern(-4, 3, -27, -16, 46, 21, 2, 2);  // Central stone bridge
+            // Zone 8: Far West Catacombs Chamber (-46..-36, -11..10) + West Outer Corridor (-35..-32, -2..1)
+            FillFloorPattern(-46, -36, -11, 10, 58, 15, 2, 2);
+            FillFloorPattern(-35, -32, -2, 1, 49, 21, 2, 2);
 
-            // Zone 5: North-West Upper Crypt (-31..-14, 14..22) + stair connector (-22..-19, 8..13)
-            FillFloorPattern(-31, -14, 14, 22, 58, 21, 2, 2);
-            FillFloorPattern(-22, -19, 8, 13, 46, 21, 2, 2);
+            // Zone 9: Far East Reliquary Hall (35..45, -11..10) + East Outer Corridor (31..34, -2..1)
+            FillFloorPattern(35, 45, -11, 10, 49, 15, 2, 2);
+            FillFloorPattern(31, 34, -2, 1, 49, 21, 2, 2);
 
-            // Zone 6: North-East Royal Tomb (13..30, 14..22) + stair connector (18..21, 8..13)
-            FillFloorPattern(13, 30, 14, 22, 46, 24, 2, 3);
-            FillFloorPattern(18, 21, 8, 13, 46, 21, 2, 2);
+            // Zone 5: North-West Upper Crypt (-45..-16, 17..28) + stair connector (-25..-22, 9..16) + Ghost Shortcut (-42..-39, 11..16)
+            FillFloorPattern(-45, -16, 17, 28, 58, 21, 2, 2);
+            FillFloorPattern(-25, -22, 9, 16, 46, 21, 2, 2);
+            FillFloorPattern(-42, -39, 11, 16, 49, 21, 2, 2);
 
-            // Zone 7A: South-West Catacomb Cellar (-31..-18, -27..-16) + corridors
-            FillFloorPattern(-31, -18, -27, -16, 58, 15, 2, 2);
-            FillFloorPattern(-17, -15, -22, -20, 49, 21, 2, 2);
-            FillFloorPattern(-22, -19, -15, -9, 49, 21, 2, 2); // Vertical Ghost Shortcut to Zone 2
+            // Zone 6: North-East Royal Tomb (15..44, 17..28) + stair connector (21..24, 9..16) + Ghost Shortcut (38..41, 11..16)
+            FillFloorPattern(15, 44, 17, 28, 46, 24, 2, 3);
+            FillFloorPattern(21, 24, 9, 16, 46, 21, 2, 2);
+            FillFloorPattern(38, 41, 11, 16, 49, 21, 2, 2);
 
-            // Zone 7B: South-East Reliquary (17..30, -27..-16) + corridors
-            FillFloorPattern(17, 30, -27, -16, 49, 15, 2, 2);
-            FillFloorPattern(14, 16, -22, -20, 49, 21, 2, 2);
-            FillFloorPattern(18, 21, -15, -9, 49, 21, 2, 2);  // Vertical Ghost Shortcut to Zone 3
+            // Zone 10: North Grand Crown Hall (-12..11, 17..28) + corridors to Zone 5 & Zone 6
+            FillFloorPattern(-12, 11, 17, 28, 52, 24, 2, 3);
+            FillFloorPattern(-15, -13, 21, 23, 49, 21, 2, 2);
+            FillFloorPattern( 12,  14, 21, 23, 49, 21, 2, 2);
+
+            // Zone 4: South Abyssal Crossroads (-15..14, -34..-19)
+            FillFloorPattern(-15, 14, -34, -19, 52, 15, 2, 2);
+            FillFloorPattern(-5, 4, -34, -19, 46, 21, 2, 2); // Wide 10-tile central stone bridge
+
+            // Zone 7A: South-West Catacomb Cellar (-42..-19, -34..-19) + corridors
+            FillFloorPattern(-42, -19, -34, -19, 58, 15, 2, 2);
+            FillFloorPattern(-18, -16, -27, -24, 49, 21, 2, 2);
+            FillFloorPattern(-25, -22, -18, -10, 49, 21, 2, 2); // Vertical Ghost Shortcut to Zone 2
+
+            // Zone 7B: South-East Reliquary (18..41, -34..-19) + corridors
+            FillFloorPattern(18, 41, -34, -19, 49, 15, 2, 2);
+            FillFloorPattern(15, 17, -27, -24, 49, 21, 2, 2);
+            FillFloorPattern(21, 24, -18, -10, 49, 21, 2, 2);  // Vertical Ghost Shortcut to Zone 3
 
             // =========================================================================
-            // 2. FLOOR DETAILS & LETHAL PIT HAZARDS (Grates, Abyss Pits, Wells, Stairs)
+            // 2. FLOOR DETAILS & PIT HAZARDS (Well-spaced grates, pits & stairs)
             // =========================================================================
-            // Central Sanctum 6x6 Grate (-3..2, -3..2) + flanking drains
+            // Central Sanctum & North Crown Hall 6x6 Grates
             PaintBlock(tmFloorDetail, -3, -3, 30, 22, 6, 6);
-            PaintBlock(tmFloorDetail, -7, -2, 31, 20, 2, 2);
-            PaintBlock(tmFloorDetail,  5, -2, 31, 20, 2, 2);
-            // Small mossy drains in West Wing, SW Cellar & NW Crypt
-            PaintBlock(tmFloorDetail, -24, -5, 31, 17, 2, 2);
-            PaintBlock(tmFloorDetail, -17, -6, 34, 17, 1, 2);
-            PaintBlock(tmFloorDetail, -26, -23, 31, 17, 2, 2);
-            PaintBlock(tmFloorDetail, -29, 16, 31, 17, 2, 2);
+            PaintBlock(tmFloorDetail, -3, 20, 30, 22, 6, 6);
+            // Small floor grates
+            PaintBlock(tmFloorDetail, -28, -5, 31, 17, 2, 2);
+            PaintBlock(tmFloorDetail, -42, -5, 31, 17, 2, 2);
+            PaintBlock(tmFloorDetail, -35, 20, 31, 17, 2, 2);
+            PaintBlock(tmFloorDetail,  38, -5, 31, 20, 2, 2);
 
-            // Lethal Abyss Pits & Wells on HazardPits (Trigger Colliders)
-            PaintBlock(tmHazardPits, 19, -6, 39, 12, 4, 4);   // East Vault Well
-            PaintBlock(tmHazardPits, 24, 16, 39, 12, 4, 4);   // NE Tomb Well
-            PaintBlock(tmHazardPits, 14, 16, 39, 12, 4, 4);   // NE Tomb Twin Well
-            PaintBlock(tmHazardPits, -13, -25, 37, 17, 8, 7); // South Crossroads West Chasm
-            PaintBlock(tmHazardPits,   5, -25, 37, 17, 8, 7); // South Crossroads East Chasm
-            PaintBlock(tmHazardPits, -21, 16, 39, 12, 4, 4);  // NW Crypt Abyss Well
-            PaintBlock(tmHazardPits, -27, -21, 39, 12, 4, 4); // SW Cellar Pit
-            PaintBlock(tmHazardPits,  23, -24, 39, 12, 4, 4); // SE Reliquary Pit
+            // Cleanly spaced Abyss Pits & Wells on HazardPits (reduced & roomy)
+            PaintBlock(tmHazardPits,  23, -6, 39, 12, 4, 4);   // East Vault Well
+            PaintBlock(tmHazardPits, -32, 21, 39, 12, 4, 4);   // NW Crypt Well
+            PaintBlock(tmHazardPits,  30, 21, 39, 12, 4, 4);   // NE Tomb Well
+            PaintBlock(tmHazardPits, -14, -30, 37, 17, 8, 7);  // South Crossroads West Chasm
+            PaintBlock(tmHazardPits,   6, -30, 37, 17, 8, 7);  // South Crossroads East Chasm
 
-            // Walkable Grand Stairs connecting West Wing <-> NW Crypt and East Vault <-> NE Royal Tomb
-            PaintBlock(tmFloorDetail, -22, 8, 55, 33, 4, 5);
-            PaintBlock(tmFloorDetail,  18, 8, 55, 33, 4, 5);
+            // Walkable Grand Stairs connecting Middle & North Wings
+            PaintBlock(tmFloorDetail, -25, 9, 55, 33, 4, 5);
+            PaintBlock(tmFloorDetail,  21, 9, 55, 33, 4, 5);
+
             // Rubble patches
-            PaintBlock(tmFloorDetail, -8, -6, 17, 16, 2, 2);
-            PaintBlock(tmFloorDetail,  6, -6, 24, 15, 2, 2);
-            PaintBlock(tmFloorDetail, -28, 18, 17, 16, 2, 2);
-            PaintBlock(tmFloorDetail,  21, -24, 24, 15, 2, 2);
+            PaintBlock(tmFloorDetail, -10, -7, 17, 16, 2, 2);
+            PaintBlock(tmFloorDetail,   8, -7, 24, 15, 2, 2);
+            PaintBlock(tmFloorDetail, -39, 20, 17, 16, 2, 2);
+            PaintBlock(tmFloorDetail,  27, -30, 24, 15, 2, 2);
 
             // =========================================================================
             // 3. WALLS, PORTALS & GHOST-PASSABLE SHORTCUT GATES
             // =========================================================================
 
-            // --- Zone 1: Central Sanctum North Wall (y = 8..13) ---
-            PaintNorthWallBay(-10, 8, 7, niche: false, cobwebOrBars: false, bars: false); // -10..-4
-            PaintBlock(tmWalls, -3, 8, 9, 28, 1, 6);                                    // Left buttress
-            PaintBlock(tmWalls, -2, 8, 40, 34, 5, 6);                                   // Grand North Portal (-2..2)
-            PaintBlock(tmWalls,  3, 8, 10, 28, 1, 6);                                   // Right buttress
-            PaintNorthWallBay(4, 8, 6, niche: true, cobwebOrBars: false, bars: false);  // 4..9
-            PaintSouthBorder(-10, -3, -9);
-            PaintSouthBorder(2, 9, -9);
+            // --- Zone 1: Central Sanctum North Wall (y = 9..14) ---
+            PaintNorthWallBay(-12, 9, 9, niche: false, cobwebOrBars: false, bars: false);
+            PaintBlock(tmWalls, -3, 9, 9, 28, 1, 6);
+            PaintBlock(tmWalls, -2, 9, 40, 34, 5, 6); // Grand North Portal
+            PaintBlock(tmWalls,  3, 9, 10, 28, 1, 6);
+            PaintNorthWallBay(4, 9, 8, niche: true, cobwebOrBars: false, bars: false);
+            PaintSouthBorder(-12, -3, -10);
+            PaintSouthBorder(2, 11, -10);
 
             // --- Zone 2: West Wing Walls ---
-            PaintNorthWallBay(-27, 8, 5, niche: false, cobwebOrBars: true, bars: true); // Prison bars (-27..-23)
-            PaintNorthWallBay(-18, 8, 4, niche: false, cobwebOrBars: true, bars: false);// Cobweb alcove (-18..-15)
-            // Inner Prison Cell Iron Gate on GhostGates (-26..-21, y = 0..4) -> Ghost-passable shortcut to treasure!
-            PaintBlock(tmGhostGates, -26, 0, 31, 33, 6, 5);
-            PaintVerticalWall(-29, -8, 8, 1, 2);                                        // Outer West wall
-            PaintSouthBorder(-27, -23, -9);                                             // Leaves -22..-19 open for Ghost Shortcut
-            PaintSouthBorder(-18, -14, -9);
+            PaintNorthWallBay(-31, 9, 5, niche: false, cobwebOrBars: true, bars: true);
+            PaintNorthWallBay(-21, 9, 5, niche: false, cobwebOrBars: true, bars: false);
+            PaintBlock(tmGhostGates, -30, 1, 31, 33, 6, 5); // Barred Prison Cell Ghost Shortcut
+            PaintSouthBorder(-31, -26, -10);
+            PaintSouthBorder(-21, -16, -10);
 
             // --- Zone 3: East Vault Walls ---
-            PaintNorthWallBay(13, 8, 4, niche: true, cobwebOrBars: false, bars: false); // 13..16
-            PaintBlock(tmWalls, 17, 8, 9, 28, 1, 5);
-            PaintNorthWallBay(22, 8, 5, niche: false, cobwebOrBars: true, bars: false); // Cobweb alcove (22..26)
-            PaintVerticalWall(27, -8, 8, 17, 2);                                        // Outer East wall
-            PaintSouthBorder(13, 17, -9);                                               // Leaves 18..21 open for Ghost Shortcut
-            PaintSouthBorder(22, 26, -9);
+            PaintNorthWallBay(15, 9, 5, niche: true, cobwebOrBars: false, bars: false);
+            PaintBlock(tmWalls, 20, 9, 9, 28, 1, 5);
+            PaintNorthWallBay(25, 9, 6, niche: false, cobwebOrBars: true, bars: false);
+            PaintSouthBorder(15, 20, -10);
+            PaintSouthBorder(25, 30, -10);
 
-            // --- Sanctum <-> West & East Corridor Dividers (Main lower corridor + Upper Ghost Shortcut) ---
-            PaintVerticalWall(-11, 6, 8, 25, 1);
-            PaintVerticalWall(-11, 1, 2, 25, 1);
-            PaintVerticalWall(-11, -8, -3, 25, 1);
-            PaintVerticalWall(-13, 6, 8, 29, 1);
-            PaintVerticalWall(-13, 1, 2, 29, 1);
-            PaintVerticalWall(-13, -8, -3, 29, 1);
-            PaintBlock(tmWallTops, -13, 1, 26, 37, 3, 2); // Arch lintel over West Corridor
-            PaintBlock(tmWallTops, -13, 6, 26, 37, 3, 2); // Arch lintel over West Ghost Shortcut
-            PaintBlock(tmGhostGates, -13, 2, 37, 33, 2, 5); // Closed Stone Door blocking living player
+            // --- Zone 8: Far West Chamber (-46..-36, y = -11..10) ---
+            PaintNorthWallBay(-46, 11, 4, niche: false, cobwebOrBars: true, bars: true);
+            PaintNorthWallBay(-38, 11, 2, niche: false, cobwebOrBars: true, bars: false);
+            PaintBlock(tmGhostGates, -42, 11, 32, 33, 4, 5); // Outer NW Ghost Shortcut Gate
+            PaintVerticalWall(-48, -11, 11, 1, 2);
+            PaintVerticalWall(-32,  2, 10, 25, 1);
+            PaintVerticalWall(-32, -11, -3, 25, 1);
+            PaintVerticalWall(-35,  2, 10, 29, 1);
+            PaintVerticalWall(-35, -11, -3, 29, 1);
+            PaintBlock(tmWallTops, -35, 2, 26, 37, 3, 2);
+            PaintSouthBorder(-46, -36, -12);
 
-            PaintVerticalWall(10, 6, 8, 29, 1);
-            PaintVerticalWall(10, 1, 2, 29, 1);
-            PaintVerticalWall(10, -8, -3, 29, 1);
-            PaintVerticalWall(12, 6, 8, 25, 1);
-            PaintVerticalWall(12, 1, 2, 25, 1);
-            PaintVerticalWall(12, -8, -3, 25, 1);
-            PaintBlock(tmWallTops, 10, 1, 26, 37, 3, 2);  // Arch lintel over East Corridor
-            PaintBlock(tmWallTops, 10, 6, 26, 37, 3, 2);  // Arch lintel over East Ghost Shortcut
-            PaintBlock(tmGhostGates, 10, 2, 37, 33, 2, 5); // Closed Stone Door blocking living player
+            // --- Zone 9: Far East Chamber (35..45, y = -11..10) ---
+            PaintNorthWallBay(35, 11, 3, niche: true, cobwebOrBars: false, bars: false);
+            PaintNorthWallBay(42, 11, 4, niche: false, cobwebOrBars: true, bars: false);
+            PaintBlock(tmGhostGates, 38, 11, 32, 33, 4, 5); // Outer NE Ghost Shortcut Gate
+            PaintVerticalWall(46, -11, 11, 17, 2);
+            PaintVerticalWall(31,  2, 10, 29, 1);
+            PaintVerticalWall(31, -11, -3, 29, 1);
+            PaintVerticalWall(34,  2, 10, 25, 1);
+            PaintVerticalWall(34, -11, -3, 25, 1);
+            PaintBlock(tmWallTops, 31, 2, 26, 37, 3, 2);
+            PaintSouthBorder(35, 45, -12);
 
-            // --- Zone 5: North-West Upper Crypt (-31..-14, y = 14..22) ---
-            PaintNorthWallBay(-31, 23, 8, niche: false, cobwebOrBars: true, bars: false);
-            PaintNorthWallBay(-23, 23, 5, niche: false, cobwebOrBars: true, bars: true);
-            PaintNorthWallBay(-18, 23, 4, niche: true, cobwebOrBars: false, bars: false);
-            PaintVerticalWall(-33, 14, 24, 1, 2);
-            PaintVerticalWall(-14, 14, 24, 17, 1);
-            PaintVerticalWall(-23, 9, 13, 25, 1);
-            PaintVerticalWall(-18, 9, 13, 29, 1);
-            PaintSouthBorder(-31, -23, 13);
-            PaintSouthBorder(-18, -14, 13);
+            // --- Sanctum <-> West & East Corridor Dividers (Main lower + Upper Ghost Shortcut) ---
+            PaintVerticalWall(-13, 7, 9, 25, 1);
+            PaintVerticalWall(-13, 2, 3, 25, 1);
+            PaintVerticalWall(-13, -9, -3, 25, 1);
+            PaintVerticalWall(-15, 7, 9, 29, 1);
+            PaintVerticalWall(-15, 2, 3, 29, 1);
+            PaintVerticalWall(-15, -9, -3, 29, 1);
+            PaintBlock(tmWallTops, -15, 2, 26, 37, 3, 2);
+            PaintBlock(tmWallTops, -15, 7, 26, 37, 3, 2);
+            PaintBlock(tmGhostGates, -15, 3, 37, 33, 2, 5);
 
-            // --- Zone 6: North-East Royal Tomb (13..30, y = 14..22) ---
-            PaintNorthWallBay(13, 23, 6, niche: true, cobwebOrBars: false, bars: false);
-            PaintBlock(tmWalls, 19, 23, 40, 34, 5, 6); // Second Grand Shrine Portal
-            PaintNorthWallBay(24, 23, 7, niche: true, cobwebOrBars: false, bars: false);
-            PaintVerticalWall(12, 14, 24, 1, 1);
-            PaintVerticalWall(31, 14, 24, 17, 2);
-            PaintVerticalWall(17, 9, 13, 25, 1);
-            PaintVerticalWall(22, 9, 13, 29, 1);
-            PaintSouthBorder(13, 17, 13);
-            PaintSouthBorder(22, 30, 13);
+            PaintVerticalWall(12, 7, 9, 29, 1);
+            PaintVerticalWall(12, 2, 3, 29, 1);
+            PaintVerticalWall(12, -9, -3, 29, 1);
+            PaintVerticalWall(14, 7, 9, 25, 1);
+            PaintVerticalWall(14, 2, 3, 25, 1);
+            PaintVerticalWall(14, -9, -3, 25, 1);
+            PaintBlock(tmWallTops, 12, 2, 26, 37, 3, 2);
+            PaintBlock(tmWallTops, 12, 7, 26, 37, 3, 2);
+            PaintBlock(tmGhostGates, 12, 3, 37, 33, 2, 5);
 
-            // --- Zone 4: South Abyssal Crossroads (-14..13, y = -27..-16) ---
-            PaintVerticalWall(-3, -15, -9, 25, 1);
-            PaintVerticalWall( 2, -15, -9, 29, 1);
-            PaintBlock(tmWallTops, -3, -10, 25, 37, 3, 2); // South Corridor arch left
-            PaintBlock(tmWallTops,  0, -10, 27, 37, 3, 2); // South Corridor arch right
-            PaintNorthWallBay(-14, -15, 11, niche: false, cobwebOrBars: false, bars: false);
-            PaintNorthWallBay(  3, -15, 11, niche: true,  cobwebOrBars: false, bars: false);
-            PaintSouthBorder(-14, 13, -28);
+            // --- Top Row: Zone 5 (NW), Zone 10 (North Crown), Zone 6 (NE) ---
+            // Zone 5 (-45..-16, 17..28)
+            PaintNorthWallBay(-45, 29, 10, niche: false, cobwebOrBars: true, bars: false);
+            PaintNorthWallBay(-35, 29, 10, niche: false, cobwebOrBars: true, bars: true);
+            PaintNorthWallBay(-25, 29, 9, niche: true, cobwebOrBars: false, bars: false);
+            PaintVerticalWall(-47, 17, 30, 1, 2);
+            PaintVerticalWall(-43, 12, 16, 25, 1);
+            PaintVerticalWall(-38, 12, 16, 29, 1);
+            PaintVerticalWall(-26, 10, 16, 25, 1);
+            PaintVerticalWall(-21, 10, 16, 29, 1);
+            PaintSouthBorder(-45, -43, 16);
+            PaintSouthBorder(-38, -26, 16);
+            PaintSouthBorder(-21, -16, 16);
 
-            // --- Zone 7A: South-West Catacomb Cellar (-31..-18, y = -27..-16) ---
-            PaintVerticalWall(-15, -19, -15, 25, 1);
-            PaintVerticalWall(-15, -27, -23, 25, 1);
-            PaintVerticalWall(-17, -19, -15, 29, 1);
-            PaintVerticalWall(-17, -27, -23, 29, 1);
-            PaintBlock(tmWallTops, -17, -19, 26, 37, 3, 2);
-            PaintNorthWallBay(-31, -15, 8, niche: false, cobwebOrBars: true, bars: true);
-            PaintVerticalWall(-23, -15, -9, 25, 1);
-            PaintVerticalWall(-18, -15, -9, 29, 1);
-            PaintBlock(tmGhostGates, -22, -14, 32, 33, 4, 5); // Barred Iron Gate Ghost Shortcut!
-            PaintVerticalWall(-33, -27, -13, 1, 2);
-            PaintSouthBorder(-31, -18, -28);
+            // Zone 10 (-12..11, 17..28)
+            PaintNorthWallBay(-12, 29, 9, niche: false, cobwebOrBars: false, bars: false);
+            PaintBlock(tmWalls, -3, 29, 9, 28, 1, 6);
+            PaintBlock(tmWalls, -2, 29, 40, 34, 5, 6); // Crown Grand Portal
+            PaintBlock(tmWalls,  3, 29, 10, 28, 1, 6);
+            PaintNorthWallBay(4, 29, 8, niche: true, cobwebOrBars: false, bars: false);
+            PaintSouthBorder(-12, 11, 16);
 
-            // --- Zone 7B: South-East Reliquary (17..30, y = -27..-16) ---
-            PaintVerticalWall(14, -19, -15, 29, 1);
-            PaintVerticalWall(14, -27, -23, 29, 1);
-            PaintVerticalWall(16, -19, -15, 25, 1);
-            PaintVerticalWall(16, -27, -23, 25, 1);
-            PaintBlock(tmWallTops, 14, -19, 26, 37, 3, 2);
-            PaintVerticalWall(17, -15, -9, 25, 1);
-            PaintVerticalWall(22, -15, -9, 29, 1);
-            PaintBlock(tmGhostGates, 18, -14, 32, 33, 4, 5); // Barred Iron Gate Ghost Shortcut!
-            PaintNorthWallBay(23, -15, 8, niche: true, cobwebOrBars: false, bars: false);
-            PaintVerticalWall(31, -27, -13, 17, 2);
-            PaintSouthBorder(17, 30, -28);
+            // Zone 5 <-> Zone 10 & Zone 10 <-> Zone 6 Dividers
+            PaintVerticalWall(-13, 24, 29, 25, 1);
+            PaintVerticalWall(-13, 17, 20, 25, 1);
+            PaintVerticalWall(-15, 24, 29, 29, 1);
+            PaintVerticalWall(-15, 17, 20, 29, 1);
+            PaintBlock(tmWallTops, -15, 24, 26, 37, 3, 2);
+
+            PaintVerticalWall(12, 24, 29, 29, 1);
+            PaintVerticalWall(12, 17, 20, 29, 1);
+            PaintVerticalWall(14, 24, 29, 25, 1);
+            PaintVerticalWall(14, 17, 20, 25, 1);
+            PaintBlock(tmWallTops, 12, 24, 26, 37, 3, 2);
+
+            // Zone 6 (15..44, 17..28)
+            PaintNorthWallBay(15, 29, 12, niche: true, cobwebOrBars: false, bars: false);
+            PaintBlock(tmWalls, 27, 29, 40, 34, 5, 6);
+            PaintNorthWallBay(32, 29, 13, niche: true, cobwebOrBars: false, bars: false);
+            PaintVerticalWall(45, 17, 30, 17, 2);
+            PaintVerticalWall(20, 10, 16, 25, 1);
+            PaintVerticalWall(25, 10, 16, 29, 1);
+            PaintVerticalWall(37, 12, 16, 25, 1);
+            PaintVerticalWall(42, 12, 16, 29, 1);
+            PaintSouthBorder(15, 20, 16);
+            PaintSouthBorder(25, 37, 16);
+            PaintSouthBorder(42, 44, 16);
+
+            // --- South Row: Zone 7A (SW), Zone 4 (South Crossroads), Zone 7B (SE) ---
+            // Zone 4 (-15..14, -34..-19)
+            PaintVerticalWall(-3, -18, -10, 25, 1);
+            PaintVerticalWall( 2, -18, -10, 29, 1);
+            PaintBlock(tmWallTops, -3, -11, 25, 37, 3, 2);
+            PaintBlock(tmWallTops,  0, -11, 27, 37, 3, 2);
+            PaintNorthWallBay(-15, -18, 12, niche: false, cobwebOrBars: false, bars: false);
+            PaintNorthWallBay(  3, -18, 12, niche: true,  cobwebOrBars: false, bars: false);
+            PaintSouthBorder(-15, 14, -35);
+
+            // Zone 7A (-42..-19, -34..-19)
+            PaintVerticalWall(-16, -23, -18, 25, 1);
+            PaintVerticalWall(-16, -34, -28, 25, 1);
+            PaintVerticalWall(-18, -23, -18, 29, 1);
+            PaintVerticalWall(-18, -34, -28, 29, 1);
+            PaintBlock(tmWallTops, -18, -23, 26, 37, 3, 2);
+            PaintNorthWallBay(-42, -18, 16, niche: false, cobwebOrBars: true, bars: true);
+            PaintVerticalWall(-26, -18, -10, 25, 1);
+            PaintVerticalWall(-21, -18, -10, 29, 1);
+            PaintBlock(tmGhostGates, -25, -16, 32, 33, 4, 5); // Vertical Ghost Shortcut Gate
+            PaintNorthWallBay(-20, -18, 2, niche: false, cobwebOrBars: true, bars: false);
+            PaintVerticalWall(-44, -34, -15, 1, 2);
+            PaintSouthBorder(-42, -19, -35);
+
+            // Zone 7B (18..41, -34..-19)
+            PaintVerticalWall(15, -23, -18, 29, 1);
+            PaintVerticalWall(15, -34, -28, 29, 1);
+            PaintVerticalWall(17, -23, -18, 25, 1);
+            PaintVerticalWall(17, -34, -28, 25, 1);
+            PaintBlock(tmWallTops, 15, -23, 26, 37, 3, 2);
+            PaintNorthWallBay(18, -18, 2, niche: true, cobwebOrBars: false, bars: false);
+            PaintVerticalWall(20, -18, -10, 25, 1);
+            PaintVerticalWall(25, -18, -10, 29, 1);
+            PaintBlock(tmGhostGates, 21, -16, 32, 33, 4, 5); // Vertical Ghost Shortcut Gate
+            PaintNorthWallBay(26, -18, 16, niche: true, cobwebOrBars: false, bars: false);
+            PaintVerticalWall(42, -34, -15, 17, 2);
+            PaintSouthBorder(18, 41, -35);
 
             // =========================================================================
             // 4. PROPS, TRAPS & 2D LIGHTING PLACEMENT
@@ -927,9 +1003,12 @@ namespace RFCatacombs.Editor
             new GameObject("Zone_Central_Sanctum").transform.SetParent(zonesRoot.transform);
             new GameObject("Zone_West_Prison").transform.SetParent(zonesRoot.transform);
             new GameObject("Zone_East_Vault").transform.SetParent(zonesRoot.transform);
-            new GameObject("Zone_South_Crossroads").transform.SetParent(zonesRoot.transform);
+            new GameObject("Zone_FarWest_Chamber").transform.SetParent(zonesRoot.transform);
+            new GameObject("Zone_FarEast_Reliquary").transform.SetParent(zonesRoot.transform);
             new GameObject("Zone_NW_Crypt").transform.SetParent(zonesRoot.transform);
             new GameObject("Zone_NE_RoyalTomb").transform.SetParent(zonesRoot.transform);
+            new GameObject("Zone_North_Crown").transform.SetParent(zonesRoot.transform);
+            new GameObject("Zone_South_Crossroads").transform.SetParent(zonesRoot.transform);
             new GameObject("Zone_SW_Cellar").transform.SetParent(zonesRoot.transform);
             new GameObject("Zone_SE_Reliquary").transform.SetParent(zonesRoot.transform);
 
@@ -961,30 +1040,31 @@ namespace RFCatacombs.Editor
                 l2d.color = new Color(0.32f, 0.92f, 1.0f, 1f);
                 l2d.intensity = 1.25f;
                 l2d.pointLightInnerRadius = 0.25f;
-                l2d.pointLightOuterRadius = 3.2f;
+                l2d.pointLightOuterRadius = 3.5f;
                 l2d.falloffIntensity = 0.65f;
             }
 
-            // Torches across all 7 zones
+            // Torches across all 11 zones
             Vector3[] torchPositions =
             {
                 // Central Sanctum
-                new Vector3(-3.0f, 10.2f, 0f), new Vector3( 3.0f, 10.2f, 0f),
-                new Vector3(-8.0f, 10.2f, 0f), new Vector3( 8.0f, 10.2f, 0f),
-                // West Wing
-                new Vector3(-24.5f, 9.6f, 0f), new Vector3(-16.0f, 9.6f, 0f),
-                // East Vault
-                new Vector3(15.0f, 9.6f, 0f), new Vector3(24.5f, 9.6f, 0f),
-                // NW Crypt
-                new Vector3(-28.0f, 24.6f, 0f), new Vector3(-20.0f, 24.6f, 0f), new Vector3(-15.5f, 24.6f, 0f),
-                // NE Royal Tomb
-                new Vector3(16.0f, 24.6f, 0f), new Vector3(19.0f, 25.2f, 0f), new Vector3(24.0f, 25.2f, 0f), new Vector3(28.0f, 24.6f, 0f),
-                // South Crossroads
-                new Vector3(-10.0f, -13.2f, 0f), new Vector3(-4.0f, -13.2f, 0f),
-                new Vector3(  4.0f, -13.2f, 0f), new Vector3(10.0f, -13.2f, 0f),
-                // SW Cellar & SE Reliquary
-                new Vector3(-27.0f, -13.2f, 0f), new Vector3(-20.0f, -13.2f, 0f),
-                new Vector3( 20.0f, -13.2f, 0f), new Vector3( 27.0f, -13.2f, 0f),
+                new Vector3(-3.0f, 11.2f, 0f), new Vector3( 3.0f, 11.2f, 0f),
+                new Vector3(-9.5f, 11.2f, 0f), new Vector3( 9.5f, 11.2f, 0f),
+                // West & East Wings
+                new Vector3(-28.5f, 10.6f, 0f), new Vector3(-18.5f, 10.6f, 0f),
+                new Vector3( 17.5f, 10.6f, 0f), new Vector3( 28.0f, 10.6f, 0f),
+                // Far West & Far East Wings
+                new Vector3(-43.5f, 12.2f, 0f), new Vector3(-37.0f, 12.2f, 0f),
+                new Vector3( 36.5f, 12.2f, 0f), new Vector3( 43.5f, 12.2f, 0f),
+                // North Row (NW, North Crown, NE)
+                new Vector3(-40.0f, 30.6f, 0f), new Vector3(-29.0f, 30.6f, 0f), new Vector3(-19.5f, 30.6f, 0f),
+                new Vector3( -8.5f, 31.2f, 0f), new Vector3( -3.0f, 31.2f, 0f), new Vector3(  3.0f, 31.2f, 0f), new Vector3(  8.5f, 31.2f, 0f),
+                new Vector3( 19.5f, 30.6f, 0f), new Vector3( 27.0f, 31.2f, 0f), new Vector3( 32.0f, 31.2f, 0f), new Vector3( 40.0f, 30.6f, 0f),
+                // South Row (SW, South Crossroads, SE)
+                new Vector3(-36.0f, -16.2f, 0f), new Vector3(-28.0f, -16.2f, 0f),
+                new Vector3(-11.0f, -16.2f, 0f), new Vector3( -4.5f, -16.2f, 0f),
+                new Vector3(  4.5f, -16.2f, 0f), new Vector3( 11.0f, -16.2f, 0f),
+                new Vector3( 28.0f, -16.2f, 0f), new Vector3( 36.0f, -16.2f, 0f),
             };
             foreach (var p in torchPositions)
                 Place("Torch", p, lightingProps.transform);
@@ -993,151 +1073,146 @@ namespace RFCatacombs.Editor
             Vector3[] candleBPos =
             {
                 new Vector3(-3.8f,  2.8f, 0f), new Vector3( 3.8f,  2.8f, 0f),
-                new Vector3(22.5f,  2.2f, 0f), new Vector3(20.5f, 18.0f, 0f),
-                new Vector3(22.5f, 18.0f, 0f), new Vector3( 0.0f,-19.5f, 0f),
-                new Vector3(23.5f,-19.5f, 0f)
+                new Vector3(-3.8f, 25.8f, 0f), new Vector3( 3.8f, 25.8f, 0f),
+                new Vector3(26.5f,  2.5f, 0f), new Vector3(28.5f, 23.0f, 0f),
+                new Vector3( 0.0f,-26.0f, 0f), new Vector3(36.0f,-25.0f, 0f)
             };
             foreach (var p in candleBPos) Place("CandleB", p, lightingProps.transform);
 
             Vector3[] candleAPos =
             {
                 new Vector3(-3.8f, -3.4f, 0f), new Vector3( 3.8f, -3.4f, 0f),
-                new Vector3(-22.0f,-6.2f, 0f), new Vector3(-24.0f, 17.5f, 0f),
-                new Vector3(-24.0f,-20.5f,0f), new Vector3( 26.5f,-21.5f, 0f)
+                new Vector3(-26.0f,-6.5f, 0f), new Vector3(-38.0f, 23.0f, 0f),
+                new Vector3(-41.0f,-5.0f, 0f), new Vector3( 41.0f, -5.0f, 0f),
+                new Vector3(-33.0f,-27.0f,0f), new Vector3( 32.0f,-28.0f, 0f)
             };
             foreach (var p in candleAPos) Place("CandleA", p, lightingProps.transform);
 
-            // Pillars
-            Place("Pillar_Brazier", new Vector3(-6.5f,  2.5f, 0f), cryptProps.transform);
-            Place("Pillar_Brazier", new Vector3( 6.5f,  2.5f, 0f), cryptProps.transform);
-            Place("Pillar_Tall",    new Vector3(-6.5f, -5.0f, 0f), cryptProps.transform);
-            Place("Pillar_Tall",    new Vector3( 6.5f, -5.0f, 0f), cryptProps.transform);
+            // Pillars (grand spacing)
+            Place("Pillar_Brazier", new Vector3(-7.5f,  3.5f, 0f), cryptProps.transform);
+            Place("Pillar_Brazier", new Vector3( 7.5f,  3.5f, 0f), cryptProps.transform);
+            Place("Pillar_Tall",    new Vector3(-7.5f, -5.5f, 0f), cryptProps.transform);
+            Place("Pillar_Tall",    new Vector3( 7.5f, -5.5f, 0f), cryptProps.transform);
 
-            Place("Pillar_Chained",    new Vector3(-18.5f, -2.5f, 0f), cryptProps.transform);
-            Place("Pillar_BrokenBase", new Vector3( 16.0f, -2.5f, 0f), cryptProps.transform);
+            Place("Pillar_Brazier", new Vector3(-7.0f, 25.0f, 0f), cryptProps.transform);
+            Place("Pillar_Brazier", new Vector3( 7.0f, 25.0f, 0f), cryptProps.transform);
+            Place("Pillar_Tall",    new Vector3(-7.0f, 18.5f, 0f), cryptProps.transform);
+            Place("Pillar_Tall",    new Vector3( 7.0f, 18.5f, 0f), cryptProps.transform);
 
-            Place("Pillar_Skull",   new Vector3(-3.5f, -17.5f, 0f), cryptProps.transform);
-            Place("Pillar_Skull",   new Vector3( 3.5f, -17.5f, 0f), cryptProps.transform);
-            Place("Pillar_Brazier", new Vector3(-3.5f, -24.5f, 0f), cryptProps.transform);
-            Place("Pillar_Brazier", new Vector3( 3.5f, -24.5f, 0f), cryptProps.transform);
+            Place("Pillar_Chained",    new Vector3(-20.0f, -2.5f, 0f), cryptProps.transform);
+            Place("Pillar_BrokenBase", new Vector3( 18.5f, -2.5f, 0f), cryptProps.transform);
+            Place("Pillar_Tall",       new Vector3(-43.0f,  2.0f, 0f), cryptProps.transform);
+            Place("Pillar_Tall",       new Vector3( 37.5f,  2.0f, 0f), cryptProps.transform);
 
-            Place("Pillar_Brazier", new Vector3(16.5f, 17.0f, 0f), cryptProps.transform);
-            Place("Pillar_Brazier", new Vector3(26.5f, 17.0f, 0f), cryptProps.transform);
-            Place("Pillar_Tall",    new Vector3(-26.5f, 17.0f, 0f), cryptProps.transform);
-            Place("Pillar_Chained", new Vector3(-16.5f, 17.0f, 0f), cryptProps.transform);
+            Place("Pillar_Skull",   new Vector3(-4.5f, -21.5f, 0f), cryptProps.transform);
+            Place("Pillar_Skull",   new Vector3( 4.5f, -21.5f, 0f), cryptProps.transform);
+            Place("Pillar_Brazier", new Vector3(-4.5f, -30.5f, 0f), cryptProps.transform);
+            Place("Pillar_Brazier", new Vector3( 4.5f, -30.5f, 0f), cryptProps.transform);
+
+            Place("Pillar_Brazier", new Vector3(21.0f, 22.0f, 0f), cryptProps.transform);
+            Place("Pillar_Brazier", new Vector3(36.0f, 22.0f, 0f), cryptProps.transform);
+            Place("Pillar_Tall",    new Vector3(-38.0f, 22.0f, 0f), cryptProps.transform);
+            Place("Pillar_Chained", new Vector3(-20.0f, 22.0f, 0f), cryptProps.transform);
 
             // Hanging braziers & chains
-            Place("HangingBrazier_Lit", new Vector3(-5.5f, 11.8f, 0f), lightingProps.transform);
-            Place("HangingBrazier_Lit", new Vector3( 5.5f, 11.8f, 0f), lightingProps.transform);
-            Place("HangingBrazier_Lit", new Vector3(17.5f, 26.2f, 0f), lightingProps.transform);
-            Place("HangingBrazier_Lit", new Vector3(25.5f, 26.2f, 0f), lightingProps.transform);
-            Place("Chains_Long",        new Vector3(-25.0f, 11.2f, 0f), cryptProps.transform);
-            Place("Chains_Double",      new Vector3(-23.5f, 11.2f, 0f), cryptProps.transform);
-            Place("Chains_Long",        new Vector3(-28.0f, -12.5f, 0f), cryptProps.transform);
-            Place("Chains_Double",      new Vector3(-25.5f, -12.5f, 0f), cryptProps.transform);
+            Place("HangingBrazier_Lit", new Vector3(-6.0f, 13.0f, 0f), lightingProps.transform);
+            Place("HangingBrazier_Lit", new Vector3( 6.0f, 13.0f, 0f), lightingProps.transform);
+            Place("HangingBrazier_Lit", new Vector3(-6.0f, 33.0f, 0f), lightingProps.transform);
+            Place("HangingBrazier_Lit", new Vector3( 6.0f, 33.0f, 0f), lightingProps.transform);
+            Place("HangingBrazier_Lit", new Vector3(25.0f, 32.5f, 0f), lightingProps.transform);
+            Place("HangingBrazier_Lit", new Vector3(33.5f, 32.5f, 0f), lightingProps.transform);
+            Place("Chains_Long",        new Vector3(-29.0f, 12.2f, 0f), cryptProps.transform);
+            Place("Chains_Double",      new Vector3(-27.0f, 12.2f, 0f), cryptProps.transform);
+            Place("Chains_Long",        new Vector3(-39.0f,-14.5f, 0f), cryptProps.transform);
+            Place("Chains_Double",      new Vector3(-34.0f,-14.5f, 0f), cryptProps.transform);
 
-            // Spectral cyan markers highlighting each Ghostly Shortcut gate
-            PlaceGhostMarker("GhostShortcut_SanctumWestDoor",  new Vector3(-11.5f,  4.0f, 0f));
-            PlaceGhostMarker("GhostShortcut_SanctumEastDoor",  new Vector3( 11.0f,  4.0f, 0f));
-            PlaceGhostMarker("GhostShortcut_PrisonCellGate",   new Vector3(-23.0f,  2.0f, 0f));
-            PlaceGhostMarker("GhostShortcut_WestSouthGate",    new Vector3(-20.5f,-11.5f, 0f));
-            PlaceGhostMarker("GhostShortcut_EastSouthGate",    new Vector3( 19.5f,-11.5f, 0f));
+            // Spectral cyan markers highlighting each of the 7 Ghostly Shortcut gates
+            PlaceGhostMarker("GhostShortcut_SanctumWestDoor",   new Vector3(-13.5f,  4.5f, 0f));
+            PlaceGhostMarker("GhostShortcut_SanctumEastDoor",   new Vector3( 13.0f,  4.5f, 0f));
+            PlaceGhostMarker("GhostShortcut_PrisonCellGate",    new Vector3(-27.0f,  2.5f, 0f));
+            PlaceGhostMarker("GhostShortcut_WestSouthGate",     new Vector3(-23.5f,-13.0f, 0f));
+            PlaceGhostMarker("GhostShortcut_EastSouthGate",     new Vector3( 22.5f,-13.0f, 0f));
+            PlaceGhostMarker("GhostShortcut_FarWestNorthGate",  new Vector3(-40.5f, 13.0f, 0f));
+            PlaceGhostMarker("GhostShortcut_FarEastNorthGate",  new Vector3( 39.5f, 13.0f, 0f));
 
-            // Dense Spike Trap Gauntlets + Sacrifice Pads ("Ghostly Shortcut: Die to Pass Obstacles")
+            // Reduced, well-spaced Spike traps: sacrifice pads beside Ghost Shortcuts + light obstacles on main paths
             Vector3[] spikePositions =
             {
-                // Central Sanctum dais flanks + sacrifice pads in front of Upper Ghost Shortcut doors
-                new Vector3(-4.5f,  0.5f, 0f), new Vector3(-4.5f, -1.5f, 0f),
-                new Vector3( 4.5f,  0.5f, 0f), new Vector3( 4.5f, -1.5f, 0f),
-                new Vector3(-9.5f,  4.2f, 0f), new Vector3(-9.5f,  3.2f, 0f),
-                new Vector3( 9.5f,  4.2f, 0f), new Vector3( 9.5f,  3.2f, 0f),
+                // Sacrifice pads next to Ghost Shortcut doors/gates
+                new Vector3(-11.5f,  4.5f, 0f),
+                new Vector3( 11.0f,  4.5f, 0f),
+                new Vector3(-27.0f, -0.5f, 0f),
+                new Vector3(-23.5f, -8.5f, 0f),
+                new Vector3( 22.5f, -8.5f, 0f),
+                new Vector3(-40.5f,  9.5f, 0f),
+                new Vector3( 39.5f,  9.5f, 0f),
 
-                // Main West & East Corridor zigzag gauntlets
-                new Vector3(-12.5f,  0.2f, 0f), new Vector3(-11.5f, -0.8f, 0f),
-                new Vector3(-12.5f, -1.8f, 0f), new Vector3(-10.5f, -0.8f, 0f),
-                new Vector3( 10.5f,  0.2f, 0f), new Vector3( 11.5f, -0.8f, 0f),
-                new Vector3( 10.5f, -1.8f, 0f), new Vector3( 12.5f, -0.8f, 0f),
+                // Light, dodgeable traps in main corridors & stairs (plenty of room to pass!)
+                new Vector3(-13.5f,  0.0f, 0f), new Vector3(-13.5f, -1.5f, 0f),
+                new Vector3( 12.5f,  0.0f, 0f), new Vector3( 12.5f, -1.5f, 0f),
+                new Vector3(-33.5f, -0.5f, 0f), new Vector3( 32.5f, -0.5f, 0f),
+                new Vector3(-24.0f,  7.5f, 0f), new Vector3(-22.5f,  7.5f, 0f),
+                new Vector3( 22.0f,  7.5f, 0f), new Vector3( 23.5f,  7.5f, 0f),
 
-                // West Prison sacrifice pads (at cell bars, south shortcut gate, and north stairs)
-                new Vector3(-24.0f, -1.2f, 0f), new Vector3(-22.0f, -1.2f, 0f),
-                new Vector3(-21.0f, -7.8f, 0f), new Vector3(-20.0f, -7.8f, 0f),
-                new Vector3(-21.5f,  6.8f, 0f), new Vector3(-20.5f,  6.8f, 0f), new Vector3(-19.5f, 6.8f, 0f),
-                new Vector3(-15.5f, -4.5f, 0f), new Vector3(-15.5f, -6.5f, 0f),
-
-                // East Vault trap maze + sacrifice pads (at south shortcut gate & north stairs)
-                new Vector3(15.5f,  2.0f, 0f), new Vector3(17.5f,  0.5f, 0f),
-                new Vector3(15.5f, -1.0f, 0f), new Vector3(17.5f, -4.5f, 0f),
-                new Vector3(24.5f, -2.0f, 0f), new Vector3(24.5f, -4.0f, 0f),
-                new Vector3(19.0f, -7.8f, 0f), new Vector3(20.0f, -7.8f, 0f),
-                new Vector3(18.5f,  6.8f, 0f), new Vector3(19.5f,  6.8f, 0f), new Vector3(20.5f, 6.8f, 0f),
-
-                // NW Crypt & NE Royal Tomb pit-edge gauntlets
-                new Vector3(-23.5f, 16.5f, 0f), new Vector3(-23.5f, 19.5f, 0f),
-                new Vector3(-16.5f, 15.5f, 0f), new Vector3(-16.5f, 19.5f, 0f),
-                new Vector3( 18.5f, 16.0f, 0f), new Vector3( 22.5f, 16.0f, 0f),
-                new Vector3( 18.5f, 19.5f, 0f), new Vector3( 22.5f, 19.5f, 0f),
-
-                // South Corridor & Abyssal Bridge staggered gauntlet
-                new Vector3(-1.5f, -11.5f, 0f), new Vector3( 0.5f, -11.5f, 0f),
-                new Vector3(-0.5f, -13.5f, 0f), new Vector3( 1.5f, -13.5f, 0f),
-                new Vector3(-2.5f, -16.5f, 0f), new Vector3( 2.5f, -16.5f, 0f),
-                new Vector3(-1.5f, -19.5f, 0f), new Vector3( 0.5f, -19.5f, 0f),
-                new Vector3(-2.5f, -21.5f, 0f), new Vector3( 2.5f, -21.5f, 0f),
-                new Vector3(-1.5f, -24.5f, 0f), new Vector3( 0.5f, -24.5f, 0f),
-                // Narrow chasm-rim spikes
-                new Vector3(-13.5f, -17.0f, 0f), new Vector3(-5.5f, -17.0f, 0f),
-                new Vector3(  4.5f, -17.0f, 0f), new Vector3(12.5f, -17.0f, 0f),
-                new Vector3( -5.5f, -25.5f, 0f), new Vector3( 4.5f, -25.5f, 0f),
-
-                // SW Cellar & SE Reliquary corridors and pit traps
-                new Vector3(-15.5f, -20.2f, 0f), new Vector3(-15.5f, -21.2f, 0f), new Vector3(-15.5f, -22.2f, 0f),
-                new Vector3( 15.5f, -20.2f, 0f), new Vector3( 15.5f, -21.2f, 0f), new Vector3( 15.5f, -22.2f, 0f),
-                new Vector3(-22.5f, -19.5f, 0f), new Vector3(-22.5f, -21.5f, 0f),
-                new Vector3( 20.5f, -21.5f, 0f), new Vector3( 20.5f, -23.5f, 0f),
+                // Light obstacles on the wide 10-tile South Bridge & Outer Cellar corridors
+                new Vector3( -1.5f,-14.0f, 0f), new Vector3(  0.5f,-14.0f, 0f),
+                new Vector3( -2.0f,-22.5f, 0f), new Vector3(  1.5f,-22.5f, 0f),
+                new Vector3( -1.5f,-27.5f, 0f), new Vector3(  1.0f,-27.5f, 0f),
+                new Vector3(-16.5f,-25.5f, 0f), new Vector3( 16.0f,-25.5f, 0f),
+                new Vector3(-26.5f, 22.5f, 0f), new Vector3( 25.5f, 22.5f, 0f),
             };
             foreach (var p in spikePositions)
                 Place("Spike", p, trapsProps.transform);
 
             // Reward chest inside barred West Prison cell (Ghostly Shortcut payoff!)
-            Place("Chest_Small_Closed_A", new Vector3(-24.5f, 5.0f, 0f), cryptProps.transform);
+            Place("Chest_Small_Closed_A", new Vector3(-28.0f, 5.5f, 0f), cryptProps.transform);
 
-            // Sarcophagi
-            Place("Sarcophagus_V_Intact",    new Vector3( 23.5f,  1.0f, 0f), cryptProps.transform);
-            Place("Sarcophagus_V_Cracked",   new Vector3( 25.5f,  1.0f, 0f), cryptProps.transform);
-            Place("Sarcophagus_H_Open",      new Vector3(-22.5f, -3.2f, 0f), cryptProps.transform);
-            Place("Sarcophagus_H_MossCrack", new Vector3(-22.5f, -6.4f, 0f), cryptProps.transform);
-            Place("Sarcophagus_H_Intact",    new Vector3( 21.5f, 20.5f, 0f), cryptProps.transform);
-            Place("Sarcophagus_H_MossIntact",new Vector3(-24.0f, 19.5f, 0f), cryptProps.transform);
-            Place("Sarcophagus_H_Open",      new Vector3(-24.0f,-19.5f, 0f), cryptProps.transform);
-            Place("Sarcophagus_V_Intact",    new Vector3( 27.5f,-21.0f, 0f), cryptProps.transform);
+            // Sarcophagi across the 11 zones
+            Place("Sarcophagus_V_Intact",     new Vector3( 27.5f,  1.5f, 0f), cryptProps.transform);
+            Place("Sarcophagus_V_Cracked",    new Vector3( 29.5f,  1.5f, 0f), cryptProps.transform);
+            Place("Sarcophagus_H_Open",       new Vector3(-26.5f, -3.5f, 0f), cryptProps.transform);
+            Place("Sarcophagus_H_MossCrack",  new Vector3(-26.5f, -6.8f, 0f), cryptProps.transform);
+            Place("Sarcophagus_H_Intact",     new Vector3( -9.5f, 22.5f, 0f), cryptProps.transform);
+            Place("Sarcophagus_H_Intact",     new Vector3(  8.5f, 22.5f, 0f), cryptProps.transform);
+            Place("Sarcophagus_H_MossIntact", new Vector3(-38.0f, 25.0f, 0f), cryptProps.transform);
+            Place("Sarcophagus_H_Intact",     new Vector3( 36.0f, 25.0f, 0f), cryptProps.transform);
+            Place("Sarcophagus_H_Open",       new Vector3(-41.0f, -7.5f, 0f), cryptProps.transform);
+            Place("Sarcophagus_V_Intact",     new Vector3( 42.5f, -7.0f, 0f), cryptProps.transform);
+            Place("Sarcophagus_H_Open",       new Vector3(-33.5f,-25.0f, 0f), cryptProps.transform);
+            Place("Sarcophagus_V_Cracked",    new Vector3( 37.5f,-27.0f, 0f), cryptProps.transform);
 
             // Treasure Chests
-            Place("Chest_Large_Closed_A", new Vector3( 23.5f,  4.0f, 0f), cryptProps.transform);
-            Place("Chest_Small_Open_A",   new Vector3( 25.2f,  4.0f, 0f), cryptProps.transform);
-            Place("Chest_Large_Closed_B", new Vector3( 24.5f, -5.8f, 0f), cryptProps.transform);
-            Place("Chest_Large_Closed_A", new Vector3( 19.0f, 18.5f, 0f), cryptProps.transform);
-            Place("Chest_Large_Closed_B", new Vector3( 24.0f, 18.5f, 0f), cryptProps.transform);
-            Place("Chest_Small_Closed_A", new Vector3( 22.0f,-20.0f, 0f), cryptProps.transform);
-            Place("Chest_Small_Open_B",   new Vector3( 24.0f,-20.0f, 0f), cryptProps.transform);
-            Place("Chest_Large_Open_A",   new Vector3(-28.0f, 19.5f, 0f), cryptProps.transform);
+            Place("Chest_Large_Closed_A", new Vector3( 27.0f,  4.5f, 0f), cryptProps.transform);
+            Place("Chest_Small_Open_A",   new Vector3( 29.0f,  4.5f, 0f), cryptProps.transform);
+            Place("Chest_Large_Closed_B", new Vector3( 28.5f, -6.5f, 0f), cryptProps.transform);
+            Place("Chest_Large_Closed_A", new Vector3( -1.5f, 27.2f, 0f), cryptProps.transform);
+            Place("Chest_Large_Closed_B", new Vector3(  1.5f, 27.2f, 0f), cryptProps.transform);
+            Place("Chest_Large_Closed_A", new Vector3( 26.5f, 25.5f, 0f), cryptProps.transform);
+            Place("Chest_Large_Closed_B", new Vector3( 31.5f, 25.5f, 0f), cryptProps.transform);
+            Place("Chest_Large_Closed_A", new Vector3( 41.5f,  6.0f, 0f), cryptProps.transform);
+            Place("Chest_Small_Open_A",   new Vector3( 43.2f,  6.0f, 0f), cryptProps.transform);
+            Place("Chest_Small_Closed_A", new Vector3( 31.0f,-24.0f, 0f), cryptProps.transform);
+            Place("Chest_Small_Open_B",   new Vector3( 33.0f,-24.0f, 0f), cryptProps.transform);
+            Place("Chest_Large_Open_A",   new Vector3(-42.0f, 25.0f, 0f), cryptProps.transform);
 
             // Pots, Broken Pots & Bones
-            Place("Pot_Brown_XL",        new Vector3(-8.5f,  5.2f, 0f), cryptProps.transform);
-            Place("Pot_Brown_Md",        new Vector3(-7.6f,  4.9f, 0f), cryptProps.transform);
-            Place("Pot_Brown_Lg_Broken", new Vector3( 8.2f,  5.2f, 0f), cryptProps.transform);
-            Place("Pot_Green_XL",        new Vector3(-26.0f, -1.5f, 0f), cryptProps.transform);
-            Place("Pot_Green_Md_Broken", new Vector3(-25.1f, -1.8f, 0f), cryptProps.transform);
-            Place("Pot_Brown_Lg",        new Vector3( 14.5f,  4.0f, 0f), cryptProps.transform);
-            Place("Pot_Green_XL",        new Vector3(-29.5f,-18.0f, 0f), cryptProps.transform);
-            Place("Pot_Green_Lg_Broken", new Vector3(-28.4f,-18.5f, 0f), cryptProps.transform);
-            Place("Pot_Brown_XL",        new Vector3( 28.5f,-17.5f, 0f), cryptProps.transform);
-            Place("Pot_Brown_Md",        new Vector3( 27.6f,-17.8f, 0f), cryptProps.transform);
-            Place("Bones_Cluster",       new Vector3(-20.0f, -4.5f, 0f), cryptProps.transform);
-            Place("Bones_Pair",          new Vector3(-16.5f, -2.0f, 0f), cryptProps.transform);
-            Place("Skull_Fragment",      new Vector3( -5.0f, -6.5f, 0f), cryptProps.transform);
-            Place("Bones_Cluster",       new Vector3(-22.5f,  2.2f, 0f), cryptProps.transform);
-            Place("Bones_Cluster",       new Vector3(-22.0f,-24.5f, 0f), cryptProps.transform);
-            Place("Skull_Fragment",      new Vector3(  1.2f,-23.0f, 0f), cryptProps.transform);
+            Place("Pot_Brown_XL",        new Vector3(-10.5f,  5.5f, 0f), cryptProps.transform);
+            Place("Pot_Brown_Md",        new Vector3( -9.5f,  5.2f, 0f), cryptProps.transform);
+            Place("Pot_Brown_Lg_Broken", new Vector3(  9.8f,  5.5f, 0f), cryptProps.transform);
+            Place("Pot_Green_XL",        new Vector3(-30.0f, -1.5f, 0f), cryptProps.transform);
+            Place("Pot_Green_Md_Broken", new Vector3(-29.0f, -1.8f, 0f), cryptProps.transform);
+            Place("Pot_Green_XL",        new Vector3(-44.5f,  5.5f, 0f), cryptProps.transform);
+            Place("Pot_Brown_Lg",        new Vector3( 17.0f,  4.5f, 0f), cryptProps.transform);
+            Place("Pot_Green_XL",        new Vector3(-39.5f,-22.0f, 0f), cryptProps.transform);
+            Place("Pot_Green_Lg_Broken", new Vector3(-38.3f,-22.5f, 0f), cryptProps.transform);
+            Place("Pot_Brown_XL",        new Vector3( 38.5f,-22.0f, 0f), cryptProps.transform);
+            Place("Pot_Brown_Md",        new Vector3( 37.5f,-22.3f, 0f), cryptProps.transform);
+            Place("Bones_Cluster",       new Vector3(-22.5f, -5.0f, 0f), cryptProps.transform);
+            Place("Bones_Pair",          new Vector3(-18.5f, -2.0f, 0f), cryptProps.transform);
+            Place("Skull_Fragment",      new Vector3( -6.0f, -7.0f, 0f), cryptProps.transform);
+            Place("Bones_Cluster",       new Vector3(-26.5f,  2.5f, 0f), cryptProps.transform);
+            Place("Bones_Cluster",       new Vector3(-30.0f,-30.0f, 0f), cryptProps.transform);
+            Place("Skull_Fragment",      new Vector3(  1.5f,-31.0f, 0f), cryptProps.transform);
 
             foreach (var tm in new[] { tmFloor, tmFloorDetail, tmHazardPits, tmWalls, tmGhostGates, tmWallTops })
             {
