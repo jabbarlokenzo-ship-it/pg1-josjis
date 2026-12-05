@@ -98,6 +98,7 @@ namespace RFCatacombs.Editor
                 AssetDatabase.Refresh();
 
                 PlayerBuilder.EnsurePlayerInGameplayScene();
+                AudioBuilder.EnsureMusicInGameplayScene();
 
                 AssetDatabase.SaveAssets();
                 AssetDatabase.Refresh();
