@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3939417686109689138}
   - component: {fileID: 5317936937262113945}
   - component: {fileID: 7589186530679775469}
+  - component: {fileID: 3758930142801633605}
   m_Layer: 0
   m_Name: Spike
   m_TagString: Untagged
@@ -161,3 +162,18 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.75, y: 0.65}
   m_EdgeRadius: 0
+--- !u!114 &3758930142801633605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5136740377610768122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2233eb895b628a40a0f39b8edd59525, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RFCatacombs.Gameplay.TrapHazard
+  damage: 1
+  returnToSafePosition: 0
+  respectInvulnerability: 1

@@ -99,6 +99,7 @@ namespace RFCatacombs.Editor
 
                 PlayerBuilder.EnsurePlayerInGameplayScene();
                 AudioBuilder.EnsureMusicInGameplayScene();
+                HealthBarBuilder.EnsureHealthBarInGameplayScene();
 
                 AssetDatabase.SaveAssets();
                 AssetDatabase.Refresh();

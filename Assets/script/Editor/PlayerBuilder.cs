@@ -411,6 +411,7 @@ namespace RFCatacombs.Editor
             col.offset = new Vector2(0f, 0.1f);
 
             go.AddComponent<PlayerMovement>();
+            go.AddComponent<PlayerHealth>();
 
             // Subtle warm lantern aura so the player stays clearly visible in dark corridors
             var lightGo = new GameObject("PlayerLight2D");

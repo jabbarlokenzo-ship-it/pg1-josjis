@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 6376164915153206505}
   - component: {fileID: 6432139601324374877}
   - component: {fileID: 5758292091137415557}
+  - component: {fileID: 6125890063591562211}
   m_Layer: 0
   m_Name: Player_Swordsman
   m_TagString: Player
@@ -196,6 +197,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RFCatacombs.Player.PlayerMovement
   walkSpeed: 4.5
   runSpeed: 7.2
+--- !u!114 &6125890063591562211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 549147823711924560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c37d19867ac424a42a8f3b56e9eab6db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RFCatacombs.Player.PlayerHealth
+  maxHealth: 4
+  invulnerabilityDuration: 1
+  hurtTintColor: {r: 1, g: 0.3, b: 0.3, a: 1}
+  hurtFlashDuration: 0.14
+  blinkInterval: 0.08
+  safePositionSampleInterval: 0.2
+  hazardCheckRadius: 0.35
 --- !u!1 &2940415524024390016
 GameObject:
   m_ObjectHideFlags: 0
