@@ -67,16 +67,9 @@ namespace RFCatacombs.Editor
             }
         }
 
-        /// <summary>
-        /// Imports Gameplay_BGM.mp3 for streaming playback and attaches GameplayMusic
-        /// to Assets/Scenes/Gameplay.unity.
-        /// </summary>
-        public static void EnsureMusicInGameplayScene()
+        public static AudioClip ConfigureStreamingClip(string assetPath)
         {
-            if (!File.Exists(BgmAssetPath) || !File.Exists(GameplayScenePath))
-                return;
-
-            var importer = AssetImporter.GetAtPath(BgmAssetPath) as AudioImporter;
+            var importer = AssetImporter.GetAtPath(assetPath) as AudioImporter;
             if (importer != null)
             {
                 var sampleSettings = importer.defaultSampleSettings;
@@ -88,26 +81,44 @@ namespace RFCatacombs.Editor
                 importer.SaveAndReimport();
             }
 
-            var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(BgmAssetPath);
+            var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(assetPath);
             if (clip == null)
-                throw new InvalidOperationException("Failed to load AudioClip at " + BgmAssetPath);
+                throw new InvalidOperationException("Failed to load AudioClip at " + assetPath);
+            return clip;
+        }
 
-            string previousScenePath = EditorSceneManager.GetActiveScene().path;
-            var gameplayScene = EditorSceneManager.OpenScene(GameplayScenePath, OpenSceneMode.Single);
-
-            var existing = GameObject.Find("GameplayMusic");
+        public static GameObject CreateMusicObject(string objectName, string assetPath, float volume = 0.65f)
+        {
+            var clip = ConfigureStreamingClip(assetPath);
+            var existing = GameObject.Find(objectName);
             if (existing != null)
                 UnityEngine.Object.DestroyImmediate(existing);
 
-            var musicGo = new GameObject("GameplayMusic");
+            var musicGo = new GameObject(objectName);
             var src = musicGo.AddComponent<AudioSource>();
             src.clip = clip;
             src.playOnAwake = true;
             src.loop = true;
-            src.volume = 0.65f;
+            src.volume = volume;
             src.spatialBlend = 0f;
 
             musicGo.AddComponent<GameplayMusicPlayer>();
+            return musicGo;
+        }
+
+        /// <summary>
+        /// Imports Gameplay_BGM.mp3 for streaming playback and attaches GameplayMusic
+        /// to Assets/Scenes/Gameplay.unity.
+        /// </summary>
+        public static void EnsureMusicInGameplayScene()
+        {
+            if (!File.Exists(BgmAssetPath) || !File.Exists(GameplayScenePath))
+                return;
+
+            string previousScenePath = EditorSceneManager.GetActiveScene().path;
+            var gameplayScene = EditorSceneManager.OpenScene(GameplayScenePath, OpenSceneMode.Single);
+
+            CreateMusicObject("GameplayMusic", BgmAssetPath, 0.65f);
 
             EditorSceneManager.MarkSceneDirty(gameplayScene);
             EditorSceneManager.SaveScene(gameplayScene, GameplayScenePath);

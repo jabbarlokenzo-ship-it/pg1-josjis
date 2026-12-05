@@ -4,6 +4,7 @@ using System.IO;
 using RFCatacombs.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
+using UnityEditor.U2D.Sprites;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
@@ -14,12 +15,18 @@ namespace RFCatacombs.Editor
 {
     /// <summary>
     /// Builds Assets/Scenes/MainMenu.unity with the user's dungeon door background,
-    /// Ghostly Shortcut title, PLAY / SETTINGS / CREDIT / KELUAR buttons, and Build Settings wiring.
+    /// BLEED TO ASCEND title logo, custom PLAY / SETTING / CREDIT / EXIT buttons, and Build Settings wiring.
     /// </summary>
     [InitializeOnLoad]
     public static class MainMenuBuilder
     {
         private const string BackgroundAssetPath = "Assets/asset/UI/MainMenu_Background.jpg";
+        private const string PlayButtonAssetPath = "Assets/asset/UI/Btn_Play.png";
+        private const string SettingButtonAssetPath = "Assets/asset/UI/Btn_Setting.png";
+        private const string CreditButtonAssetPath = "Assets/asset/UI/Btn_Credit.png";
+        private const string ExitButtonAssetPath = "Assets/asset/UI/Btn_Exit.png";
+        private const string TitleLogoAssetPath = "Assets/asset/UI/Title_BleedToAscend.png";
+        private const string MainMenuMusicAssetPath = "Assets/asset/Audio/MainMenu_BGM.mp3";
         private const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
         private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
         private const string SampleScenePath = "Assets/Scenes/SampleScene.unity";
@@ -53,7 +60,24 @@ namespace RFCatacombs.Editor
             return !content.Contains("MainMenu_Canvas")
                 || !content.Contains("SettingsPanel")
                 || !content.Contains("CreditPanel")
-                || content.Contains("CatacombsScene");
+                || !content.Contains("TitleLogo")
+                || !content.Contains("BLEED TO ASCEND")
+                || content.Contains("SubtitleText")
+                || !content.Contains("MainMenuMusic")
+                || content.Contains("CatacombsScene")
+                || !HasAssetInScene(content, PlayButtonAssetPath)
+                || !HasAssetInScene(content, SettingButtonAssetPath)
+                || !HasAssetInScene(content, CreditButtonAssetPath)
+                || !HasAssetInScene(content, ExitButtonAssetPath)
+                || !HasAssetInScene(content, TitleLogoAssetPath)
+                || !HasAssetInScene(content, MainMenuMusicAssetPath);
+        }
+
+        private static bool HasAssetInScene(string sceneContent, string assetPath)
+        {
+            if (!File.Exists(assetPath)) return true;
+            string guid = AssetDatabase.AssetPathToGUID(assetPath);
+            return !string.IsNullOrEmpty(guid) && sceneContent.Contains(guid);
         }
 
         [MenuItem("Tools/RF Catacombs/Build Main Menu")]
@@ -68,7 +92,22 @@ namespace RFCatacombs.Editor
             try
             {
                 EnsureFolder("Assets/Scenes");
-                Sprite bgSprite = ConfigureBackgroundSprite();
+                Sprite bgSprite = ConfigureUISprite(BackgroundAssetPath);
+                Sprite titleLogoSprite = File.Exists(TitleLogoAssetPath)
+                    ? ConfigureSlicedUISprite(TitleLogoAssetPath, "Title_BleedToAscend", new Rect(16f, 38f, 303f, 80f))
+                    : null;
+                Sprite playBtnSprite = File.Exists(PlayButtonAssetPath)
+                    ? ConfigureSlicedUISprite(PlayButtonAssetPath, "Btn_Play_Tight", new Rect(1f, 27f, 448f, 134f))
+                    : null;
+                Sprite settingBtnSprite = File.Exists(SettingButtonAssetPath)
+                    ? ConfigureSlicedUISprite(SettingButtonAssetPath, "Btn_Setting_Tight", new Rect(1f, 59f, 448f, 134f))
+                    : null;
+                Sprite creditBtnSprite = File.Exists(CreditButtonAssetPath)
+                    ? ConfigureSlicedUISprite(CreditButtonAssetPath, "Btn_Credit_Tight", new Rect(1f, 27f, 448f, 134f))
+                    : null;
+                Sprite exitBtnSprite = File.Exists(ExitButtonAssetPath)
+                    ? ConfigureSlicedUISprite(ExitButtonAssetPath, "Btn_Exit_Tight", new Rect(1f, 27f, 448f, 134f))
+                    : null;
 
                 var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
@@ -129,67 +168,88 @@ namespace RFCatacombs.Editor
                 titleRt.anchorMin = new Vector2(0.5f, 1f);
                 titleRt.anchorMax = new Vector2(0.5f, 1f);
                 titleRt.pivot = new Vector2(0.5f, 1f);
-                titleRt.anchoredPosition = new Vector2(0f, -64f);
-                titleRt.sizeDelta = new Vector2(1100f, 180f);
+                titleRt.anchoredPosition = new Vector2(0f, -48f);
+                titleRt.sizeDelta = new Vector2(760f, 180f);
 
-                var titleText = CreateText("TitleText", titlePanel.transform, uiFont, "GHOSTLY SHORTCUT", 78, FontStyle.Bold,
-                    new Color(0.96f, 0.84f, 0.56f, 1f), TextAnchor.MiddleCenter);
-                var tRt = titleText.rectTransform;
-                tRt.anchorMin = new Vector2(0f, 0.42f);
-                tRt.anchorMax = new Vector2(1f, 1f);
-                tRt.offsetMin = Vector2.zero;
-                tRt.offsetMax = Vector2.zero;
-                AddTextOutlineAndShadow(titleText.gameObject, new Color(0.08f, 0.05f, 0.03f, 0.95f), new Vector2(2f, -2f));
+                if (titleLogoSprite != null)
+                {
+                    var logoGo = CreateUIObject("TitleLogo", titlePanel.transform);
+                    var logoRt = logoGo.GetComponent<RectTransform>();
+                    logoRt.anchorMin = Vector2.zero;
+                    logoRt.anchorMax = Vector2.one;
+                    logoRt.offsetMin = Vector2.zero;
+                    logoRt.offsetMax = Vector2.zero;
 
-                var subText = CreateText("SubtitleText", titlePanel.transform, uiFont, "Mati untuk Melewati Rintangan", 30, FontStyle.Italic,
-                    new Color(0.45f, 0.92f, 1f, 1f), TextAnchor.MiddleCenter);
-                var sRt = subText.rectTransform;
-                sRt.anchorMin = new Vector2(0f, 0f);
-                sRt.anchorMax = new Vector2(1f, 0.42f);
-                sRt.offsetMin = Vector2.zero;
-                sRt.offsetMax = Vector2.zero;
-                AddTextOutlineAndShadow(subText.gameObject, new Color(0.02f, 0.08f, 0.12f, 0.95f), new Vector2(1.5f, -1.5f));
+                    var logoImg = logoGo.AddComponent<Image>();
+                    logoImg.sprite = titleLogoSprite;
+                    logoImg.preserveAspect = true;
+                    logoImg.raycastTarget = false;
+                    logoImg.color = Color.white;
 
-                // 4. Menu Button Stack (PLAY, SETTINGS, CREDIT, KELUAR)
+                    var logoShadow = logoGo.AddComponent<Shadow>();
+                    logoShadow.effectColor = new Color(0.05f, 0.03f, 0.02f, 0.90f);
+                    logoShadow.effectDistance = new Vector2(3f, -3f);
+                }
+                else
+                {
+                    var titleText = CreateText("TitleText", titlePanel.transform, uiFont, "BLEED TO ASCEND", 74, FontStyle.Bold,
+                        new Color(0.96f, 0.84f, 0.56f, 1f), TextAnchor.MiddleCenter);
+                    var tRt = titleText.rectTransform;
+                    tRt.anchorMin = Vector2.zero;
+                    tRt.anchorMax = Vector2.one;
+                    tRt.offsetMin = Vector2.zero;
+                    tRt.offsetMax = Vector2.zero;
+                    AddTextOutlineAndShadow(titleText.gameObject, new Color(0.08f, 0.05f, 0.03f, 0.95f), new Vector2(2f, -2f));
+                }
+
+                // 4. Menu Button Stack (Custom PLAY, SETTING, CREDIT, Custom EXIT)
                 var menuPanel = CreateUIObject("MenuButtons", canvasGo.transform);
                 var menuRt = menuPanel.GetComponent<RectTransform>();
                 menuRt.anchorMin = new Vector2(0.5f, 0f);
                 menuRt.anchorMax = new Vector2(0.5f, 0f);
                 menuRt.pivot = new Vector2(0.5f, 0f);
-                menuRt.anchoredPosition = new Vector2(0f, 58f);
-                menuRt.sizeDelta = new Vector2(400f, 300f);
+                menuRt.anchoredPosition = new Vector2(0f, 28f);
+                menuRt.sizeDelta = new Vector2(330f, 426f);
 
                 var vlg = menuPanel.AddComponent<VerticalLayoutGroup>();
-                vlg.spacing = 14f;
+                vlg.spacing = 10f;
                 vlg.childAlignment = TextAnchor.MiddleCenter;
                 vlg.childControlWidth = true;
                 vlg.childControlHeight = false;
                 vlg.childForceExpandWidth = true;
                 vlg.childForceExpandHeight = false;
 
-                var playBtn = CreateMenuButton("PlayButton", menuPanel.transform, uiFont, "PLAY",
-                    new Color(0.14f, 0.10f, 0.09f, 0.92f),
-                    new Color(0.28f, 0.19f, 0.14f, 0.96f),
-                    new Color(0.80f, 0.62f, 0.30f, 1f),
-                    new Color(0.98f, 0.90f, 0.64f, 1f), 62f);
+                var playBtn = playBtnSprite != null
+                    ? CreateSpriteButton("PlayButton", menuPanel.transform, playBtnSprite, 99f)
+                    : CreateMenuButton("PlayButton", menuPanel.transform, uiFont, "PLAY",
+                        new Color(0.14f, 0.10f, 0.09f, 0.92f),
+                        new Color(0.28f, 0.19f, 0.14f, 0.96f),
+                        new Color(0.80f, 0.62f, 0.30f, 1f),
+                        new Color(0.98f, 0.90f, 0.64f, 1f), 62f);
 
-                var settingsBtn = CreateMenuButton("SettingsButton", menuPanel.transform, uiFont, "SETTINGS",
-                    new Color(0.10f, 0.11f, 0.14f, 0.92f),
-                    new Color(0.18f, 0.21f, 0.27f, 0.96f),
-                    new Color(0.65f, 0.66f, 0.72f, 1f),
-                    new Color(0.92f, 0.92f, 0.94f, 1f), 62f);
+                var settingsBtn = settingBtnSprite != null
+                    ? CreateSpriteButton("SettingsButton", menuPanel.transform, settingBtnSprite, 99f)
+                    : CreateMenuButton("SettingsButton", menuPanel.transform, uiFont, "SETTING",
+                        new Color(0.10f, 0.11f, 0.14f, 0.92f),
+                        new Color(0.18f, 0.21f, 0.27f, 0.96f),
+                        new Color(0.65f, 0.66f, 0.72f, 1f),
+                        new Color(0.92f, 0.92f, 0.94f, 1f), 62f);
 
-                var creditBtn = CreateMenuButton("CreditButton", menuPanel.transform, uiFont, "CREDIT",
-                    new Color(0.08f, 0.11f, 0.14f, 0.92f),
-                    new Color(0.14f, 0.22f, 0.28f, 0.96f),
-                    new Color(0.32f, 0.74f, 0.84f, 1f),
-                    new Color(0.75f, 0.94f, 1f, 1f), 62f);
+                var creditBtn = creditBtnSprite != null
+                    ? CreateSpriteButton("CreditButton", menuPanel.transform, creditBtnSprite, 99f)
+                    : CreateMenuButton("CreditButton", menuPanel.transform, uiFont, "CREDIT",
+                        new Color(0.08f, 0.11f, 0.14f, 0.92f),
+                        new Color(0.14f, 0.22f, 0.28f, 0.96f),
+                        new Color(0.32f, 0.74f, 0.84f, 1f),
+                        new Color(0.75f, 0.94f, 1f, 1f), 62f);
 
-                var quitBtn = CreateMenuButton("QuitButton", menuPanel.transform, uiFont, "KELUAR",
-                    new Color(0.12f, 0.09f, 0.10f, 0.92f),
-                    new Color(0.24f, 0.13f, 0.14f, 0.96f),
-                    new Color(0.62f, 0.34f, 0.30f, 1f),
-                    new Color(0.92f, 0.76f, 0.72f, 1f), 62f);
+                var quitBtn = exitBtnSprite != null
+                    ? CreateSpriteButton("QuitButton", menuPanel.transform, exitBtnSprite, 99f)
+                    : CreateMenuButton("QuitButton", menuPanel.transform, uiFont, "EXIT",
+                        new Color(0.12f, 0.09f, 0.10f, 0.92f),
+                        new Color(0.24f, 0.13f, 0.14f, 0.96f),
+                        new Color(0.62f, 0.34f, 0.30f, 1f),
+                        new Color(0.92f, 0.76f, 0.72f, 1f), 62f);
 
                 // 5. Settings Modal Panel
                 var settingsPanel = BuildModalBackdrop("SettingsPanel", canvasGo.transform, new Vector2(760f, 440f),
@@ -239,7 +299,7 @@ namespace RFCatacombs.Editor
                 AnchorTop(cTitle.rectTransform, -30f, 60f);
 
                 string credits =
-                    "GHOSTLY SHORTCUT\n" +
+                    "BLEED TO ASCEND\n" +
                     "Mati untuk Melewati Rintangan\n\n" +
                     "• Environment & Tileset Art:\n" +
                     "  Rogue Fantasy Catacombs (RF_Catacombs_v1.0) by Szadi art\n\n" +
@@ -279,6 +339,10 @@ namespace RFCatacombs.Editor
 
                 settingsPanel.SetActive(false);
                 creditPanel.SetActive(false);
+
+                // 8. Main Menu Background Music
+                if (File.Exists(MainMenuMusicAssetPath))
+                    AudioBuilder.CreateMusicObject("MainMenuMusic", MainMenuMusicAssetPath, 0.65f);
 
                 EditorSceneManager.MarkSceneDirty(scene);
                 EditorSceneManager.SaveScene(scene, MainMenuScenePath);
@@ -409,21 +473,89 @@ namespace RFCatacombs.Editor
             rt.sizeDelta = size;
         }
 
-        private static Sprite ConfigureBackgroundSprite()
+        private static Sprite ConfigureUISprite(string assetPath)
         {
-            var importer = AssetImporter.GetAtPath(BackgroundAssetPath) as TextureImporter;
+            var importer = PrepareUISpriteImporter(assetPath);
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.SaveAndReimport();
+
+            return AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+        }
+
+        private static Sprite ConfigureSlicedUISprite(string assetPath, string spriteName, Rect cropRect)
+        {
+            var importer = PrepareUISpriteImporter(assetPath);
+            importer.spriteImportMode = SpriteImportMode.Multiple;
+            importer.SaveAndReimport();
+
+            var factory = new SpriteDataProviderFactories();
+            factory.Init();
+            var dataProvider = factory.GetSpriteEditorDataProviderFromObject(importer);
+            dataProvider.InitSpriteEditorDataProvider();
+
+            var rect = new SpriteRect
+            {
+                name = spriteName,
+                rect = cropRect,
+                alignment = SpriteAlignment.Center,
+                pivot = new Vector2(0.5f, 0.5f),
+                spriteID = GUID.Generate()
+            };
+            dataProvider.SetSpriteRects(new[] { rect });
+
+            var nameFileId = dataProvider.GetDataProvider<ISpriteNameFileIdDataProvider>();
+            if (nameFileId != null)
+            {
+                nameFileId.SetNameFileIdPairs(new[] { new SpriteNameFileIdPair(rect.name, rect.spriteID) });
+            }
+
+            dataProvider.Apply();
+            importer.SaveAndReimport();
+
+            foreach (var obj in AssetDatabase.LoadAllAssetsAtPath(assetPath))
+            {
+                if (obj is Sprite sprite && sprite.name == spriteName)
+                    return sprite;
+            }
+            return AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+        }
+
+        private static TextureImporter PrepareUISpriteImporter(string assetPath)
+        {
+            var importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
             if (importer == null)
-                throw new FileNotFoundException("Missing Main Menu background at " + BackgroundAssetPath);
+                throw new FileNotFoundException("Missing UI texture at " + assetPath);
 
             importer.textureType = TextureImporterType.Sprite;
-            importer.spriteImportMode = SpriteImportMode.Single;
             importer.filterMode = FilterMode.Bilinear;
             importer.textureCompression = TextureImporterCompression.CompressedHQ;
             importer.mipmapEnabled = false;
             importer.wrapMode = TextureWrapMode.Clamp;
-            importer.SaveAndReimport();
+            return importer;
+        }
 
-            return AssetDatabase.LoadAssetAtPath<Sprite>(BackgroundAssetPath);
+        private static Button CreateSpriteButton(string name, Transform parent, Sprite sprite, float height)
+        {
+            var go = CreateUIObject(name, parent);
+            var rt = go.GetComponent<RectTransform>();
+            rt.sizeDelta = new Vector2(330f, height);
+
+            var img = go.AddComponent<Image>();
+            img.sprite = sprite;
+            img.preserveAspect = true;
+            img.color = Color.white;
+
+            var btn = go.AddComponent<Button>();
+            btn.targetGraphic = img;
+            var colors = btn.colors;
+            colors.normalColor = new Color(0.94f, 0.94f, 0.94f, 1f);
+            colors.highlightedColor = Color.white;
+            colors.selectedColor = Color.white;
+            colors.pressedColor = new Color(0.72f, 0.72f, 0.72f, 1f);
+            colors.colorMultiplier = 1f;
+            colors.fadeDuration = 0.08f;
+            btn.colors = colors;
+            return btn;
         }
 
         private static void RegisterBuildSettingsScenes()
