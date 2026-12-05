@@ -21,7 +21,7 @@ namespace RFCatacombs.Editor
     {
         private const string BackgroundAssetPath = "Assets/asset/UI/MainMenu_Background.jpg";
         private const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
-        private const string CatacombsScenePath = "Assets/Scenes/CatacombsScene.unity";
+        private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
         private const string SampleScenePath = "Assets/Scenes/SampleScene.unity";
 
         static MainMenuBuilder()
@@ -50,7 +50,10 @@ namespace RFCatacombs.Editor
         {
             if (!File.Exists(MainMenuScenePath)) return true;
             string content = File.ReadAllText(MainMenuScenePath);
-            return !content.Contains("MainMenu_Canvas") || !content.Contains("SettingsPanel") || !content.Contains("CreditPanel");
+            return !content.Contains("MainMenu_Canvas")
+                || !content.Contains("SettingsPanel")
+                || !content.Contains("CreditPanel")
+                || content.Contains("CatacombsScene");
         }
 
         [MenuItem("Tools/RF Catacombs/Build Main Menu")]
@@ -261,7 +264,7 @@ namespace RFCatacombs.Editor
                 // 7. Wire MainMenuController on Canvas
                 var ctrl = canvasGo.AddComponent<MainMenuController>();
                 var so = new SerializedObject(ctrl);
-                so.FindProperty("gameSceneName").stringValue = "CatacombsScene";
+                so.FindProperty("gameSceneName").stringValue = "Gameplay";
                 so.FindProperty("playButton").objectReferenceValue = playBtn;
                 so.FindProperty("settingsButton").objectReferenceValue = settingsBtn;
                 so.FindProperty("creditButton").objectReferenceValue = creditBtn;
@@ -428,8 +431,8 @@ namespace RFCatacombs.Editor
             var scenes = new List<EditorBuildSettingsScene>();
             if (File.Exists(MainMenuScenePath))
                 scenes.Add(new EditorBuildSettingsScene(MainMenuScenePath, true));
-            if (File.Exists(CatacombsScenePath))
-                scenes.Add(new EditorBuildSettingsScene(CatacombsScenePath, true));
+            if (File.Exists(GameplayScenePath))
+                scenes.Add(new EditorBuildSettingsScene(GameplayScenePath, true));
             if (File.Exists(SampleScenePath))
                 scenes.Add(new EditorBuildSettingsScene(SampleScenePath, false));
 

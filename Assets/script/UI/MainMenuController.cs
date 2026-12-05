@@ -15,7 +15,7 @@ namespace RFCatacombs.UI
         private const string FullscreenPrefKey = "Fullscreen";
 
         [Header("Scene Navigation")]
-        [SerializeField] private string gameSceneName = "CatacombsScene";
+        [SerializeField] private string gameSceneName = "Gameplay";
 
         [Header("Menu Buttons")]
         [SerializeField] private Button playButton = null;

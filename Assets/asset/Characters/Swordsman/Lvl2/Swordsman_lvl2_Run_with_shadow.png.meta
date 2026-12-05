@@ -1,0 +1,949 @@
+fileFormatVersion: 2
+guid: 3be0c21ba799e6b4393f76123b39482e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7282235729796628917
+    second: Swordsman_lvl2_Run_with_shadow_0
+  - first:
+      213: -8096606450647522292
+    second: Swordsman_lvl2_Run_with_shadow_1
+  - first:
+      213: 7520601066798147531
+    second: Swordsman_lvl2_Run_with_shadow_2
+  - first:
+      213: -326122053731977849
+    second: Swordsman_lvl2_Run_with_shadow_3
+  - first:
+      213: -480020681848220765
+    second: Swordsman_lvl2_Run_with_shadow_4
+  - first:
+      213: -2443117457126079259
+    second: Swordsman_lvl2_Run_with_shadow_5
+  - first:
+      213: -19475281971823584
+    second: Swordsman_lvl2_Run_with_shadow_6
+  - first:
+      213: 2755361052527670513
+    second: Swordsman_lvl2_Run_with_shadow_7
+  - first:
+      213: -734215130553791978
+    second: Swordsman_lvl2_Run_with_shadow_8
+  - first:
+      213: 375661905853968443
+    second: Swordsman_lvl2_Run_with_shadow_9
+  - first:
+      213: -521345212950275773
+    second: Swordsman_lvl2_Run_with_shadow_10
+  - first:
+      213: -2285524516722410442
+    second: Swordsman_lvl2_Run_with_shadow_11
+  - first:
+      213: -1341438233764810973
+    second: Swordsman_lvl2_Run_with_shadow_12
+  - first:
+      213: -5680305575562723303
+    second: Swordsman_lvl2_Run_with_shadow_13
+  - first:
+      213: -3945055509426992981
+    second: Swordsman_lvl2_Run_with_shadow_14
+  - first:
+      213: -2532959790528522040
+    second: Swordsman_lvl2_Run_with_shadow_15
+  - first:
+      213: 3990110358283422853
+    second: Swordsman_lvl2_Run_with_shadow_16
+  - first:
+      213: 7366339677959346384
+    second: Swordsman_lvl2_Run_with_shadow_17
+  - first:
+      213: 7619804248289711786
+    second: Swordsman_lvl2_Run_with_shadow_18
+  - first:
+      213: 2498394299719653628
+    second: Swordsman_lvl2_Run_with_shadow_19
+  - first:
+      213: 8439208387563655065
+    second: Swordsman_lvl2_Run_with_shadow_20
+  - first:
+      213: 1578444488129912707
+    second: Swordsman_lvl2_Run_with_shadow_21
+  - first:
+      213: 1226696292976419006
+    second: Swordsman_lvl2_Run_with_shadow_22
+  - first:
+      213: -7989642932186333535
+    second: Swordsman_lvl2_Run_with_shadow_23
+  - first:
+      213: 6191162230830454037
+    second: Swordsman_lvl2_Run_with_shadow_24
+  - first:
+      213: 5769781693145141814
+    second: Swordsman_lvl2_Run_with_shadow_25
+  - first:
+      213: 6564108508619467636
+    second: Swordsman_lvl2_Run_with_shadow_26
+  - first:
+      213: -4884694847407222960
+    second: Swordsman_lvl2_Run_with_shadow_27
+  - first:
+      213: 5097580495182589739
+    second: Swordsman_lvl2_Run_with_shadow_28
+  - first:
+      213: 7768758493263845071
+    second: Swordsman_lvl2_Run_with_shadow_29
+  - first:
+      213: 5684939729830555984
+    second: Swordsman_lvl2_Run_with_shadow_30
+  - first:
+      213: 1623761588355030531
+    second: Swordsman_lvl2_Run_with_shadow_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_0
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 208
+        width: 22
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b18f2530d2bf0560800000000000000
+      internalID: 7282235729796628917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_1
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 208
+        width: 22
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c04a40fa45313af80800000000000000
+      internalID: -8096606450647522292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_2
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 208
+        width: 21
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc76deb03da8e5860800000000000000
+      internalID: 7520601066798147531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_3
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 208
+        width: 21
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78572e158b1697bf0800000000000000
+      internalID: -326122053731977849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_4
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 208
+        width: 20
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a3989dabbf9659f0800000000000000
+      internalID: -480020681848220765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_5
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 208
+        width: 20
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e4c17fed9d481ed0800000000000000
+      internalID: -2443117457126079259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_6
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 208
+        width: 20
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02c3b20955fcabff0800000000000000
+      internalID: -19475281971823584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_7
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 208
+        width: 21
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f4bbdb57420d3620800000000000000
+      internalID: 2755361052527670513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_8
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 144
+        width: 18
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61acf929a3b8fc5f0800000000000000
+      internalID: -734215130553791978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_9
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 144
+        width: 17
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b307216538e963500800000000000000
+      internalID: 375661905853968443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_10
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 144
+        width: 18
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3499fb08a4fc3c8f0800000000000000
+      internalID: -521345212950275773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_11
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 144
+        width: 17
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63c705faf8f2840e0800000000000000
+      internalID: -2285524516722410442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_12
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 144
+        width: 18
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32f225c9801426de0800000000000000
+      internalID: -1341438233764810973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_13
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 144
+        width: 17
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 910c9e0bc208b21b0800000000000000
+      internalID: -5680305575562723303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_14
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 144
+        width: 18
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba8086d7ae85049c0800000000000000
+      internalID: -3945055509426992981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_15
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 144
+        width: 17
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c8133f9d7e19dcd0800000000000000
+      internalID: -2532959790528522040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_16
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 80
+        width: 19
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58c0718fa38bf5730800000000000000
+      internalID: 3990110358283422853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_17
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 80
+        width: 17
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d8d1a798ee7a3660800000000000000
+      internalID: 7366339677959346384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_18
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 80
+        width: 19
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa61255a79bfeb960800000000000000
+      internalID: 7619804248289711786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_19
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 80
+        width: 18
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf896a7e0641ca220800000000000000
+      internalID: 2498394299719653628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_20
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 80
+        width: 19
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99f8a3ec0571e1570800000000000000
+      internalID: 8439208387563655065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_21
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 80
+        width: 17
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38f18a426e2c7e510800000000000000
+      internalID: 1578444488129912707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_22
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 80
+        width: 19
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb0e52677c9160110800000000000000
+      internalID: 1226696292976419006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_23
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 80
+        width: 18
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aeb2d885161f1190800000000000000
+      internalID: -7989642932186333535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_24
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 16
+        width: 20
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 515d67b2f3d6be550800000000000000
+      internalID: 6191162230830454037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_25
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 16
+        width: 19
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 632d77b51e1621050800000000000000
+      internalID: 5769781693145141814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_26
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 16
+        width: 18
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47be16319e5681b50800000000000000
+      internalID: 6564108508619467636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_27
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 16
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05f8c10aae3163cb0800000000000000
+      internalID: -4884694847407222960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_28
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 16
+        width: 19
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2f6155c37e3eb640800000000000000
+      internalID: 5097580495182589739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_29
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 16
+        width: 20
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc65ac060bc20db60800000000000000
+      internalID: 7768758493263845071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_30
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 16
+        width: 21
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0513e0e6096f4ee40800000000000000
+      internalID: 5684939729830555984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Run_with_shadow_31
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 16
+        width: 20
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30e53d1cf82c88610800000000000000
+      internalID: 1623761588355030531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Swordsman_lvl2_Run_with_shadow_0: 7282235729796628917
+      Swordsman_lvl2_Run_with_shadow_1: -8096606450647522292
+      Swordsman_lvl2_Run_with_shadow_10: -521345212950275773
+      Swordsman_lvl2_Run_with_shadow_11: -2285524516722410442
+      Swordsman_lvl2_Run_with_shadow_12: -1341438233764810973
+      Swordsman_lvl2_Run_with_shadow_13: -5680305575562723303
+      Swordsman_lvl2_Run_with_shadow_14: -3945055509426992981
+      Swordsman_lvl2_Run_with_shadow_15: -2532959790528522040
+      Swordsman_lvl2_Run_with_shadow_16: 3990110358283422853
+      Swordsman_lvl2_Run_with_shadow_17: 7366339677959346384
+      Swordsman_lvl2_Run_with_shadow_18: 7619804248289711786
+      Swordsman_lvl2_Run_with_shadow_19: 2498394299719653628
+      Swordsman_lvl2_Run_with_shadow_2: 7520601066798147531
+      Swordsman_lvl2_Run_with_shadow_20: 8439208387563655065
+      Swordsman_lvl2_Run_with_shadow_21: 1578444488129912707
+      Swordsman_lvl2_Run_with_shadow_22: 1226696292976419006
+      Swordsman_lvl2_Run_with_shadow_23: -7989642932186333535
+      Swordsman_lvl2_Run_with_shadow_24: 6191162230830454037
+      Swordsman_lvl2_Run_with_shadow_25: 5769781693145141814
+      Swordsman_lvl2_Run_with_shadow_26: 6564108508619467636
+      Swordsman_lvl2_Run_with_shadow_27: -4884694847407222960
+      Swordsman_lvl2_Run_with_shadow_28: 5097580495182589739
+      Swordsman_lvl2_Run_with_shadow_29: 7768758493263845071
+      Swordsman_lvl2_Run_with_shadow_3: -326122053731977849
+      Swordsman_lvl2_Run_with_shadow_30: 5684939729830555984
+      Swordsman_lvl2_Run_with_shadow_31: 1623761588355030531
+      Swordsman_lvl2_Run_with_shadow_4: -480020681848220765
+      Swordsman_lvl2_Run_with_shadow_5: -2443117457126079259
+      Swordsman_lvl2_Run_with_shadow_6: -19475281971823584
+      Swordsman_lvl2_Run_with_shadow_7: 2755361052527670513
+      Swordsman_lvl2_Run_with_shadow_8: -734215130553791978
+      Swordsman_lvl2_Run_with_shadow_9: 375661905853968443
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

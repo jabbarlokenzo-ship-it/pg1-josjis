@@ -1,0 +1,845 @@
+fileFormatVersion: 2
+guid: 101215df226d9364caaaa89690a3f0ef
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4315297402074710378
+    second: Swordsman_lvl2_Death_with_shadow_0
+  - first:
+      213: -2598462661723328821
+    second: Swordsman_lvl2_Death_with_shadow_1
+  - first:
+      213: 6626827133265504361
+    second: Swordsman_lvl2_Death_with_shadow_2
+  - first:
+      213: -9215412343025165997
+    second: Swordsman_lvl2_Death_with_shadow_3
+  - first:
+      213: -3830386544122848893
+    second: Swordsman_lvl2_Death_with_shadow_4
+  - first:
+      213: 2406513842718942939
+    second: Swordsman_lvl2_Death_with_shadow_5
+  - first:
+      213: -6217228448362749864
+    second: Swordsman_lvl2_Death_with_shadow_6
+  - first:
+      213: 6278119041055517776
+    second: Swordsman_lvl2_Death_with_shadow_7
+  - first:
+      213: -45084175467216159
+    second: Swordsman_lvl2_Death_with_shadow_8
+  - first:
+      213: 3876465745691872649
+    second: Swordsman_lvl2_Death_with_shadow_9
+  - first:
+      213: 8849459934449226960
+    second: Swordsman_lvl2_Death_with_shadow_10
+  - first:
+      213: -2063886042564417240
+    second: Swordsman_lvl2_Death_with_shadow_11
+  - first:
+      213: 6312010554483025811
+    second: Swordsman_lvl2_Death_with_shadow_12
+  - first:
+      213: 6540327423455950241
+    second: Swordsman_lvl2_Death_with_shadow_13
+  - first:
+      213: -2179172722816975194
+    second: Swordsman_lvl2_Death_with_shadow_14
+  - first:
+      213: -2871425779992452281
+    second: Swordsman_lvl2_Death_with_shadow_15
+  - first:
+      213: 8470224447433154866
+    second: Swordsman_lvl2_Death_with_shadow_16
+  - first:
+      213: -908549762247083062
+    second: Swordsman_lvl2_Death_with_shadow_17
+  - first:
+      213: 4325506399700869284
+    second: Swordsman_lvl2_Death_with_shadow_18
+  - first:
+      213: 7941507109764051898
+    second: Swordsman_lvl2_Death_with_shadow_19
+  - first:
+      213: 682927436288676840
+    second: Swordsman_lvl2_Death_with_shadow_20
+  - first:
+      213: -9216750383740357698
+    second: Swordsman_lvl2_Death_with_shadow_21
+  - first:
+      213: 6849167711462530416
+    second: Swordsman_lvl2_Death_with_shadow_22
+  - first:
+      213: 3803896699484886072
+    second: Swordsman_lvl2_Death_with_shadow_23
+  - first:
+      213: -4702388567681332316
+    second: Swordsman_lvl2_Death_with_shadow_24
+  - first:
+      213: 6328141346687254967
+    second: Swordsman_lvl2_Death_with_shadow_25
+  - first:
+      213: 5508552091740692103
+    second: Swordsman_lvl2_Death_with_shadow_26
+  - first:
+      213: -3617701402952004274
+    second: Swordsman_lvl2_Death_with_shadow_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_0
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 208
+        width: 21
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6144deaf1403eb30800000000000000
+      internalID: 4315297402074710378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_1
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 208
+        width: 24
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bce6dd5f9f760fbd0800000000000000
+      internalID: -2598462661723328821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_2
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 208
+        width: 27
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 968e532da2837fb50800000000000000
+      internalID: 6626827133265504361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_3
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 208
+        width: 27
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3591c33ac474c1080800000000000000
+      internalID: -9215412343025165997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_4
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 208
+        width: 28
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3891f1d7bbbb7dac0800000000000000
+      internalID: -3830386544122848893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_5
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 208
+        width: 28
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd6a256f697a56120800000000000000
+      internalID: 2406513842718942939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_6
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 208
+        width: 28
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 850a2ef9aa7f7b9a0800000000000000
+      internalID: -6217228448362749864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_7
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 144
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05ceab3410c502750800000000000000
+      internalID: 6278119041055517776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_8
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 144
+        width: 24
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e209486e24df5ff0800000000000000
+      internalID: -45084175467216159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_9
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 144
+        width: 26
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98d0febae09fbc530800000000000000
+      internalID: 3876465745691872649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_10
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 144
+        width: 25
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d4d5e68ce89fca70800000000000000
+      internalID: 8849459934449226960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_11
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 144
+        width: 28
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 829af08449a9b53e0800000000000000
+      internalID: -2063886042564417240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_12
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 144
+        width: 28
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3972a762824c89750800000000000000
+      internalID: 6312010554483025811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_13
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 144
+        width: 28
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a576d5b329e3ca50800000000000000
+      internalID: 6540327423455950241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_14
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 80
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aef54054f502c1e0800000000000000
+      internalID: -2179172722816975194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_15
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 80
+        width: 24
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 743a6a07775a628d0800000000000000
+      internalID: -2871425779992452281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_16
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 80
+        width: 26
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 231251df1484c8570800000000000000
+      internalID: 8470224447433154866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_17
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 80
+        width: 25
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acb3f701ece2463f0800000000000000
+      internalID: -908549762247083062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_18
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 80
+        width: 28
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a069db2729470c30800000000000000
+      internalID: 4325506399700869284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_19
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 80
+        width: 28
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab3b9b2f3a6e53e60800000000000000
+      internalID: 7941507109764051898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_20
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 80
+        width: 28
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e3da5f82ee3a7900800000000000000
+      internalID: 682927436288676840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_21
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 16
+        width: 22
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb3f5b1cb56871080800000000000000
+      internalID: -9216750383740357698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_22
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 16
+        width: 25
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07d9cc0ceb12d0f50800000000000000
+      internalID: 6849167711462530416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_23
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 16
+        width: 28
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 834d31fe4e72ac430800000000000000
+      internalID: 3803896699484886072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_24
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 16
+        width: 28
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ab0f731382cdbeb0800000000000000
+      internalID: -4702388567681332316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_25
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 16
+        width: 28
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b181c1e60312d750800000000000000
+      internalID: 6328141346687254967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_26
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 16
+        width: 28
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78e50fe11fe427c40800000000000000
+      internalID: 5508552091740692103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swordsman_lvl2_Death_with_shadow_27
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 16
+        width: 28
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4d0d9dcdb75bcdc0800000000000000
+      internalID: -3617701402952004274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Swordsman_lvl2_Death_with_shadow_0: 4315297402074710378
+      Swordsman_lvl2_Death_with_shadow_1: -2598462661723328821
+      Swordsman_lvl2_Death_with_shadow_10: 8849459934449226960
+      Swordsman_lvl2_Death_with_shadow_11: -2063886042564417240
+      Swordsman_lvl2_Death_with_shadow_12: 6312010554483025811
+      Swordsman_lvl2_Death_with_shadow_13: 6540327423455950241
+      Swordsman_lvl2_Death_with_shadow_14: -2179172722816975194
+      Swordsman_lvl2_Death_with_shadow_15: -2871425779992452281
+      Swordsman_lvl2_Death_with_shadow_16: 8470224447433154866
+      Swordsman_lvl2_Death_with_shadow_17: -908549762247083062
+      Swordsman_lvl2_Death_with_shadow_18: 4325506399700869284
+      Swordsman_lvl2_Death_with_shadow_19: 7941507109764051898
+      Swordsman_lvl2_Death_with_shadow_2: 6626827133265504361
+      Swordsman_lvl2_Death_with_shadow_20: 682927436288676840
+      Swordsman_lvl2_Death_with_shadow_21: -9216750383740357698
+      Swordsman_lvl2_Death_with_shadow_22: 6849167711462530416
+      Swordsman_lvl2_Death_with_shadow_23: 3803896699484886072
+      Swordsman_lvl2_Death_with_shadow_24: -4702388567681332316
+      Swordsman_lvl2_Death_with_shadow_25: 6328141346687254967
+      Swordsman_lvl2_Death_with_shadow_26: 5508552091740692103
+      Swordsman_lvl2_Death_with_shadow_27: -3617701402952004274
+      Swordsman_lvl2_Death_with_shadow_3: -9215412343025165997
+      Swordsman_lvl2_Death_with_shadow_4: -3830386544122848893
+      Swordsman_lvl2_Death_with_shadow_5: 2406513842718942939
+      Swordsman_lvl2_Death_with_shadow_6: -6217228448362749864
+      Swordsman_lvl2_Death_with_shadow_7: 6278119041055517776
+      Swordsman_lvl2_Death_with_shadow_8: -45084175467216159
+      Swordsman_lvl2_Death_with_shadow_9: 3876465745691872649
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
