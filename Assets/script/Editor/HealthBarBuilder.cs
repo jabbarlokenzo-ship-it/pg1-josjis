@@ -291,7 +291,7 @@ namespace RFCatacombs.Editor
             return ordered;
         }
 
-        private static Sprite ConfigureSlicedUISprite(string assetPath, string spriteName, Rect cropRect)
+        public static Sprite ConfigureSlicedUISprite(string assetPath, string spriteName, Rect cropRect)
         {
             if (!File.Exists(assetPath))
                 return null;
@@ -440,9 +440,10 @@ namespace RFCatacombs.Editor
             hpTextRt.anchoredPosition = new Vector2(0f, 8f);
             hpTextRt.sizeDelta = new Vector2(-24f, 28f);
 
+            int initialHp = playerHealth != null ? playerHealth.MaxHealth : 4;
             var hpText = hpTextGo.AddComponent<Text>();
             hpText.font = uiFont;
-            hpText.text = "HP  4 / 4";
+            hpText.text = $"HP  {initialHp} / {initialHp}";
             hpText.fontSize = 21;
             hpText.fontStyle = FontStyle.Bold;
             hpText.color = new Color(0.96f, 0.90f, 0.72f, 1f);

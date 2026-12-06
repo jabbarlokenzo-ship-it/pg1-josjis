@@ -25,6 +25,8 @@ namespace RFCatacombs.Player
         private Vector2 lastFacing = new Vector2(0f, -1f);
         private bool isRunning;
 
+        public Vector2 FacingDirection => lastFacing;
+
         private void Awake()
         {
             rb = GetComponent<Rigidbody2D>();

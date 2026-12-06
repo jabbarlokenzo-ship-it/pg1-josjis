@@ -20,7 +20,8 @@ namespace RFCatacombs.Editor
         private const string Gameplay3ScenePath = "Assets/Scenes/Gameplay3.unity";
         private const string TilesPath = "Assets/asset/RF_Catacombs/Tiles";
         private const string PrefabsPath = "Assets/asset/RF_Catacombs/Prefabs";
-        private const string PlayerPrefabPath = "Assets/asset/Characters/Swordsman/Prefabs/Player_Swordsman.prefab";
+        private const string PlayerPrefabPath = "Assets/asset/Characters/Swordsman/Prefabs/Player_Swordsman_Lvl3.prefab";
+        private const string FallbackPlayerPrefabPath = "Assets/asset/Characters/Swordsman/Prefabs/Player_Swordsman.prefab";
         private const string GameplayBgmPath = "Assets/asset/Audio/Gameplay_BGM.mp3";
 
         static ArenaBuilder()
@@ -51,10 +52,20 @@ namespace RFCatacombs.Editor
                 return false;
 
             string text = File.ReadAllText(Gameplay3ScenePath);
-            return !text.Contains("Arena_BossChamber")
+            if (!text.Contains("Arena_BossChamber")
                 || text.Contains("Zone_North_Apex")
                 || text.Contains("RoomChests")
-                || text.Contains("HazardPits");
+                || text.Contains("HazardPits"))
+                return true;
+
+            if (File.Exists(PlayerPrefabPath))
+            {
+                string lvl3Guid = AssetDatabase.AssetPathToGUID(PlayerPrefabPath);
+                if (!string.IsNullOrEmpty(lvl3Guid) && !text.Contains(lvl3Guid))
+                    return true;
+            }
+
+            return false;
         }
 
         [MenuItem("Tools/RF Catacombs/Build Gameplay3 Monster Arena")]
@@ -268,8 +279,13 @@ namespace RFCatacombs.Editor
                 }
                 Physics2D.SyncTransforms();
 
-                // Spawn Player_Swordsman in lower arena facing open space for monster fight
+                // Spawn upgraded Lvl3 Player_Swordsman (with Left-Click attack) in lower arena
+                if (!File.Exists(PlayerPrefabPath))
+                    PlayerBuilder.BuildPlayer();
+
                 var playerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PlayerPrefabPath);
+                if (playerPrefab == null)
+                    playerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(FallbackPlayerPrefabPath);
                 if (playerPrefab != null)
                 {
                     var playerInst = (GameObject)PrefabUtility.InstantiatePrefab(playerPrefab, scene);
@@ -280,10 +296,11 @@ namespace RFCatacombs.Editor
                     follow.SetTarget(playerInst.transform, snapImmediately: true);
                 }
 
-                // Monster spawn placeholder anchor in north arena half
+                // Monster spawn anchor & Witch Doctor boss in north arena half
                 var monsterSpawn = new GameObject("MonsterSpawnPoint");
                 monsterSpawn.transform.SetParent(arenaZone.transform, false);
                 monsterSpawn.transform.position = new Vector3(0f, 3.5f, 0f);
+                MonsterBuilder.EnsureBossInActiveScene();
 
                 // Gameplay Music & HUD
                 if (File.Exists(GameplayBgmPath))

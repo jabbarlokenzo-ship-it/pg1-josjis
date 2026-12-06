@@ -18,11 +18,21 @@ namespace RFCatacombs.UI
 
         private static ArrowStoryUI instance;
 
+        private const float BackdropFadeDuration = 0.95f;
+        private const float TextFadeDelay = 0.45f;
+        private const float TextFadeDuration = 1.15f;
+        private const float HintFadeDuration = 0.55f;
+
         private GameObject overlayRoot;
+        private CanvasGroup panelCanvasGroup;
+        private CanvasGroup textCanvasGroup;
+        private CanvasGroup hintCanvasGroup;
         private Text storyText;
         private Text hintText;
         private readonly Queue<string> pendingMessages = new Queue<string>();
         private Action onSequenceCompleted;
+        private float fadeElapsed;
+        private float slideTextElapsed;
         private float dismissReadyTimer;
         private bool isShowing;
         private PlayerMovement pausedMovement;
@@ -85,9 +95,29 @@ namespace RFCatacombs.UI
             if (!isShowing)
                 return;
 
+            float dt = Time.unscaledDeltaTime;
+            fadeElapsed += dt;
+            slideTextElapsed += dt;
+
+            if (panelCanvasGroup != null)
+                panelCanvasGroup.alpha = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(fadeElapsed / BackdropFadeDuration));
+
+            if (textCanvasGroup != null)
+            {
+                float textProgress = Mathf.Clamp01((slideTextElapsed - TextFadeDelay) / TextFadeDuration);
+                textCanvasGroup.alpha = Mathf.SmoothStep(0f, 1f, textProgress);
+            }
+
+            if (hintCanvasGroup != null)
+            {
+                float hintStart = TextFadeDelay + TextFadeDuration * 0.75f;
+                float hintProgress = Mathf.Clamp01((slideTextElapsed - hintStart) / HintFadeDuration);
+                hintCanvasGroup.alpha = Mathf.SmoothStep(0f, 1f, hintProgress);
+            }
+
             if (dismissReadyTimer > 0f)
             {
-                dismissReadyTimer -= Time.unscaledDeltaTime;
+                dismissReadyTimer -= dt;
                 return;
             }
 
@@ -122,10 +152,14 @@ namespace RFCatacombs.UI
             if (pendingMessages.Count == 0)
                 pendingMessages.Enqueue(DefaultStoryText);
 
-            DisplayNextMessage();
+            if (panelCanvasGroup != null)
+                panelCanvasGroup.alpha = 0f;
+
+            fadeElapsed = 0f;
+            DisplayNextMessage(fromSlideAdvance: false);
             PausePlayerMovement();
             isShowing = true;
-            dismissReadyTimer = 0.4f;
+            dismissReadyTimer = TextFadeDelay + TextFadeDuration * 0.65f;
             overlayRoot.SetActive(true);
         }
 
@@ -133,15 +167,15 @@ namespace RFCatacombs.UI
         {
             if (pendingMessages.Count > 0)
             {
-                DisplayNextMessage();
-                dismissReadyTimer = 0.35f;
+                DisplayNextMessage(fromSlideAdvance: true);
+                dismissReadyTimer = 0.75f;
                 return;
             }
 
             Hide();
         }
 
-        private void DisplayNextMessage()
+        private void DisplayNextMessage(bool fromSlideAdvance)
         {
             if (storyText != null && pendingMessages.Count > 0)
                 storyText.text = pendingMessages.Dequeue();
@@ -152,6 +186,12 @@ namespace RFCatacombs.UI
                     ? "Klik layar atau tekan Spasi / E untuk teks berikutnya..."
                     : "Klik layar atau tekan Spasi / E untuk melanjutkan";
             }
+
+            slideTextElapsed = fromSlideAdvance ? TextFadeDelay : 0f;
+            if (textCanvasGroup != null)
+                textCanvasGroup.alpha = 0f;
+            if (hintCanvasGroup != null)
+                hintCanvasGroup.alpha = 0f;
         }
 
         public void Hide()
@@ -196,11 +236,15 @@ namespace RFCatacombs.UI
 
         private void BuildOverlay(GameObject rootGo)
         {
-            var canvas = rootGo.GetComponent<Canvas>() ?? rootGo.AddComponent<Canvas>();
+            var canvas = rootGo.GetComponent<Canvas>();
+            if (canvas == null)
+                canvas = rootGo.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 50;
 
-            var scaler = rootGo.GetComponent<CanvasScaler>() ?? rootGo.AddComponent<CanvasScaler>();
+            var scaler = rootGo.GetComponent<CanvasScaler>();
+            if (scaler == null)
+                scaler = rootGo.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
@@ -219,6 +263,8 @@ namespace RFCatacombs.UI
 
             var bg = overlayRoot.AddComponent<Image>();
             bg.color = Color.black;
+            panelCanvasGroup = overlayRoot.AddComponent<CanvasGroup>();
+            panelCanvasGroup.alpha = 0f;
 
             Font uiFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 
@@ -229,6 +275,8 @@ namespace RFCatacombs.UI
             textRt.anchorMax = Vector2.one;
             textRt.offsetMin = new Vector2(180f, 140f);
             textRt.offsetMax = new Vector2(-180f, -140f);
+            textCanvasGroup = textGo.AddComponent<CanvasGroup>();
+            textCanvasGroup.alpha = 0f;
 
             storyText = textGo.AddComponent<Text>();
             storyText.font = uiFont;
@@ -248,6 +296,8 @@ namespace RFCatacombs.UI
             hintRt.pivot = new Vector2(0.5f, 0f);
             hintRt.anchoredPosition = new Vector2(0f, 44f);
             hintRt.sizeDelta = new Vector2(0f, 40f);
+            hintCanvasGroup = hintGo.AddComponent<CanvasGroup>();
+            hintCanvasGroup.alpha = 0f;
 
             hintText = hintGo.AddComponent<Text>();
             hintText.font = uiFont;

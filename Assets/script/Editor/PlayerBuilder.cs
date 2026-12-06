@@ -21,15 +21,30 @@ namespace RFCatacombs.Editor
     {
         private const string CharBasePath = "Assets/asset/Characters/Swordsman";
         private const string Lvl1Path = CharBasePath + "/Lvl1";
+        private const string Lvl3Path = CharBasePath + "/Lvl3";
         private const string AnimsPath = CharBasePath + "/Animations";
         private const string PrefabsPath = CharBasePath + "/Prefabs";
         private const string PrefabAssetPath = PrefabsPath + "/Player_Swordsman.prefab";
+        private const string Lvl3PrefabAssetPath = PrefabsPath + "/Player_Swordsman_Lvl3.prefab";
         private const string ControllerAssetPath = AnimsPath + "/Swordsman_Controller.controller";
+        private const string Lvl3ControllerAssetPath = AnimsPath + "/Swordsman_Lvl3_Controller.controller";
         private const string GameplayScenePath = "Assets/Scenes/Gameplay.unity";
+        private const string Gameplay2ScenePath = "Assets/Scenes/Gameplay2.unity";
+        private const string Gameplay3ScenePath = "Assets/Scenes/Gameplay3.unity";
+        private const int Lvl1MaxHealth = 4;
+        private const int Gameplay2MaxHealth = 7;
+        private const int Lvl3MaxHealth = 12;
 
-        private const string IdleSheet = Lvl1Path + "/Swordsman_lvl1_Idle_with_shadow.png";
-        private const string WalkSheet = Lvl1Path + "/Swordsman_lvl1_Walk_with_shadow.png";
-        private const string RunSheet = Lvl1Path + "/Swordsman_lvl1_Run_with_shadow.png";
+        private const string Lvl1IdleSheet = Lvl1Path + "/Swordsman_lvl1_Idle_with_shadow.png";
+        private const string Lvl1WalkSheet = Lvl1Path + "/Swordsman_lvl1_Walk_with_shadow.png";
+        private const string Lvl1RunSheet = Lvl1Path + "/Swordsman_lvl1_Run_with_shadow.png";
+
+        private const string Lvl3IdleSheet = Lvl3Path + "/Swordsman_lvl3_Idle_with_shadow.png";
+        private const string Lvl3WalkSheet = Lvl3Path + "/Swordsman_lvl3_Walk_with_shadow.png";
+        private const string Lvl3RunSheet = Lvl3Path + "/Swordsman_lvl3_Run_with_shadow.png";
+        private const string Lvl3AttackSheet = Lvl3Path + "/Swordsman_lvl3_attack_with_shadow.png";
+        private const string Lvl3WalkAttackSheet = Lvl3Path + "/Swordsman_lvl3_Walk_Attack_with_shadow.png";
+        private const string Lvl3RunAttackSheet = Lvl3Path + "/Swordsman_lvl3_Run_Attack_with_shadow.png";
 
         private const int FrameSize = 64;
         private const int Ppu = 16;
@@ -53,16 +68,52 @@ namespace RFCatacombs.Editor
             if (EditorApplication.isPlayingOrWillChangePlaymode)
                 return;
 
-            if (File.Exists(IdleSheet) && NeedsPlayerBuild())
+            if (File.Exists(Lvl1IdleSheet) && NeedsPlayerBuild())
                 BuildPlayer();
         }
 
         private static bool NeedsPlayerBuild()
         {
-            if (!File.Exists(PrefabAssetPath)) return true;
-            if (!File.Exists(GameplayScenePath)) return false;
-            string sceneText = File.ReadAllText(GameplayScenePath);
-            return !sceneText.Contains("Player_Swordsman") || !sceneText.Contains("CameraFollow2D");
+            if (!File.Exists(PrefabAssetPath) || !File.Exists(Lvl3PrefabAssetPath))
+                return true;
+
+            var lvl1Prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabAssetPath);
+            var sr1 = lvl1Prefab != null ? lvl1Prefab.GetComponent<SpriteRenderer>() : null;
+            if (lvl1Prefab == null || lvl1Prefab.GetComponent<PlayerAttack>() != null
+                || sr1 == null || sr1.sprite == null || sr1.sprite.name.StartsWith("Lvl3_"))
+                return true;
+
+            var lvl3Prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Lvl3PrefabAssetPath);
+            var sr3 = lvl3Prefab != null ? lvl3Prefab.GetComponent<SpriteRenderer>() : null;
+            var ph3 = lvl3Prefab != null ? lvl3Prefab.GetComponent<PlayerHealth>() : null;
+            if (lvl3Prefab == null || lvl3Prefab.GetComponent<PlayerAttack>() == null
+                || sr3 == null || sr3.sprite == null || !sr3.sprite.name.StartsWith("Lvl3_")
+                || ph3 == null || ph3.MaxHealth != Lvl3MaxHealth)
+                return true;
+
+            if (File.Exists(Gameplay2ScenePath))
+            {
+                string scene2Text = File.ReadAllText(Gameplay2ScenePath);
+                if (!scene2Text.Contains("propertyPath: maxHealth") || !scene2Text.Contains("HP  7 / 7"))
+                    return true;
+            }
+
+            if (File.Exists(GameplayScenePath))
+            {
+                string sceneText = File.ReadAllText(GameplayScenePath);
+                if (!sceneText.Contains("Player_Swordsman") || !sceneText.Contains("CameraFollow2D"))
+                    return true;
+            }
+
+            if (File.Exists(Gameplay3ScenePath))
+            {
+                string scene3Text = File.ReadAllText(Gameplay3ScenePath);
+                string lvl3Guid = AssetDatabase.AssetPathToGUID(Lvl3PrefabAssetPath);
+                if (scene3Text.Contains("Arena_BossChamber") && !string.IsNullOrEmpty(lvl3Guid) && !scene3Text.Contains(lvl3Guid))
+                    return true;
+            }
+
+            return false;
         }
 
         [MenuItem("Tools/RF Catacombs/Add Player Swordsman to Gameplay")]
@@ -79,22 +130,37 @@ namespace RFCatacombs.Editor
                 EnsureFolder(AnimsPath);
                 EnsureFolder(PrefabsPath);
 
-                // Slice Lvl1 sheets (and configure point-filter PPU on all Swordsman sheets)
+                // Slice both Lvl1 (Gameplay / Gameplay2) and Lvl3 (Gameplay3 Boss Arena) sheets
                 ConfigureAllSheets();
-                SliceSheet(IdleSheet, "Idle");
-                SliceSheet(WalkSheet, "Walk");
-                SliceSheet(RunSheet, "Run");
+                SliceSheet(Lvl1IdleSheet, "Idle");
+                SliceSheet(Lvl1WalkSheet, "Walk");
+                SliceSheet(Lvl1RunSheet, "Run");
+
+                SliceSheet(Lvl3IdleSheet, "Lvl3_Idle");
+                SliceSheet(Lvl3WalkSheet, "Lvl3_Walk");
+                SliceSheet(Lvl3RunSheet, "Lvl3_Run");
+                SliceSheet(Lvl3AttackSheet, "Lvl3_Attack");
+                SliceSheet(Lvl3WalkAttackSheet, "Lvl3_WalkAttack");
+                SliceSheet(Lvl3RunAttackSheet, "Lvl3_RunAttack");
                 AssetDatabase.Refresh();
 
-                var clips = BuildAllClips();
-                var controller = BuildAnimatorController(clips);
-                var prefab = BuildPlayerPrefab(controller);
+                var lvl1Clips = BuildVariantClips(isLvl3: false);
+                var lvl1Controller = BuildVariantController(ControllerAssetPath, lvl1Clips, includeAttack: false);
+                var lvl1Prefab = BuildVariantPrefab(PrefabAssetPath, Lvl1IdleSheet, "Idle_Down_00", lvl1Controller, addAttack: false, maxHealth: Lvl1MaxHealth);
+
+                var lvl3Clips = BuildVariantClips(isLvl3: true);
+                var lvl3Controller = BuildVariantController(Lvl3ControllerAssetPath, lvl3Clips, includeAttack: true);
+                var lvl3Prefab = BuildVariantPrefab(Lvl3PrefabAssetPath, Lvl3IdleSheet, "Lvl3_Idle_Down_00", lvl3Controller, addAttack: true, maxHealth: Lvl3MaxHealth);
 
                 AssetDatabase.SaveAssets();
                 AssetDatabase.Refresh();
 
-                PlacePlayerInGameplayScene(prefab);
-                Debug.Log("[RF Catacombs] Player_Swordsman added to Gameplay scene cleanly.");
+                PlacePlayerInScene(lvl1Prefab, GameplayScenePath, new Vector3(0f, -5.5f, 0f));
+                ApplyScenePlayerHealthOverride(Gameplay2ScenePath, Gameplay2MaxHealth);
+                if (File.Exists(Gameplay3ScenePath) && File.ReadAllText(Gameplay3ScenePath).Contains("Arena_BossChamber"))
+                    PlacePlayerInScene(lvl3Prefab, Gameplay3ScenePath, new Vector3(0f, -6.5f, 0f));
+
+                Debug.Log("[RF Catacombs] Built Player_Swordsman (Lvl1 -> Gameplay/2) and Player_Swordsman_Lvl3 (Gameplay3 + Left-Click Attack).");
             }
             catch (Exception ex)
             {
@@ -104,12 +170,12 @@ namespace RFCatacombs.Editor
         }
 
         /// <summary>
-        /// Ensures Player_Swordsman and CameraFollow2D exist in the currently open or saved Gameplay scene.
+        /// Ensures Player_Swordsman (Lvl1) and CameraFollow2D exist in Assets/Scenes/Gameplay.unity.
         /// Called by CatacombsBuilder after rebuilding Gameplay.unity.
         /// </summary>
         public static void EnsurePlayerInGameplayScene()
         {
-            if (!File.Exists(IdleSheet))
+            if (!File.Exists(Lvl1IdleSheet))
                 return;
 
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabAssetPath);
@@ -119,7 +185,7 @@ namespace RFCatacombs.Editor
                 return;
             }
 
-            PlacePlayerInGameplayScene(prefab);
+            PlacePlayerInScene(prefab, GameplayScenePath, new Vector3(0f, -5.5f, 0f));
         }
 
         private static void ConfigureAllSheets()
@@ -228,23 +294,38 @@ namespace RFCatacombs.Editor
             return false;
         }
 
-        private static Dictionary<string, AnimationClip> BuildAllClips()
+        private static Dictionary<string, AnimationClip> BuildVariantClips(bool isLvl3)
         {
             var clips = new Dictionary<string, AnimationClip>();
             string[] dirs = { "Down", "Left", "Right", "Up" };
+            string pfx = isLvl3 ? "Lvl3_" : string.Empty;
 
-            var idleSprites = LoadGroupedSprites(IdleSheet);
-            var walkSprites = LoadGroupedSprites(WalkSheet);
-            var runSprites = LoadGroupedSprites(RunSheet);
+            var idleSprites = LoadGroupedSprites(isLvl3 ? Lvl3IdleSheet : Lvl1IdleSheet);
+            var walkSprites = LoadGroupedSprites(isLvl3 ? Lvl3WalkSheet : Lvl1WalkSheet);
+            var runSprites = LoadGroupedSprites(isLvl3 ? Lvl3RunSheet : Lvl1RunSheet);
+
+            var attackSprites = isLvl3 ? LoadGroupedSprites(Lvl3AttackSheet) : null;
+            var walkAttackSprites = isLvl3 ? LoadGroupedSprites(Lvl3WalkAttackSheet) : null;
+            var runAttackSprites = isLvl3 ? LoadGroupedSprites(Lvl3RunAttackSheet) : null;
 
             foreach (var dir in dirs)
             {
-                if (idleSprites.TryGetValue($"Idle_{dir}", out var iList))
-                    clips[$"Idle_{dir}"] = CreateClip($"Idle_{dir}", iList, 8f);
-                if (walkSprites.TryGetValue($"Walk_{dir}", out var wList))
-                    clips[$"Walk_{dir}"] = CreateClip($"Walk_{dir}", wList, 10f);
-                if (runSprites.TryGetValue($"Run_{dir}", out var rList))
-                    clips[$"Run_{dir}"] = CreateClip($"Run_{dir}", rList, 12f);
+                if (idleSprites.TryGetValue($"{pfx}Idle_{dir}", out var iList))
+                    clips[$"Idle_{dir}"] = CreateClip($"{pfx}Idle_{dir}", iList, 8f, loopTime: true);
+                if (walkSprites.TryGetValue($"{pfx}Walk_{dir}", out var wList))
+                    clips[$"Walk_{dir}"] = CreateClip($"{pfx}Walk_{dir}", wList, 10f, loopTime: true);
+                if (runSprites.TryGetValue($"{pfx}Run_{dir}", out var rList))
+                    clips[$"Run_{dir}"] = CreateClip($"{pfx}Run_{dir}", rList, 12f, loopTime: true);
+
+                if (isLvl3)
+                {
+                    if (attackSprites.TryGetValue($"Lvl3_Attack_{dir}", out var aList))
+                        clips[$"Attack_{dir}"] = CreateClip($"Lvl3_Attack_{dir}", aList, 16f, loopTime: false);
+                    if (walkAttackSprites.TryGetValue($"Lvl3_WalkAttack_{dir}", out var waList))
+                        clips[$"WalkAttack_{dir}"] = CreateClip($"Lvl3_WalkAttack_{dir}", waList, 14f, loopTime: false);
+                    if (runAttackSprites.TryGetValue($"Lvl3_RunAttack_{dir}", out var raList))
+                        clips[$"RunAttack_{dir}"] = CreateClip($"Lvl3_RunAttack_{dir}", raList, 16f, loopTime: false);
+                }
             }
 
             return clips;
@@ -273,7 +354,7 @@ namespace RFCatacombs.Editor
             return groups;
         }
 
-        private static AnimationClip CreateClip(string clipName, List<Sprite> sprites, float fps)
+        private static AnimationClip CreateClip(string clipName, List<Sprite> sprites, float fps, bool loopTime)
         {
             string path = $"{AnimsPath}/{clipName}.anim";
             var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
@@ -285,7 +366,7 @@ namespace RFCatacombs.Editor
 
             clip.frameRate = fps;
             var settings = AnimationUtility.GetAnimationClipSettings(clip);
-            settings.loopTime = true;
+            settings.loopTime = loopTime;
             AnimationUtility.SetAnimationClipSettings(clip, settings);
 
             var binding = new EditorCurveBinding
@@ -309,15 +390,17 @@ namespace RFCatacombs.Editor
             return clip;
         }
 
-        private static AnimatorController BuildAnimatorController(Dictionary<string, AnimationClip> clips)
+        private static AnimatorController BuildVariantController(string controllerPath, Dictionary<string, AnimationClip> clips, bool includeAttack)
         {
-            if (File.Exists(ControllerAssetPath))
-                AssetDatabase.DeleteAsset(ControllerAssetPath);
+            if (File.Exists(controllerPath))
+                AssetDatabase.DeleteAsset(controllerPath);
 
-            var controller = AnimatorController.CreateAnimatorControllerAtPath(ControllerAssetPath);
+            var controller = AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
             controller.AddParameter("MoveX", AnimatorControllerParameterType.Float);
             controller.AddParameter("MoveY", AnimatorControllerParameterType.Float);
             controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
+            if (includeAttack)
+                controller.AddParameter("Attack", AnimatorControllerParameterType.Trigger);
 
             var rootSm = controller.layers[0].stateMachine;
 
@@ -333,6 +416,21 @@ namespace RFCatacombs.Editor
             AddInstantTransition(runState, walkState, AnimatorConditionMode.Less, 0.75f);
             AddInstantTransition(idleState, runState, AnimatorConditionMode.Greater, 0.75f);
             AddInstantTransition(runState, idleState, AnimatorConditionMode.Less, 0.1f);
+
+            if (includeAttack)
+            {
+                var attackState = CreateDirectionalBlendState(controller, rootSm, "Attack", clips, "Attack");
+                var walkAttackState = CreateDirectionalBlendState(controller, rootSm, "WalkAttack", clips, "WalkAttack");
+                var runAttackState = CreateDirectionalBlendState(controller, rootSm, "RunAttack", clips, "RunAttack");
+
+                AddAttackTriggerTransition(idleState, attackState);
+                AddAttackTriggerTransition(walkState, walkAttackState);
+                AddAttackTriggerTransition(runState, runAttackState);
+
+                AddExitTransition(attackState, idleState);
+                AddExitTransition(walkAttackState, walkState);
+                AddExitTransition(runAttackState, runState);
+            }
 
             EditorUtility.SetDirty(controller);
             return controller;
@@ -380,15 +478,38 @@ namespace RFCatacombs.Editor
             t.AddCondition(mode, threshold, "Speed");
         }
 
-        private static GameObject BuildPlayerPrefab(AnimatorController controller)
+        private static void AddAttackTriggerTransition(AnimatorState from, AnimatorState to)
+        {
+            var t = from.AddTransition(to);
+            t.hasExitTime = false;
+            t.duration = 0f;
+            t.exitTime = 0f;
+            t.AddCondition(AnimatorConditionMode.If, 0f, "Attack");
+        }
+
+        private static void AddExitTransition(AnimatorState from, AnimatorState to)
+        {
+            var t = from.AddTransition(to);
+            t.hasExitTime = true;
+            t.exitTime = 0.95f;
+            t.duration = 0f;
+        }
+
+        private static GameObject BuildVariantPrefab(
+            string prefabPath,
+            string idleSheetPath,
+            string initialSpriteName,
+            AnimatorController controller,
+            bool addAttack,
+            int maxHealth)
         {
             var go = new GameObject("Player_Swordsman") { tag = "Player" };
 
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sortingOrder = 4; // Above floor/walls base, below WallTops_Overlay (5)
-            foreach (var obj in AssetDatabase.LoadAllAssetsAtPath(IdleSheet))
+            foreach (var obj in AssetDatabase.LoadAllAssetsAtPath(idleSheetPath))
             {
-                if (obj is Sprite spr && spr.name == "Idle_Down_00")
+                if (obj is Sprite spr && spr.name == initialSpriteName)
                 {
                     sr.sprite = spr;
                     break;
@@ -411,7 +532,12 @@ namespace RFCatacombs.Editor
             col.offset = new Vector2(0f, 0.1f);
 
             go.AddComponent<PlayerMovement>();
-            go.AddComponent<PlayerHealth>();
+            if (addAttack)
+                go.AddComponent<PlayerAttack>();
+            var playerHealth = go.AddComponent<PlayerHealth>();
+            var hpSo = new SerializedObject(playerHealth);
+            hpSo.FindProperty("maxHealth").intValue = maxHealth;
+            hpSo.ApplyModifiedPropertiesWithoutUndo();
 
             // Subtle warm lantern aura so the player stays clearly visible in dark corridors
             var lightGo = new GameObject("PlayerLight2D");
@@ -425,30 +551,30 @@ namespace RFCatacombs.Editor
             l2d.pointLightOuterRadius = 4.6f;
             l2d.falloffIntensity = 0.6f;
 
-            var prefab = PrefabUtility.SaveAsPrefabAsset(go, PrefabAssetPath);
+            var prefab = PrefabUtility.SaveAsPrefabAsset(go, prefabPath);
             UnityEngine.Object.DestroyImmediate(go);
             return prefab;
         }
 
-        private static void PlacePlayerInGameplayScene(GameObject playerPrefab)
+        private static void PlacePlayerInScene(GameObject playerPrefab, string scenePath, Vector3 spawnPos)
         {
-            if (!File.Exists(GameplayScenePath))
+            if (!File.Exists(scenePath) || playerPrefab == null)
             {
-                Debug.LogWarning("[RF Catacombs] Gameplay scene not found at " + GameplayScenePath);
+                Debug.LogWarning("[RF Catacombs] Scene or prefab not found for player placement: " + scenePath);
                 return;
             }
 
             string previousScenePath = EditorSceneManager.GetActiveScene().path;
-            var gameplayScene = EditorSceneManager.OpenScene(GameplayScenePath, OpenSceneMode.Single);
+            var scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
 
             // Replace any existing Player_Swordsman to keep re-runs idempotent
             var existingPlayer = GameObject.Find("Player_Swordsman");
             if (existingPlayer != null)
                 UnityEngine.Object.DestroyImmediate(existingPlayer);
 
-            var playerInst = (GameObject)PrefabUtility.InstantiatePrefab(playerPrefab, gameplayScene);
+            var playerInst = (GameObject)PrefabUtility.InstantiatePrefab(playerPrefab, scene);
             playerInst.name = "Player_Swordsman";
-            playerInst.transform.position = new Vector3(0f, -5.5f, 0f);
+            playerInst.transform.position = spawnPos;
 
             // Configure Main Camera to follow the player at a crisp gameplay zoom
             var mainCam = Camera.main;
@@ -462,11 +588,50 @@ namespace RFCatacombs.Editor
                 EditorUtility.SetDirty(mainCam.gameObject);
             }
 
-            EditorSceneManager.MarkSceneDirty(gameplayScene);
-            EditorSceneManager.SaveScene(gameplayScene, GameplayScenePath);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene, scenePath);
 
-            // Restore previous scene if user had MainMenu open
-            if (!string.IsNullOrEmpty(previousScenePath) && previousScenePath != GameplayScenePath && File.Exists(previousScenePath))
+            // Restore previous scene if user had another scene open
+            if (!string.IsNullOrEmpty(previousScenePath) && previousScenePath != scenePath && File.Exists(previousScenePath))
+                EditorSceneManager.OpenScene(previousScenePath, OpenSceneMode.Single);
+        }
+
+        private static void ApplyScenePlayerHealthOverride(string scenePath, int targetMaxHealth)
+        {
+            if (!File.Exists(scenePath))
+                return;
+
+            string previousScenePath = EditorSceneManager.GetActiveScene().path;
+            var scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+
+            var playerGo = GameObject.Find("Player_Swordsman");
+            if (playerGo != null)
+            {
+                var health = playerGo.GetComponent<PlayerHealth>();
+                if (health != null)
+                {
+                    var so = new SerializedObject(health);
+                    so.FindProperty("maxHealth").intValue = targetMaxHealth;
+                    so.ApplyModifiedPropertiesWithoutUndo();
+                    EditorUtility.SetDirty(health);
+                }
+            }
+
+            var hpTextGo = GameObject.Find("HealthText");
+            if (hpTextGo != null)
+            {
+                var hpTxt = hpTextGo.GetComponent<UnityEngine.UI.Text>();
+                if (hpTxt != null)
+                {
+                    hpTxt.text = $"HP  {targetMaxHealth} / {targetMaxHealth}";
+                    EditorUtility.SetDirty(hpTxt);
+                }
+            }
+
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene, scenePath);
+
+            if (!string.IsNullOrEmpty(previousScenePath) && previousScenePath != scenePath && File.Exists(previousScenePath))
                 EditorSceneManager.OpenScene(previousScenePath, OpenSceneMode.Single);
         }
 

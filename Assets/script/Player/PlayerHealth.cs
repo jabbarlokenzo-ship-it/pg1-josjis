@@ -42,6 +42,13 @@ namespace RFCatacombs.Player
         public bool IsInvulnerable => invulnTimer > 0f;
         public float HealthNormalized => maxHealth > 0 ? Mathf.Clamp01((float)currentHealth / maxHealth) : 0f;
 
+        public void SetMaxHealth(int newMaxHealth, bool fillCurrentHealth = true)
+        {
+            maxHealth = Mathf.Max(1, newMaxHealth);
+            currentHealth = fillCurrentHealth ? maxHealth : Mathf.Clamp(currentHealth, 0, maxHealth);
+            OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        }
+
         /// <summary>Invoked whenever health changes: (currentHealth, maxHealth).</summary>
         public event Action<int, int> OnHealthChanged;
 

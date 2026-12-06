@@ -13232,6 +13232,9 @@ MonoBehaviour:
   damage: 1
   returnToSafePosition: 1
   respectInvulnerability: 1
+  spikeAnimationSpeed: 0.42
+  onlyDamageWhenExtended: 1
+  minHazardousSpikeFrame: 3
 --- !u!1001 &611464136
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -141068,7 +141071,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: HP  4 / 4
+  m_Text: HP  7 / 7
 --- !u!1001 &1536741467
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -143521,6 +143524,10 @@ PrefabInstance:
     - target: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6125890063591562211, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
+      propertyPath: maxHealth
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

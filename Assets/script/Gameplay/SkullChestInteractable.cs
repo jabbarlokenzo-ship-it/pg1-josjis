@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using RFCatacombs.Player;
 using RFCatacombs.UI;
 using UnityEngine;
@@ -29,13 +30,17 @@ namespace RFCatacombs.Gameplay
         private bool isOpened;
         private bool isAnimating;
         private bool isPlayerInRange;
+        private bool hasPendingArrow;
+        private bool isClaimingArrow;
         private PlayerHealth nearbyPlayer;
         private GameObject promptRoot;
         private GameObject rewardVisualRoot;
         private SpriteRenderer rewardRenderer;
+        private Light2D rewardLight;
         private int currentFrame;
         private float frameTimer;
         private float rewardBobTime;
+        private float arrowEmergeTimer;
 
         private const string ArrowStoryMessage =
             "Dia menusuk dan membunuh dia sendiri tapi aneh nya dia hidup kembali lagi";
@@ -59,19 +64,27 @@ namespace RFCatacombs.Gameplay
 
         public void ResetChest()
         {
+            StopAllCoroutines();
             isOpened = false;
             isAnimating = false;
             isPlayerInRange = false;
+            hasPendingArrow = false;
+            isClaimingArrow = false;
             nearbyPlayer = null;
             currentFrame = 0;
             frameTimer = 0f;
             rewardBobTime = 0f;
+            arrowEmergeTimer = 0f;
 
             if (spriteRenderer == null)
                 spriteRenderer = GetComponent<SpriteRenderer>();
             if (spriteRenderer != null && frames != null && frames.Length > 0 && frames[0] != null)
                 spriteRenderer.sprite = frames[0];
 
+            if (promptRoot != null)
+                promptRoot.transform.localPosition = new Vector3(0f, 1.35f, 0f);
+
+            ResetRewardTransform();
             SetPromptVisible(false);
             SetRewardVisible(false);
         }
@@ -100,20 +113,37 @@ namespace RFCatacombs.Gameplay
 
         private void Update()
         {
+            bool ePressed = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
+            bool playerAlive = nearbyPlayer == null || !nearbyPlayer.IsDead;
+
             if (!isOpened && isPlayerInRange)
             {
-                bool playerAlive = nearbyPlayer == null || !nearbyPlayer.IsDead;
                 SetPromptVisible(playerAlive);
-
-                if (playerAlive && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+                if (playerAlive && ePressed)
                     OpenChest();
             }
+            else if (isOpened && hasPendingArrow && !isClaimingArrow && isPlayerInRange)
+            {
+                SetPromptVisible(playerAlive);
+                if (playerAlive && ePressed)
+                {
+                    StartCoroutine(PlayArrowClaimAnimation());
+                }
+            }
+            else if (isOpened && !hasPendingArrow)
+            {
+                SetPromptVisible(false);
+            }
 
-            if (isOpened && hasReward && rewardVisualRoot != null && rewardVisualRoot.activeSelf)
+            if (isOpened && hasPendingArrow && !isClaimingArrow && rewardVisualRoot != null && rewardVisualRoot.activeSelf)
             {
                 rewardBobTime += Time.deltaTime;
-                float bobOffset = Mathf.Sin(rewardBobTime * 3.2f) * 0.08f;
-                rewardVisualRoot.transform.localPosition = new Vector3(0f, 1.05f + bobOffset, 0f);
+                arrowEmergeTimer = Mathf.Min(0.35f, arrowEmergeTimer + Time.deltaTime);
+                float emergeT = Mathf.SmoothStep(0f, 1f, arrowEmergeTimer / 0.35f);
+                float baseY = Mathf.Lerp(0.32f, 1.10f, emergeT);
+                float bobOffset = Mathf.Sin(rewardBobTime * 3.2f) * 0.08f * emergeT;
+                rewardVisualRoot.transform.localPosition = new Vector3(0f, baseY + bobOffset, 0f);
+                rewardVisualRoot.transform.localScale = Vector3.one * Mathf.Lerp(0.45f, 1f, emergeT);
             }
 
             if (!isAnimating || frames == null || frames.Length == 0)
@@ -142,7 +172,8 @@ namespace RFCatacombs.Gameplay
 
             isPlayerInRange = true;
             nearbyPlayer = playerHealth;
-            if (!isOpened && (nearbyPlayer == null || !nearbyPlayer.IsDead))
+            bool canInteract = (!isOpened || (hasPendingArrow && !isClaimingArrow)) && (nearbyPlayer == null || !nearbyPlayer.IsDead);
+            if (canInteract)
                 SetPromptVisible(true);
         }
 
@@ -158,7 +189,7 @@ namespace RFCatacombs.Gameplay
 
         private static bool TryGetPlayer(Collider2D other, out PlayerHealth playerHealth)
         {
-            playerHealth = other.GetComponent<PlayerHealth>() ?? other.GetComponentInParent<PlayerHealth>();
+            playerHealth = other.GetComponentInParent<PlayerHealth>();
             return playerHealth != null || other.CompareTag("Player");
         }
 
@@ -169,23 +200,149 @@ namespace RFCatacombs.Gameplay
             currentFrame = 0;
             frameTimer = 0f;
             rewardBobTime = 0f;
+            arrowEmergeTimer = 0f;
             SetPromptVisible(false);
 
             if (hasReward && rewardSprite != null)
             {
+                hasPendingArrow = true;
                 EnsureRewardVisual();
+                ResetRewardTransform();
                 if (rewardRenderer != null)
                     rewardRenderer.sprite = rewardSprite;
+                rewardVisualRoot.transform.localPosition = new Vector3(0f, 0.32f, 0f);
+                rewardVisualRoot.transform.localScale = Vector3.one * 0.45f;
                 SetRewardVisible(true);
-                OnRewardClaimed?.Invoke();
-                string activeScene = SceneManager.GetActiveScene().name;
-                if (activeScene.Equals("Gameplay", StringComparison.OrdinalIgnoreCase))
-                    ArrowStoryUI.ShowSequence(() => LoadNextScene("Gameplay2"), ArrowStoryMessage);
-                else if (activeScene.Equals("Gameplay2", StringComparison.OrdinalIgnoreCase))
-                    ArrowStoryUI.ShowSequence(() => LoadNextScene("Gameplay3"), ArrowStoryMessage, ArrowStoryFollowupGameplay2);
-                else
-                    ArrowStoryUI.Show(ArrowStoryMessage);
+
+                if (promptRoot != null)
+                    promptRoot.transform.localPosition = new Vector3(0f, 1.65f, 0f);
+                SetPromptVisible(isPlayerInRange);
             }
+        }
+
+        private IEnumerator PlayArrowClaimAnimation()
+        {
+            hasPendingArrow = false;
+            isClaimingArrow = true;
+            SetPromptVisible(false);
+
+            var playerMove = nearbyPlayer != null
+                ? nearbyPlayer.GetComponent<PlayerMovement>()
+                : FindFirstObjectByType<PlayerMovement>();
+
+            bool movementWasEnabled = playerMove != null && playerMove.enabled;
+            if (playerMove != null)
+            {
+                playerMove.enabled = false;
+                var prb = playerMove.GetComponent<Rigidbody2D>();
+                if (prb != null)
+                    prb.linearVelocity = Vector2.zero;
+                var panim = playerMove.GetComponent<Animator>();
+                if (panim != null && panim.isInitialized && panim.runtimeAnimatorController != null)
+                    panim.SetFloat("Speed", 0f);
+            }
+
+            EnsureRewardVisual();
+            SetRewardVisible(true);
+            Transform arrowTf = rewardVisualRoot.transform;
+            Vector3 playerTargetPos = playerMove != null
+                ? playerMove.transform.position + new Vector3(0f, 0.6f, 0f)
+                : transform.position + new Vector3(0f, 1.0f, 0f);
+
+            Vector3 startWorldPos = arrowTf.position;
+            Vector3 apexWorldPos = playerTargetPos + new Vector3(0f, 1.45f, 0f);
+            Quaternion startRot = arrowTf.rotation;
+            // Point the left-facing arrowhead cleanly downward (+90 deg Z) above player
+            Quaternion aimDownRot = Quaternion.Euler(0f, 0f, 90f);
+
+            // Phase 1: Lift & aim Golden Arrow toward the player (0.45s)
+            float t = 0f;
+            const float liftDuration = 0.45f;
+            while (t < liftDuration)
+            {
+                t += Time.deltaTime;
+                float p = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / liftDuration));
+                arrowTf.position = Vector3.Lerp(startWorldPos, apexWorldPos, p);
+                arrowTf.rotation = Quaternion.Slerp(startRot, aimDownRot, p);
+                arrowTf.localScale = Vector3.one * Mathf.Lerp(1f, 1.25f, p);
+                if (rewardLight != null)
+                    rewardLight.intensity = Mathf.Lerp(1.2f, 2.5f, p);
+                yield return null;
+            }
+
+            // Phase 2: Swift downward pierce into player (0.20s)
+            t = 0f;
+            const float strikeDuration = 0.20f;
+            Vector3 impactPos = playerTargetPos - new Vector3(0f, 0.1f, 0f);
+            while (t < strikeDuration)
+            {
+                t += Time.deltaTime;
+                float p = Mathf.Clamp01(t / strikeDuration);
+                arrowTf.position = Vector3.Lerp(apexWorldPos, impactPos, p * p);
+                yield return null;
+            }
+
+            // Phase 3: Flash golden-crimson energy on impact and fade arrow (0.45s)
+            SpriteRenderer playerSr = playerMove != null ? playerMove.GetComponent<SpriteRenderer>() : null;
+            Color origPlayerColor = playerSr != null ? playerSr.color : Color.white;
+            t = 0f;
+            const float fadeDuration = 0.45f;
+            while (t < fadeDuration)
+            {
+                t += Time.deltaTime;
+                float p = Mathf.Clamp01(t / fadeDuration);
+
+                if (playerSr != null)
+                {
+                    bool flash = p < 0.55f && Mathf.FloorToInt(t * 24f) % 2 == 0;
+                    playerSr.color = flash ? new Color(1f, 0.35f, 0.35f, 1f) : origPlayerColor;
+                }
+
+                if (rewardRenderer != null)
+                {
+                    Color c = Color.white;
+                    c.a = 1f - p;
+                    rewardRenderer.color = c;
+                }
+
+                if (rewardLight != null)
+                    rewardLight.intensity = Mathf.Lerp(3.0f, 0f, p);
+
+                arrowTf.localScale = Vector3.one * Mathf.Lerp(1.25f, 0.7f, p);
+                yield return null;
+            }
+
+            if (playerSr != null)
+                playerSr.color = origPlayerColor;
+
+            SetRewardVisible(false);
+            ResetRewardTransform();
+            isClaimingArrow = false;
+
+            if (playerMove != null && movementWasEnabled)
+                playerMove.enabled = true;
+
+            OnRewardClaimed?.Invoke();
+            string activeScene = SceneManager.GetActiveScene().name;
+            if (activeScene.Equals("Gameplay", StringComparison.OrdinalIgnoreCase))
+                ArrowStoryUI.ShowSequence(() => LoadNextScene("Gameplay2"), ArrowStoryMessage);
+            else if (activeScene.Equals("Gameplay2", StringComparison.OrdinalIgnoreCase))
+                ArrowStoryUI.ShowSequence(() => LoadNextScene("Gameplay3"), ArrowStoryMessage, ArrowStoryFollowupGameplay2);
+            else
+                ArrowStoryUI.Show(ArrowStoryMessage);
+        }
+
+        private void ResetRewardTransform()
+        {
+            if (rewardVisualRoot == null)
+                return;
+            rewardVisualRoot.transform.localPosition = new Vector3(0f, 1.10f, 0f);
+            rewardVisualRoot.transform.localRotation = Quaternion.Euler(0f, 0f, 25f);
+            rewardVisualRoot.transform.localScale = Vector3.one;
+            if (rewardRenderer != null)
+                rewardRenderer.color = Color.white;
+            if (rewardLight != null)
+                rewardLight.intensity = 1.2f;
         }
 
         private static void LoadNextScene(string sceneName)
@@ -206,6 +363,7 @@ namespace RFCatacombs.Gameplay
                 {
                     rewardVisualRoot = existing.gameObject;
                     rewardRenderer = rewardVisualRoot.GetComponent<SpriteRenderer>();
+                    rewardLight = rewardVisualRoot.GetComponentInChildren<Light2D>();
                 }
             }
 
@@ -213,7 +371,7 @@ namespace RFCatacombs.Gameplay
             {
                 rewardVisualRoot = new GameObject("ChestRewardVisual");
                 rewardVisualRoot.transform.SetParent(transform, false);
-                rewardVisualRoot.transform.localPosition = new Vector3(0f, 1.05f, 0f);
+                rewardVisualRoot.transform.localPosition = new Vector3(0f, 1.10f, 0f);
                 rewardVisualRoot.transform.localRotation = Quaternion.Euler(0f, 0f, 25f);
 
                 rewardRenderer = rewardVisualRoot.AddComponent<SpriteRenderer>();
@@ -221,13 +379,13 @@ namespace RFCatacombs.Gameplay
 
                 var glowGo = new GameObject("RewardGlow2D");
                 glowGo.transform.SetParent(rewardVisualRoot.transform, false);
-                var l2d = glowGo.AddComponent<Light2D>();
-                l2d.lightType = Light2D.LightType.Point;
-                l2d.color = new Color(1.0f, 0.86f, 0.35f, 1f);
-                l2d.intensity = 1.2f;
-                l2d.pointLightInnerRadius = 0.15f;
-                l2d.pointLightOuterRadius = 1.8f;
-                l2d.falloffIntensity = 0.6f;
+                rewardLight = glowGo.AddComponent<Light2D>();
+                rewardLight.lightType = Light2D.LightType.Point;
+                rewardLight.color = new Color(1.0f, 0.86f, 0.35f, 1f);
+                rewardLight.intensity = 1.2f;
+                rewardLight.pointLightInnerRadius = 0.15f;
+                rewardLight.pointLightOuterRadius = 1.8f;
+                rewardLight.falloffIntensity = 0.6f;
             }
 
             if (rewardRenderer != null && rewardSprite != null)

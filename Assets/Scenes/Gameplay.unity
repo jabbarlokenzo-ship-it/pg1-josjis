@@ -8497,7 +8497,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a912c59a4140144e99dafcdb1f23dfa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RFCatacombs.UI.HealthBarUI
-  playerHealth: {fileID: 1814198903}
+  playerHealth: {fileID: 0}
   healthSprites:
   - {fileID: -8227546954408941770, guid: 99d3736cefbdd16428f279ef0fc985a4, type: 3}
   - {fileID: -3178617384780871938, guid: 99d3736cefbdd16428f279ef0fc985a4, type: 3}
@@ -13082,6 +13082,9 @@ MonoBehaviour:
   damage: 1
   returnToSafePosition: 1
   respectInvulnerability: 1
+  spikeAnimationSpeed: 0.42
+  onlyDamageWhenExtended: 1
+  minHazardousSpikeFrame: 3
 --- !u!1001 &611464136
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -139859,6 +139862,68 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7519738206521011910, guid: 19fd562aee07b634fafdb848e0767a9f, type: 3}
   m_PrefabInstance: {fileID: 1357860489}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1366965007
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 549147823711924560, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
+      propertyPath: m_Name
+      value: Player_Swordsman
+      objectReference: {fileID: 0}
+    - target: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
+--- !u!4 &1366965008 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
+  m_PrefabInstance: {fileID: 1366965007}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1384414835
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -143470,79 +143535,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8c7b265aa569584f92ef2701e472879, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RFCatacombs.Gameplay.SkullChestInteractable
---- !u!1001 &1814198901
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 549147823711924560, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
-      propertyPath: m_Name
-      value: Player_Swordsman
-      objectReference: {fileID: 0}
-    - target: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -5.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
---- !u!4 &1814198902 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2498738667868460739, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
-  m_PrefabInstance: {fileID: 1814198901}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1814198903 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6125890063591562211, guid: 86370d3c163d3054a94f909afcb871f4, type: 3}
-  m_PrefabInstance: {fileID: 1814198901}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c37d19867ac424a42a8f3b56e9eab6db, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RFCatacombs.Player.PlayerHealth
 --- !u!1001 &1816915086
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -146328,7 +146320,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2a2588725500964db5f4b0069dec3aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RFCatacombs.Player.CameraFollow2D
-  target: {fileID: 1814198902}
+  target: {fileID: 1366965008}
   smoothSpeed: 8
   offset: {x: 0, y: 0.5, z: -10}
 --- !u!1001 &2124677316
@@ -146486,7 +146478,7 @@ SceneRoots:
   - {fileID: 1792264406}
   - {fileID: 1646350921}
   - {fileID: 253805667}
-  - {fileID: 1814198901}
   - {fileID: 2048669237}
   - {fileID: 491313313}
   - {fileID: 526902853}
+  - {fileID: 1366965007}

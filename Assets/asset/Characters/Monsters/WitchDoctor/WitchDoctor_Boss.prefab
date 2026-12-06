@@ -1,0 +1,369 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2782074693532612194
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9183257625918490228}
+  - component: {fileID: 1763003260452743445}
+  m_Layer: 0
+  m_Name: BossAura2D
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9183257625918490228
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2782074693532612194}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.7, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7869319376855358565}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1763003260452743445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2782074693532612194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 2
+  m_LightType: 3
+  m_BlendStyleIndex: 0
+  m_FalloffIntensity: 0.6
+  m_Color: {r: 0.68, g: 0.34, b: 0.95, a: 1}
+  m_Intensity: 1.25
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: 00000000
+  m_LightCookieSprite: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 3
+  m_NormalMapQuality: 2
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 1
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_LocalBounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  m_PointLightInnerAngle: 360
+  m_PointLightOuterAngle: 360
+  m_PointLightInnerRadius: 0.35
+  m_PointLightOuterRadius: 4.2
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
+--- !u!1 &7873983666810508278
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7869319376855358565}
+  - component: {fileID: 8973412718439719766}
+  - component: {fileID: 5180155980189539334}
+  - component: {fileID: 6606302573189402048}
+  - component: {fileID: 1328491903754653246}
+  - component: {fileID: 2533632729918637603}
+  m_Layer: 0
+  m_Name: WitchDoctor_Boss
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7869319376855358565
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7873983666810508278}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.35, y: 1.35, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 9183257625918490228}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &8973412718439719766
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7873983666810508278}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 4
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: -819330289, guid: 09da05245613c5b439c423e19d5d589e, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 8, y: 8}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+--- !u!95 &5180155980189539334
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7873983666810508278}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 8374473a842a15c4680e3965362f917d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!50 &6606302573189402048
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7873983666810508278}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 1
+  m_SleepingMode: 1
+  m_CollisionDetection: 1
+  m_Constraints: 4
+--- !u!70 &1328491903754653246
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7873983666810508278}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.45}
+  m_Size: {x: 0.85, y: 0.95}
+  m_Direction: 0
+--- !u!114 &2533632729918637603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7873983666810508278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4da47d77341e6d44ea437a8537ddb17d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RFCatacombs.Gameplay.BossMonster
+  bossTitle: WITCH DOCTOR
+  maxHealth: 20
+  moveSpeed: 3.1
+  attackRange: 1.65
+  attackHitRadius: 1.95
+  attackCooldown: 1.35
+  attackWindupDelay: 0.25
+  attackDamage: 1
+  hitFlashColor: {r: 1, g: 0.35, b: 0.35, a: 1}
+  hitFlashDuration: 0.12
+  knockbackSpeed: 3.2
+  knockbackDuration: 0.1
+  fallbackController: {fileID: 9100000, guid: 8374473a842a15c4680e3965362f917d, type: 2}
+  idleDown:
+  - {fileID: -819330289, guid: 09da05245613c5b439c423e19d5d589e, type: 3}
+  - {fileID: -1619176607, guid: 09da05245613c5b439c423e19d5d589e, type: 3}
+  - {fileID: 1718423568, guid: 09da05245613c5b439c423e19d5d589e, type: 3}
+  - {fileID: -1923524550, guid: 09da05245613c5b439c423e19d5d589e, type: 3}
+  idleUp:
+  - {fileID: -748961427, guid: 09da05245613c5b439c423e19d5d589e, type: 3}
+  - {fileID: 476703110, guid: 09da05245613c5b439c423e19d5d589e, type: 3}
+  - {fileID: -512074495, guid: 09da05245613c5b439c423e19d5d589e, type: 3}
+  - {fileID: 17594710, guid: 09da05245613c5b439c423e19d5d589e, type: 3}
+  idleLeft:
+  - {fileID: -1197560690, guid: 09da05245613c5b439c423e19d5d589e, type: 3}
+  - {fileID: 929341444, guid: 09da05245613c5b439c423e19d5d589e, type: 3}
+  - {fileID: -1993157992, guid: 09da05245613c5b439c423e19d5d589e, type: 3}
+  - {fileID: 29379349, guid: 09da05245613c5b439c423e19d5d589e, type: 3}
+  idleRight:
+  - {fileID: 422609249, guid: 09da05245613c5b439c423e19d5d589e, type: 3}
+  - {fileID: -1813150131, guid: 09da05245613c5b439c423e19d5d589e, type: 3}
+  - {fileID: 2012662255, guid: 09da05245613c5b439c423e19d5d589e, type: 3}
+  - {fileID: 1785022256, guid: 09da05245613c5b439c423e19d5d589e, type: 3}
+  moveDown:
+  - {fileID: 380167043, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  - {fileID: 866387874, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  - {fileID: 1251358, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  - {fileID: 1231806622, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  - {fileID: 1862461019, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  - {fileID: -1275917543, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  moveUp:
+  - {fileID: 476954660, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  - {fileID: 1843230391, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  - {fileID: -814913339, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  - {fileID: -2100437749, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  - {fileID: -608024063, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  - {fileID: -288691078, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  moveLeft:
+  - {fileID: 311865602, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  - {fileID: -1138692427, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  - {fileID: -1081838155, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  - {fileID: -142932732, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  - {fileID: -687126008, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  - {fileID: 769346565, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  moveRight:
+  - {fileID: -323570365, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  - {fileID: 2019558933, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  - {fileID: 826810485, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  - {fileID: -398255033, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  - {fileID: 348987318, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  - {fileID: 1774463563, guid: fe57034f47305ea42a03304602c17a56, type: 3}
+  skillDown:
+  - {fileID: -534233927, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  - {fileID: 655151370, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  - {fileID: 1533437238, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  - {fileID: 804561035, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  - {fileID: -828593769, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  - {fileID: 1292090012, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  skillUp:
+  - {fileID: 1658502862, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  - {fileID: 607897362, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  - {fileID: -1995044736, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  - {fileID: 1273858173, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  - {fileID: -1904427966, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  - {fileID: 901071236, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  skillLeft:
+  - {fileID: -687043716, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  - {fileID: -427589495, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  - {fileID: -94306213, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  - {fileID: -1386478659, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  - {fileID: 1008264056, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  - {fileID: -776345815, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  skillRight:
+  - {fileID: -339248330, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  - {fileID: -1774422523, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  - {fileID: 262390467, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  - {fileID: -1114713649, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  - {fileID: -1514578344, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}
+  - {fileID: 334188369, guid: daf0aac9a4e9020428b30b9d85f6f10c, type: 3}

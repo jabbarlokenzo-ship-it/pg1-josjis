@@ -175,573 +175,529 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_0
+      name: Lvl3_WalkAttack_Down_00
       rect:
         serializedVersion: 2
-        x: 15
-        y: 208
-        width: 25
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c54a398aa46409160800000000000000
-      internalID: 7030196304795116636
+      spriteID: 47dee568e873d6e499d7c755e21ea2b7
+      internalID: -1556735471
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_1
+      name: Lvl3_WalkAttack_Down_01
       rect:
         serializedVersion: 2
-        x: 79
-        y: 203
-        width: 27
-        height: 31
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 64
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4d5fb01db827236c0800000000000000
-      internalID: -4165140760531044908
+      spriteID: bc7342095a3c25043b2c6207d00fd9a1
+      internalID: 1923187728
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_2
+      name: Lvl3_WalkAttack_Down_02
       rect:
         serializedVersion: 2
-        x: 144
-        y: 203
-        width: 36
-        height: 34
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1f85d8da8ffd032b0800000000000000
-      internalID: -5606735276919662351
+      spriteID: a61a51fedca0e724a839ab6e0fe0e047
+      internalID: -1700164443
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_3
+      name: Lvl3_WalkAttack_Down_03
       rect:
         serializedVersion: 2
-        x: 208
-        y: 199
-        width: 34
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: eb06eb185c9fc4830800000000000000
-      internalID: 4056891991034585278
+      spriteID: 81b6f286634776f44a40877b96d9e58e
+      internalID: -1354676861
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_4
+      name: Lvl3_WalkAttack_Down_04
       rect:
         serializedVersion: 2
-        x: 215
-        y: 208
-        width: 28
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d7b09e717844b2e00800000000000000
-      internalID: 1020985087541971837
+      spriteID: c16add2bedf4227498b8b455e7d73d61
+      internalID: -1477702311
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_5
+      name: Lvl3_WalkAttack_Down_05
       rect:
         serializedVersion: 2
-        x: 273
-        y: 199
-        width: 32
-        height: 37
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e3714afccea4ff630800000000000000
-      internalID: 3962968578065700670
+      spriteID: 08fad9e7f5772d246b219fd7d14515e0
+      internalID: -1036873284
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_6
+      name: Lvl3_WalkAttack_Left_00
       rect:
         serializedVersion: 2
-        x: 343
-        y: 208
-        width: 18
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b25de1b650d81f0f0800000000000000
-      internalID: -1084930980808043221
+      spriteID: 805eb213f82782a4c826b67ea0ea9a43
+      internalID: -1837886271
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_7
+      name: Lvl3_WalkAttack_Left_01
       rect:
         serializedVersion: 2
-        x: 23
-        y: 144
-        width: 18
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 64
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 837ad8e7b91dc7180800000000000000
-      internalID: -9116181079931377864
+      spriteID: a5c4caff128a2454daf435e0dabc9044
+      internalID: 87920479
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_8
+      name: Lvl3_WalkAttack_Left_02
       rect:
         serializedVersion: 2
-        x: 82
-        y: 144
-        width: 22
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d4d101e64b68211c0800000000000000
-      internalID: -4534413765309883059
+      spriteID: b3d01e07082d5994ca0682a24486e77b
+      internalID: 1391568535
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_9
+      name: Lvl3_WalkAttack_Left_03
       rect:
         serializedVersion: 2
-        x: 136
-        y: 144
-        width: 32
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c9326d4698e0c7930800000000000000
-      internalID: 4142201740539077532
+      spriteID: 61721561de8120042a5ddece27ab3df3
+      internalID: -518223101
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_10
+      name: Lvl3_WalkAttack_Left_04
       rect:
         serializedVersion: 2
-        x: 200
-        y: 143
-        width: 32
-        height: 34
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 238df6acbbc61c5d0800000000000000
-      internalID: -3044032319314733006
+      spriteID: f0295bd7204ea064f90f4342559fdce5
+      internalID: 546802047
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_11
+      name: Lvl3_WalkAttack_Left_05
       rect:
         serializedVersion: 2
-        x: 264
-        y: 144
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8cb790b0248bb93d0800000000000000
-      internalID: -3198760516524082232
+      spriteID: 42fc8eef4d5e70e4aa135d78c6c28d25
+      internalID: -928404018
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_12
+      name: Lvl3_WalkAttack_Right_00
       rect:
         serializedVersion: 2
-        x: 339
-        y: 144
-        width: 21
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 48b2609b0c9755af0800000000000000
-      internalID: -408286322562290812
+      spriteID: 2f7457079844e7a4a8887dcc1b6a9d0f
+      internalID: -1369733832
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_13
+      name: Lvl3_WalkAttack_Right_01
       rect:
         serializedVersion: 2
-        x: 15
-        y: 80
-        width: 25
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 64
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 11c8957319bd1a880800000000000000
-      internalID: -8601352396555580399
+      spriteID: bf83236672f534c448092bde334dafeb
+      internalID: -1479519553
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_14
+      name: Lvl3_WalkAttack_Right_02
       rect:
         serializedVersion: 2
-        x: 78
-        y: 80
-        width: 30
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 973c2769e564dbd10800000000000000
-      internalID: 2142946369763197817
+      spriteID: 7b13da532cf26e64c8042cadda4b1b48
+      internalID: 2071021320
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_15
+      name: Lvl3_WalkAttack_Right_03
       rect:
         serializedVersion: 2
-        x: 151
-        y: 80
-        width: 33
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c2631188b5291f5c0800000000000000
-      internalID: -4183401657027971540
+      spriteID: 2af99bd746a77fa4bbaa4e45815a937a
+      internalID: 927248833
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_16
+      name: Lvl3_WalkAttack_Right_04
       rect:
         serializedVersion: 2
-        x: 215
-        y: 79
-        width: 33
-        height: 34
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 865b7bf6ade2fc220800000000000000
-      internalID: 2508275033180714344
+      spriteID: 7f6712d152886de4dbfed9a800002b62
+      internalID: -239675537
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_17
+      name: Lvl3_WalkAttack_Right_05
       rect:
         serializedVersion: 2
-        x: 279
-        y: 80
-        width: 33
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 04f7a6845ba3c8ea0800000000000000
-      internalID: -5869251664092168384
+      spriteID: 0079b98468178b24ba4e807037c2828d
+      internalID: -1749814830
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_18
+      name: Lvl3_WalkAttack_Up_00
       rect:
         serializedVersion: 2
-        x: 337
-        y: 80
-        width: 26
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0bd9a275bd559ba60800000000000000
-      internalID: 7690272239260442032
+      spriteID: 039314b5408a68148999d86ee8878230
+      internalID: -245427262
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_19
+      name: Lvl3_WalkAttack_Up_01
       rect:
         serializedVersion: 2
-        x: 22
-        y: 16
-        width: 25
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1c09b2e8f64846490800000000000000
-      internalID: -7753927043763695423
+      spriteID: c0e1fb4a4103f37418d15de5ee82c817
+      internalID: -1065839301
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_20
+      name: Lvl3_WalkAttack_Up_02
       rect:
         serializedVersion: 2
-        x: 87
-        y: 16
-        width: 27
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ccab4d3b98ede5e50800000000000000
-      internalID: 6800117170384976588
+      spriteID: d63f826fc5753414b9bd6f7f7ac5aee0
+      internalID: 1669726053
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_21
+      name: Lvl3_WalkAttack_Up_03
       rect:
         serializedVersion: 2
-        x: 140
-        y: 16
-        width: 36
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 953ad03afe6b5b6d0800000000000000
-      internalID: -2975270838459325607
+      spriteID: 751d5dcd55462804190ee08958e151e1
+      internalID: 1650236622
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_22
+      name: Lvl3_WalkAttack_Up_04
       rect:
         serializedVersion: 2
-        x: 207
-        y: 16
-        width: 25
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3151dae833bf9f1a0800000000000000
-      internalID: -6775107965546588909
+      spriteID: bd9d5181b800091499b871498768b2da
+      internalID: -779921151
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_23
+      name: Lvl3_WalkAttack_Up_05
       rect:
         serializedVersion: 2
-        x: 208
-        y: 40
-        width: 34
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fae43df5952de7340800000000000000
-      internalID: 4863555928908320431
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_24
-      rect:
-        serializedVersion: 2
-        x: 273
-        y: 16
-        width: 32
-        height: 36
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6a4ea2d7484e089d0800000000000000
-      internalID: -2773966112773446490
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Swordsman_lvl3_Walk_Attack_with_shadow_25
-      rect:
-        serializedVersion: 2
-        x: 343
-        y: 16
-        width: 19
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ab65a2b0d002e3f20800000000000000
-      internalID: 3404193608732661434
+      spriteID: ea7d3ed5a15bb3141a9d9444be829a59
+      internalID: 1021148338
       vertices: []
       indices: 
       edges: []
@@ -750,7 +706,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 50dfa653aabafd04ca3a06dd3b583e54
     internalID: 0
     vertices: []
     indices: 
@@ -760,32 +716,30 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Swordsman_lvl3_Walk_Attack_with_shadow_0: 7030196304795116636
-      Swordsman_lvl3_Walk_Attack_with_shadow_1: -4165140760531044908
-      Swordsman_lvl3_Walk_Attack_with_shadow_10: -3044032319314733006
-      Swordsman_lvl3_Walk_Attack_with_shadow_11: -3198760516524082232
-      Swordsman_lvl3_Walk_Attack_with_shadow_12: -408286322562290812
-      Swordsman_lvl3_Walk_Attack_with_shadow_13: -8601352396555580399
-      Swordsman_lvl3_Walk_Attack_with_shadow_14: 2142946369763197817
-      Swordsman_lvl3_Walk_Attack_with_shadow_15: -4183401657027971540
-      Swordsman_lvl3_Walk_Attack_with_shadow_16: 2508275033180714344
-      Swordsman_lvl3_Walk_Attack_with_shadow_17: -5869251664092168384
-      Swordsman_lvl3_Walk_Attack_with_shadow_18: 7690272239260442032
-      Swordsman_lvl3_Walk_Attack_with_shadow_19: -7753927043763695423
-      Swordsman_lvl3_Walk_Attack_with_shadow_2: -5606735276919662351
-      Swordsman_lvl3_Walk_Attack_with_shadow_20: 6800117170384976588
-      Swordsman_lvl3_Walk_Attack_with_shadow_21: -2975270838459325607
-      Swordsman_lvl3_Walk_Attack_with_shadow_22: -6775107965546588909
-      Swordsman_lvl3_Walk_Attack_with_shadow_23: 4863555928908320431
-      Swordsman_lvl3_Walk_Attack_with_shadow_24: -2773966112773446490
-      Swordsman_lvl3_Walk_Attack_with_shadow_25: 3404193608732661434
-      Swordsman_lvl3_Walk_Attack_with_shadow_3: 4056891991034585278
-      Swordsman_lvl3_Walk_Attack_with_shadow_4: 1020985087541971837
-      Swordsman_lvl3_Walk_Attack_with_shadow_5: 3962968578065700670
-      Swordsman_lvl3_Walk_Attack_with_shadow_6: -1084930980808043221
-      Swordsman_lvl3_Walk_Attack_with_shadow_7: -9116181079931377864
-      Swordsman_lvl3_Walk_Attack_with_shadow_8: -4534413765309883059
-      Swordsman_lvl3_Walk_Attack_with_shadow_9: 4142201740539077532
+      Lvl3_WalkAttack_Down_00: -1556735471
+      Lvl3_WalkAttack_Down_01: 1923187728
+      Lvl3_WalkAttack_Down_02: -1700164443
+      Lvl3_WalkAttack_Down_03: -1354676861
+      Lvl3_WalkAttack_Down_04: -1477702311
+      Lvl3_WalkAttack_Down_05: -1036873284
+      Lvl3_WalkAttack_Left_00: -1837886271
+      Lvl3_WalkAttack_Left_01: 87920479
+      Lvl3_WalkAttack_Left_02: 1391568535
+      Lvl3_WalkAttack_Left_03: -518223101
+      Lvl3_WalkAttack_Left_04: 546802047
+      Lvl3_WalkAttack_Left_05: -928404018
+      Lvl3_WalkAttack_Right_00: -1369733832
+      Lvl3_WalkAttack_Right_01: -1479519553
+      Lvl3_WalkAttack_Right_02: 2071021320
+      Lvl3_WalkAttack_Right_03: 927248833
+      Lvl3_WalkAttack_Right_04: -239675537
+      Lvl3_WalkAttack_Right_05: -1749814830
+      Lvl3_WalkAttack_Up_00: -245427262
+      Lvl3_WalkAttack_Up_01: -1065839301
+      Lvl3_WalkAttack_Up_02: 1669726053
+      Lvl3_WalkAttack_Up_03: 1650236622
+      Lvl3_WalkAttack_Up_04: -779921151
+      Lvl3_WalkAttack_Up_05: 1021148338
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

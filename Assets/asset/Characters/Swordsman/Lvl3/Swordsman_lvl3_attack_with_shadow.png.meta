@@ -199,749 +199,705 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_0
+      name: Lvl3_Attack_Down_00
       rect:
         serializedVersion: 2
-        x: 18
-        y: 208
-        width: 22
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: dcd780a004bb2a3a0800000000000000
-      internalID: -6655551415579542067
+      spriteID: a896bfe3750f62249b15621aac6e58d8
+      internalID: 1441898114
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_1
+      name: Lvl3_Attack_Down_01
       rect:
         serializedVersion: 2
-        x: 79
-        y: 208
-        width: 26
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 64
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2cc22a7e564099870800000000000000
-      internalID: 8689981791712455874
+      spriteID: 28f9d93ba2149c740b31e4d3311c8b3a
+      internalID: -1109822381
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_2
+      name: Lvl3_Attack_Down_02
       rect:
         serializedVersion: 2
-        x: 143
-        y: 208
-        width: 26
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5c16b533b018f4ad0800000000000000
-      internalID: -2715810165174869563
+      spriteID: 6d0f86a210ea25f47874eb27286f3bc4
+      internalID: 1630797254
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_3
+      name: Lvl3_Attack_Down_03
       rect:
         serializedVersion: 2
-        x: 207
-        y: 203
-        width: 27
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5a7008470c18da6e0800000000000000
-      internalID: -1824659610426931291
+      spriteID: 13b8cfbe22c6a244a83abe69f264d5b3
+      internalID: -817010646
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_4
+      name: Lvl3_Attack_Down_04
       rect:
         serializedVersion: 2
-        x: 272
-        y: 203
-        width: 36
-        height: 33
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f4bc84af6eb925980800000000000000
-      internalID: -8551601326079292593
+      spriteID: 440f64b3c55a72649ae74edb435c648e
+      internalID: 883251353
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_5
+      name: Lvl3_Attack_Down_05
       rect:
         serializedVersion: 2
-        x: 336
-        y: 199
-        width: 34
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2624e3761748c6060800000000000000
-      internalID: 6948073947724137058
+      spriteID: eb2fb413cfd4a4a459d4ad4547bd76a7
+      internalID: -81066833
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_6
+      name: Lvl3_Attack_Down_06
       rect:
         serializedVersion: 2
-        x: 343
-        y: 208
-        width: 28
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 21a21063e1e013620800000000000000
-      internalID: 2751996370217937426
+      spriteID: e133961bc78105d4f83cb3db7d427b28
+      internalID: -83069618
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_7
+      name: Lvl3_Attack_Down_07
       rect:
         serializedVersion: 2
-        x: 401
-        y: 199
-        width: 32
-        height: 37
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 448
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a572b1953fd3237f0800000000000000
-      internalID: -634376482124519590
+      spriteID: 11ce2eb941d39c74c86dc90b74f80e60
+      internalID: 832181154
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_8
+      name: Lvl3_Attack_Left_00
       rect:
         serializedVersion: 2
-        x: 471
-        y: 208
-        width: 18
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b952e1756b8170d50800000000000000
-      internalID: 6703353741788980635
+      spriteID: 4cc61cb146799e24da1f7eedd438f325
+      internalID: 574642452
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_9
+      name: Lvl3_Attack_Left_01
       rect:
         serializedVersion: 2
-        x: 23
-        y: 144
-        width: 18
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 64
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2e2781bebcf4fa350800000000000000
-      internalID: 6030126163313586914
+      spriteID: 7d6ace7594533e940a58df28771dba7e
+      internalID: -707716571
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_10
+      name: Lvl3_Attack_Left_02
       rect:
         serializedVersion: 2
-        x: 83
-        y: 144
-        width: 21
-        height: 31
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 618453a65b052cdc0800000000000000
-      internalID: -3620242410351278058
+      spriteID: 84a14801e2422204abb1019b2988c35f
+      internalID: -1269912970
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_11
+      name: Lvl3_Attack_Left_03
       rect:
         serializedVersion: 2
-        x: 151
-        y: 144
-        width: 20
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9bb78c762b1c933f0800000000000000
-      internalID: -920491676831024199
+      spriteID: d3a0e6457cfded440a29e09b532f9019
+      internalID: -752447973
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_12
+      name: Lvl3_Attack_Left_04
       rect:
         serializedVersion: 2
-        x: 210
-        y: 144
-        width: 22
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c429a2f93258b94a0800000000000000
-      internalID: -6585523642058501556
+      spriteID: 52d5f8a93b9be8841a6a796c329c29dd
+      internalID: -207826388
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_13
+      name: Lvl3_Attack_Left_05
       rect:
         serializedVersion: 2
-        x: 264
-        y: 144
-        width: 32
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3968b488b80712060800000000000000
-      internalID: 6926941446461949587
+      spriteID: f04c239cc9ced4e47952edfe11ab066e
+      internalID: -1079092123
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_14
+      name: Lvl3_Attack_Left_06
       rect:
         serializedVersion: 2
-        x: 328
-        y: 143
-        width: 32
-        height: 34
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 632c84bd018c06b80800000000000000
-      internalID: -8403496929949334986
+      spriteID: b2148522efb86db4e9a915bcb9f5582e
+      internalID: 641166396
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_15
+      name: Lvl3_Attack_Left_07
       rect:
         serializedVersion: 2
-        x: 392
-        y: 144
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 448
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1f2cc9512cf2c27c0800000000000000
-      internalID: -4094845450553867535
+      spriteID: a82fe1a5fa22cb4428d7cdaad24c9c1b
+      internalID: 1122082274
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_16
+      name: Lvl3_Attack_Right_00
       rect:
         serializedVersion: 2
-        x: 466
-        y: 144
-        width: 22
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9cc779cff222a55a0800000000000000
-      internalID: -6531870720050889527
+      spriteID: 7ace2f95f40bc204d9df4790acbd111a
+      internalID: -1016687313
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_17
+      name: Lvl3_Attack_Right_01
       rect:
         serializedVersion: 2
-        x: 23
-        y: 80
-        width: 19
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 64
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fc78553550720f100800000000000000
-      internalID: 139654492274919375
+      spriteID: 94494e1a72609a64581789ffd1e77455
+      internalID: -77812418
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_18
+      name: Lvl3_Attack_Right_02
       rect:
         serializedVersion: 2
-        x: 81
-        y: 80
-        width: 24
-        height: 31
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4f6cbaaedb996c340800000000000000
-      internalID: 4883759886894876404
+      spriteID: dde4d5f5227c60440a7a0f0c549bfa00
+      internalID: -2141570506
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_19
+      name: Lvl3_Attack_Right_03
       rect:
         serializedVersion: 2
-        x: 140
-        y: 80
-        width: 28
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1bc7dc0c9e49b9420800000000000000
-      internalID: 2637865738438540465
+      spriteID: 29e2478dba6f1694e8aa0613a3a8d274
+      internalID: -118835363
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_20
+      name: Lvl3_Attack_Right_04
       rect:
         serializedVersion: 2
-        x: 206
-        y: 80
-        width: 30
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 794cf82f42c6bb650800000000000000
-      internalID: 6249707813850825879
+      spriteID: 8c1ec49682f5a994abefe61a5a392077
+      internalID: 1648998871
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_21
+      name: Lvl3_Attack_Right_05
       rect:
         serializedVersion: 2
-        x: 279
-        y: 80
-        width: 33
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 23afc9d026959a040800000000000000
-      internalID: 4659353567161547314
+      spriteID: 884977c1820330842a5cc98f35017b66
+      internalID: -1335684695
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_22
+      name: Lvl3_Attack_Right_06
       rect:
         serializedVersion: 2
-        x: 343
-        y: 79
-        width: 33
-        height: 34
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7e7444f68b20f1490800000000000000
-      internalID: -7773491440654202905
+      spriteID: 9e3c376828d7735429277d7b7d889406
+      internalID: -506093838
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_23
+      name: Lvl3_Attack_Right_07
       rect:
         serializedVersion: 2
-        x: 407
-        y: 80
-        width: 33
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 448
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ef1e366eeed5b0240800000000000000
-      internalID: 4759000711895966206
+      spriteID: 329bc0256fa9e1240bb8eb3436261ce6
+      internalID: 1630249866
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_24
+      name: Lvl3_Attack_Up_00
       rect:
         serializedVersion: 2
-        x: 471
-        y: 80
-        width: 23
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 647e63a88d2647580800000000000000
-      internalID: -8830324287195388090
+      spriteID: aa9bfa413ed46464e82f25aa7fce8283
+      internalID: 1824817680
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_25
+      name: Lvl3_Attack_Up_01
       rect:
         serializedVersion: 2
-        x: 23
-        y: 16
-        width: 22
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8c1facf265f971470800000000000000
-      internalID: 8365330025381818824
+      spriteID: 3ccdcafd65c05734d8b913ff290097da
+      internalID: -1410189534
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_26
+      name: Lvl3_Attack_Up_02
       rect:
         serializedVersion: 2
-        x: 87
-        y: 16
-        width: 24
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ad164023d34bf5d10800000000000000
-      internalID: 2116608524812575194
+      spriteID: 72220478e7e361c4e985c043bd6430fe
+      internalID: 667310216
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_27
+      name: Lvl3_Attack_Up_03
       rect:
         serializedVersion: 2
-        x: 151
-        y: 16
-        width: 24
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b7945220d2d29b510800000000000000
-      internalID: 1565332016820734331
+      spriteID: 76a32e21583e1bf48ae9f21d8e39b5ef
+      internalID: 699044830
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_28
+      name: Lvl3_Attack_Up_04
       rect:
         serializedVersion: 2
-        x: 214
-        y: 16
-        width: 28
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d71d38ad4a36d2600800000000000000
-      internalID: 445121497871405437
+      spriteID: 2c2c42900f5b5a8449b86676c72202bc
+      internalID: 1130361666
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_29
+      name: Lvl3_Attack_Up_05
       rect:
         serializedVersion: 2
-        x: 268
-        y: 16
-        width: 36
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8779f43ecfafed3c0800000000000000
-      internalID: -4332749827431491720
+      spriteID: c474490209bd3134fbe57fc52fa6bf81
+      internalID: 745931125
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_30
+      name: Lvl3_Attack_Up_06
       rect:
         serializedVersion: 2
-        x: 334
-        y: 40
-        width: 34
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0566732c89f0e3ff0800000000000000
-      internalID: -54588996714011056
+      spriteID: cb7f40194db87d74883769c7ea195dec
+      internalID: -581740642
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_31
+      name: Lvl3_Attack_Up_07
       rect:
         serializedVersion: 2
-        x: 335
-        y: 16
-        width: 25
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6b3f1f1f4c9aecfb0800000000000000
-      internalID: -4625573103925070922
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_32
-      rect:
-        serializedVersion: 2
-        x: 399
-        y: 16
-        width: 32
-        height: 36
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 116fe4aea1bd167a0800000000000000
-      internalID: -6385581887987976687
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Swordsman_lvl3_attack_with_shadow_33
-      rect:
-        serializedVersion: 2
-        x: 470
-        y: 16
-        width: 18
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7a554fc6e34ac56d0800000000000000
-      internalID: -3000342663712713305
+      spriteID: ea6a40c7de073184396ce6f6b87122a1
+      internalID: -1386594697
       vertices: []
       indices: 
       edges: []
@@ -950,7 +906,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: f1a82049d5a92814999af6aabeb73e36
     internalID: 0
     vertices: []
     indices: 
@@ -960,40 +916,38 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Swordsman_lvl3_attack_with_shadow_0: -6655551415579542067
-      Swordsman_lvl3_attack_with_shadow_1: 8689981791712455874
-      Swordsman_lvl3_attack_with_shadow_10: -3620242410351278058
-      Swordsman_lvl3_attack_with_shadow_11: -920491676831024199
-      Swordsman_lvl3_attack_with_shadow_12: -6585523642058501556
-      Swordsman_lvl3_attack_with_shadow_13: 6926941446461949587
-      Swordsman_lvl3_attack_with_shadow_14: -8403496929949334986
-      Swordsman_lvl3_attack_with_shadow_15: -4094845450553867535
-      Swordsman_lvl3_attack_with_shadow_16: -6531870720050889527
-      Swordsman_lvl3_attack_with_shadow_17: 139654492274919375
-      Swordsman_lvl3_attack_with_shadow_18: 4883759886894876404
-      Swordsman_lvl3_attack_with_shadow_19: 2637865738438540465
-      Swordsman_lvl3_attack_with_shadow_2: -2715810165174869563
-      Swordsman_lvl3_attack_with_shadow_20: 6249707813850825879
-      Swordsman_lvl3_attack_with_shadow_21: 4659353567161547314
-      Swordsman_lvl3_attack_with_shadow_22: -7773491440654202905
-      Swordsman_lvl3_attack_with_shadow_23: 4759000711895966206
-      Swordsman_lvl3_attack_with_shadow_24: -8830324287195388090
-      Swordsman_lvl3_attack_with_shadow_25: 8365330025381818824
-      Swordsman_lvl3_attack_with_shadow_26: 2116608524812575194
-      Swordsman_lvl3_attack_with_shadow_27: 1565332016820734331
-      Swordsman_lvl3_attack_with_shadow_28: 445121497871405437
-      Swordsman_lvl3_attack_with_shadow_29: -4332749827431491720
-      Swordsman_lvl3_attack_with_shadow_3: -1824659610426931291
-      Swordsman_lvl3_attack_with_shadow_30: -54588996714011056
-      Swordsman_lvl3_attack_with_shadow_31: -4625573103925070922
-      Swordsman_lvl3_attack_with_shadow_32: -6385581887987976687
-      Swordsman_lvl3_attack_with_shadow_33: -3000342663712713305
-      Swordsman_lvl3_attack_with_shadow_4: -8551601326079292593
-      Swordsman_lvl3_attack_with_shadow_5: 6948073947724137058
-      Swordsman_lvl3_attack_with_shadow_6: 2751996370217937426
-      Swordsman_lvl3_attack_with_shadow_7: -634376482124519590
-      Swordsman_lvl3_attack_with_shadow_8: 6703353741788980635
-      Swordsman_lvl3_attack_with_shadow_9: 6030126163313586914
+      Lvl3_Attack_Down_00: 1441898114
+      Lvl3_Attack_Down_01: -1109822381
+      Lvl3_Attack_Down_02: 1630797254
+      Lvl3_Attack_Down_03: -817010646
+      Lvl3_Attack_Down_04: 883251353
+      Lvl3_Attack_Down_05: -81066833
+      Lvl3_Attack_Down_06: -83069618
+      Lvl3_Attack_Down_07: 832181154
+      Lvl3_Attack_Left_00: 574642452
+      Lvl3_Attack_Left_01: -707716571
+      Lvl3_Attack_Left_02: -1269912970
+      Lvl3_Attack_Left_03: -752447973
+      Lvl3_Attack_Left_04: -207826388
+      Lvl3_Attack_Left_05: -1079092123
+      Lvl3_Attack_Left_06: 641166396
+      Lvl3_Attack_Left_07: 1122082274
+      Lvl3_Attack_Right_00: -1016687313
+      Lvl3_Attack_Right_01: -77812418
+      Lvl3_Attack_Right_02: -2141570506
+      Lvl3_Attack_Right_03: -118835363
+      Lvl3_Attack_Right_04: 1648998871
+      Lvl3_Attack_Right_05: -1335684695
+      Lvl3_Attack_Right_06: -506093838
+      Lvl3_Attack_Right_07: 1630249866
+      Lvl3_Attack_Up_00: 1824817680
+      Lvl3_Attack_Up_01: -1410189534
+      Lvl3_Attack_Up_02: 667310216
+      Lvl3_Attack_Up_03: 699044830
+      Lvl3_Attack_Up_04: 1130361666
+      Lvl3_Attack_Up_05: 745931125
+      Lvl3_Attack_Up_06: -581740642
+      Lvl3_Attack_Up_07: -1386594697
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
