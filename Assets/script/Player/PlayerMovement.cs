@@ -93,7 +93,8 @@ namespace RFCatacombs.Player
 
         private void UpdateAnimator()
         {
-            if (animator == null) return;
+            if (animator == null || !animator.isActiveAndEnabled || !animator.isInitialized || animator.runtimeAnimatorController == null)
+                return;
 
             animator.SetFloat(MoveXHash, lastFacing.x);
             animator.SetFloat(MoveYHash, lastFacing.y);

@@ -116,15 +116,15 @@ namespace RFCatacombs.Editor
                 SliceMonsterSheet(SkillSheet, "WitchDoctor_Skill");
                 AssetDatabase.Refresh();
 
-            var clips = BuildAllClips();
-            AssetDatabase.SaveAssets();
-            AssetDatabase.Refresh();
+                var clips = BuildAllClips();
+                AssetDatabase.SaveAssets();
+                AssetDatabase.Refresh();
 
-            var controller = BuildController(clips);
-            AssetDatabase.SaveAssets();
-            AssetDatabase.Refresh();
+                var controller = BuildController(clips);
+                AssetDatabase.SaveAssets();
+                AssetDatabase.Refresh();
 
-            var prefab = BuildBossPrefab(controller);
+                var prefab = BuildBossPrefab(controller);
 
                 AssetDatabase.SaveAssets();
                 AssetDatabase.Refresh();

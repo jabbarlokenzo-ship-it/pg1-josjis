@@ -88,6 +88,7 @@ namespace RFCatacombs.Editor
                 || !content.Contains("HowToPlayButton")
                 || !content.Contains("HowToPlayPanel")
                 || !content.Contains("SettingsPanel")
+                || !content.Contains("SettingsRowsCard")
                 || !content.Contains("CreditPanel")
                 || !content.Contains("craftpix.net/freebies/free-swordsman")
                 || !content.Contains("MSya2Bbs2ompmqnps")
@@ -297,46 +298,11 @@ namespace RFCatacombs.Editor
                 // 5. How To Play Modal Panel
                 var howToPlayPanel = BuildHowToPlayModal(canvasGo.transform, uiFont, out Button closeHowToPlayBtn);
 
-                // 5. Settings Modal Panel
-                var settingsPanel = BuildModalBackdrop("SettingsPanel", canvasGo.transform, new Vector2(760f, 440f),
-                    new Color(0.65f, 0.66f, 0.72f, 1f), out var settingsCard);
+                // 6. Settings Modal Panel
+                var settingsPanel = BuildSettingsModal(canvasGo.transform, uiFont,
+                    out Slider volumeSlider, out Toggle fullscreenToggle, out Button closeSettingsBtn);
 
-                var sTitle = CreateText("SettingsTitle", settingsCard.transform, uiFont, "SETTINGS", 40, FontStyle.Bold,
-                    new Color(0.96f, 0.84f, 0.56f, 1f), TextAnchor.MiddleCenter);
-                AnchorTop(sTitle.rectTransform, -30f, 60f);
-
-                // Master Volume Row
-                var volLabel = CreateText("VolumeLabel", settingsCard.transform, uiFont, "Master Volume", 26, FontStyle.Bold,
-                    new Color(0.92f, 0.91f, 0.88f, 1f), TextAnchor.MiddleLeft);
-                var vlRt = volLabel.rectTransform;
-                vlRt.anchorMin = new Vector2(0f, 1f);
-                vlRt.anchorMax = new Vector2(0f, 1f);
-                vlRt.pivot = new Vector2(0f, 0.5f);
-                vlRt.anchoredPosition = new Vector2(64f, -150f);
-                vlRt.sizeDelta = new Vector2(240f, 44f);
-
-                var volumeSlider = CreateSlider("VolumeSlider", settingsCard.transform, new Vector2(130f, -150f), new Vector2(340f, 30f));
-
-                // Fullscreen Row
-                var fsLabel = CreateText("FullscreenLabel", settingsCard.transform, uiFont, "Fullscreen", 26, FontStyle.Bold,
-                    new Color(0.92f, 0.91f, 0.88f, 1f), TextAnchor.MiddleLeft);
-                var flRt = fsLabel.rectTransform;
-                flRt.anchorMin = new Vector2(0f, 1f);
-                flRt.anchorMax = new Vector2(0f, 1f);
-                flRt.pivot = new Vector2(0f, 0.5f);
-                flRt.anchoredPosition = new Vector2(64f, -230f);
-                flRt.sizeDelta = new Vector2(240f, 44f);
-
-                var fullscreenToggle = CreateToggle("FullscreenToggle", settingsCard.transform, new Vector2(-10f, -230f));
-
-                var closeSettingsBtn = CreateMenuButton("CloseSettingsButton", settingsCard.transform, uiFont, "CLOSE",
-                    new Color(0.14f, 0.10f, 0.09f, 0.95f),
-                    new Color(0.28f, 0.19f, 0.14f, 1f),
-                    new Color(0.80f, 0.62f, 0.30f, 1f),
-                    new Color(0.98f, 0.90f, 0.64f, 1f), 60f);
-                AnchorBottomCenter(closeSettingsBtn.GetComponent<RectTransform>(), 32f, new Vector2(260f, 60f));
-
-                // 6. Credit Modal Panel
+                // 7. Credit Modal Panel
                 var creditPanel = BuildCreditModal(canvasGo.transform, uiFont, out Button closeCreditBtn);
 
                 // 7. Wire MainMenuController on Canvas
@@ -381,11 +347,17 @@ namespace RFCatacombs.Editor
             }
         }
 
-        private static GameObject BuildCreditModal(Transform parent, Font uiFont, out Button closeBtn)
+        private static void AddModalChrome(
+            GameObject cardGo,
+            Font uiFont,
+            string bandName,
+            string titleObjName,
+            string titleText,
+            string subtitleObjName,
+            string subtitleText,
+            Color accentColor,
+            Color titleColor)
         {
-            Color cyanAccent = new Color(0.32f, 0.74f, 0.84f, 1f);
-            var panel = BuildModalBackdrop("CreditPanel", parent, new Vector2(1080f, 700f), cyanAccent, out GameObject cardGo);
-
             var innerFrame = CreateUIObject("InnerFrame", cardGo.transform);
             var innerRt = innerFrame.GetComponent<RectTransform>();
             innerRt.anchorMin = Vector2.zero;
@@ -396,10 +368,10 @@ namespace RFCatacombs.Editor
             innerImg.color = new Color(0f, 0f, 0f, 0f);
             innerImg.raycastTarget = false;
             var innerOutline = innerFrame.AddComponent<Outline>();
-            innerOutline.effectColor = new Color(0.32f, 0.74f, 0.84f, 0.28f);
+            innerOutline.effectColor = new Color(accentColor.r, accentColor.g, accentColor.b, 0.28f);
             innerOutline.effectDistance = new Vector2(1.5f, -1.5f);
 
-            var headerBand = CreateUIObject("CreditHeaderBand", cardGo.transform);
+            var headerBand = CreateUIObject(bandName, cardGo.transform);
             var hbRt = headerBand.GetComponent<RectTransform>();
             hbRt.anchorMin = new Vector2(0f, 1f);
             hbRt.anchorMax = new Vector2(1f, 1f);
@@ -407,20 +379,19 @@ namespace RFCatacombs.Editor
             hbRt.anchoredPosition = new Vector2(0f, -12f);
             hbRt.sizeDelta = new Vector2(-24f, 92f);
             var hbImg = headerBand.AddComponent<Image>();
-            hbImg.color = new Color(0.045f, 0.045f, 0.07f, 0.95f);
+            hbImg.color = new Color(0.045f, 0.040f, 0.068f, 0.95f);
             hbImg.raycastTarget = false;
 
-            var cTitle = CreateText("CreditTitle", headerBand.transform, uiFont, "CREDIT", 38, FontStyle.Bold,
-                new Color(0.45f, 0.92f, 1f, 1f), TextAnchor.MiddleCenter);
-            AnchorTop(cTitle.rectTransform, -8f, 46f);
-            AddTextOutlineAndShadow(cTitle.gameObject, new Color(0f, 0f, 0f, 0.9f), new Vector2(1.5f, -1.5f));
+            var title = CreateText(titleObjName, headerBand.transform, uiFont, titleText, 38, FontStyle.Bold,
+                titleColor, TextAnchor.MiddleCenter);
+            AnchorTop(title.rectTransform, -8f, 46f);
+            AddTextOutlineAndShadow(title.gameObject, new Color(0f, 0f, 0f, 0.9f), new Vector2(1.5f, -1.5f));
 
-            var cSub = CreateText("CreditSubtitle", headerBand.transform, uiFont,
-                "Terima kasih kepada asset asset berikut:", 20, FontStyle.Bold,
-                new Color(0.86f, 0.90f, 0.92f, 1f), TextAnchor.MiddleCenter);
-            AnchorTop(cSub.rectTransform, -56f, 30f);
+            var sub = CreateText(subtitleObjName, headerBand.transform, uiFont, subtitleText, 19, FontStyle.Italic,
+                new Color(0.80f, 0.78f, 0.74f, 1f), TextAnchor.MiddleCenter);
+            AnchorTop(sub.rectTransform, -56f, 28f);
 
-            var divider = CreateUIObject("CreditHeaderDivider", cardGo.transform);
+            var divider = CreateUIObject("HeaderDivider", cardGo.transform);
             var divRt = divider.GetComponent<RectTransform>();
             divRt.anchorMin = new Vector2(0.05f, 1f);
             divRt.anchorMax = new Vector2(0.95f, 1f);
@@ -428,33 +399,91 @@ namespace RFCatacombs.Editor
             divRt.anchoredPosition = new Vector2(0f, -108f);
             divRt.sizeDelta = new Vector2(0f, 2f);
             var divImg = divider.AddComponent<Image>();
-            divImg.color = new Color(0.32f, 0.74f, 0.84f, 0.65f);
+            divImg.color = new Color(accentColor.r, accentColor.g, accentColor.b, 0.65f);
             divImg.raycastTarget = false;
+        }
+
+        private static GameObject BuildSettingsModal(
+            Transform parent,
+            Font uiFont,
+            out Slider volumeSlider,
+            out Toggle fullscreenToggle,
+            out Button closeBtn)
+        {
+            Color silverGold = new Color(0.74f, 0.68f, 0.52f, 1f);
+            Color goldAccent = new Color(0.84f, 0.66f, 0.32f, 1f);
+
+            var panel = BuildModalBackdrop("SettingsPanel", parent, new Vector2(760f, 460f), silverGold, out GameObject cardGo);
+            AddModalChrome(cardGo, uiFont, "SettingsHeaderBand", "SettingsTitle", "SETTINGS",
+                "SettingsSubtitle", "Pengaturan Audio & Tampilan Layar", silverGold, new Color(0.98f, 0.86f, 0.56f, 1f));
+
+            var rowsCard = CreateSectionCard("SettingsRowsCard", cardGo.transform,
+                new Vector2(36f, 108f), new Vector2(-36f, -124f), new Color(0.74f, 0.68f, 0.52f, 0.40f));
+
+            var volLabel = CreateText("VolumeLabel", rowsCard.transform, uiFont, "Master Volume", 24, FontStyle.Bold,
+                new Color(0.92f, 0.91f, 0.88f, 1f), TextAnchor.MiddleLeft);
+            var vlRt = volLabel.rectTransform;
+            vlRt.anchorMin = new Vector2(0f, 1f);
+            vlRt.anchorMax = new Vector2(0f, 1f);
+            vlRt.pivot = new Vector2(0f, 0.5f);
+            vlRt.anchoredPosition = new Vector2(38f, -72f);
+            vlRt.sizeDelta = new Vector2(230f, 44f);
+
+            volumeSlider = CreateSlider("VolumeSlider", rowsCard.transform, new Vector2(120f, -72f), new Vector2(330f, 28f));
+
+            var fsLabel = CreateText("FullscreenLabel", rowsCard.transform, uiFont, "Fullscreen", 24, FontStyle.Bold,
+                new Color(0.92f, 0.91f, 0.88f, 1f), TextAnchor.MiddleLeft);
+            var flRt = fsLabel.rectTransform;
+            flRt.anchorMin = new Vector2(0f, 1f);
+            flRt.anchorMax = new Vector2(0f, 1f);
+            flRt.pivot = new Vector2(0f, 0.5f);
+            flRt.anchoredPosition = new Vector2(38f, -152f);
+            flRt.sizeDelta = new Vector2(230f, 44f);
+
+            fullscreenToggle = CreateToggle("FullscreenToggle", rowsCard.transform, new Vector2(-25f, -152f));
+
+            closeBtn = CreateMenuButton("CloseSettingsButton", cardGo.transform, uiFont, "CLOSE",
+                new Color(0.14f, 0.10f, 0.09f, 0.95f),
+                new Color(0.28f, 0.19f, 0.14f, 1f),
+                goldAccent,
+                new Color(0.98f, 0.90f, 0.64f, 1f), 58f);
+            AnchorBottomCenter(closeBtn.GetComponent<RectTransform>(), 26f, new Vector2(260f, 58f));
+
+            return panel;
+        }
+
+        private static GameObject BuildCreditModal(Transform parent, Font uiFont, out Button closeBtn)
+        {
+            Color cyanAccent = new Color(0.32f, 0.74f, 0.84f, 1f);
+            var panel = BuildModalBackdrop("CreditPanel", parent, new Vector2(1080f, 700f), cyanAccent, out GameObject cardGo);
+            AddModalChrome(cardGo, uiFont, "CreditHeaderBand", "CreditTitle", "CREDIT",
+                "CreditSubtitle", "Terima kasih kepada asset asset berikut:", cyanAccent, new Color(0.45f, 0.92f, 1f, 1f));
 
             var listCard = CreateSectionCard("CreditListCard", cardGo.transform,
                 new Vector2(36f, 108f), new Vector2(-36f, -124f), new Color(0.32f, 0.74f, 0.84f, 0.45f));
 
+            // Use non-breaking space (\u00A0) after list numbers so numbers never orphan before long URLs
             string credits =
-                "1. https://craftpix.net/freebies/free-swordsman-1-3-level-pixel-top-down-sprite-character-pack/?srsltid=AY6E962CjbNl_skgIXhPFLpR1y0lYfUxeDuZynlDBA7CQV1LTadgtO9S\n" +
-                "2. https://pixelserial.itch.io/rpg-pixel-art-chests\n" +
-                "3. https://freetouse.com/music/conquest/blacksmith\n" +
-                "4. https://freetouse.com/music/zolvi/system-pulse\n" +
-                "5. https://id.pinterest.com/pin/474637248210471598/\n" +
-                "6. https://share.google/0XDCU6Q5MncPnaesi\n" +
-                "7. https://admurin.itch.io/monster-pack-40\n" +
-                "8. https://share.google/F6PNzrFoJO7v8838v\n" +
-                "9. https://id.pinterest.com/pin/433190057899284039/\n" +
-                "10. https://pin.it/38xIr0OgO\n" +
-                "11. https://share.google/MSya2Bbs2ompmqnps";
+                "1.\u00A0https://craftpix.net/freebies/free-swordsman-1-3-level-pixel-top-down-sprite-character-pack/?srsltid=AY6E962CjbNl_skgIXhPFLpR1y0lYfUxeDuZynlDBA7CQV1LTadgtO9S\n" +
+                "2.\u00A0https://pixelserial.itch.io/rpg-pixel-art-chests\n" +
+                "3.\u00A0https://freetouse.com/music/conquest/blacksmith\n" +
+                "4.\u00A0https://freetouse.com/music/zolvi/system-pulse\n" +
+                "5.\u00A0https://id.pinterest.com/pin/474637248210471598/\n" +
+                "6.\u00A0https://share.google/0XDCU6Q5MncPnaesi\n" +
+                "7.\u00A0https://admurin.itch.io/monster-pack-40\n" +
+                "8.\u00A0https://share.google/F6PNzrFoJO7v8838v\n" +
+                "9.\u00A0https://id.pinterest.com/pin/433190057899284039/\n" +
+                "10.\u00A0https://pin.it/38xIr0OgO\n" +
+                "11.\u00A0https://share.google/MSya2Bbs2ompmqnps";
 
-            var cBody = CreateText("CreditBody", listCard.transform, uiFont, credits, 17, FontStyle.Normal,
-                new Color(0.90f, 0.92f, 0.94f, 1f), TextAnchor.MiddleLeft);
+            var cBody = CreateText("CreditBody", listCard.transform, uiFont, credits, 16, FontStyle.Normal,
+                new Color(0.90f, 0.92f, 0.94f, 1f), TextAnchor.UpperLeft);
             cBody.lineSpacing = 1.24f;
             var cbRt = cBody.rectTransform;
             cbRt.anchorMin = Vector2.zero;
             cbRt.anchorMax = Vector2.one;
-            cbRt.offsetMin = new Vector2(24f, 14f);
-            cbRt.offsetMax = new Vector2(-24f, -14f);
+            cbRt.offsetMin = new Vector2(26f, 16f);
+            cbRt.offsetMax = new Vector2(-26f, -20f);
 
             closeBtn = CreateMenuButton("CloseCreditButton", cardGo.transform, uiFont, "CLOSE",
                 new Color(0.08f, 0.11f, 0.14f, 0.95f),
@@ -473,58 +502,15 @@ namespace RFCatacombs.Editor
             Color emberAccent = new Color(0.92f, 0.50f, 0.36f, 1f);
 
             var panel = BuildModalBackdrop("HowToPlayPanel", parent, new Vector2(960f, 660f), goldAccent, out GameObject cardGo);
-
-            // Inner Gothic frame & header band
-            var innerFrame = CreateUIObject("InnerFrame", cardGo.transform);
-            var innerRt = innerFrame.GetComponent<RectTransform>();
-            innerRt.anchorMin = Vector2.zero;
-            innerRt.anchorMax = Vector2.one;
-            innerRt.offsetMin = new Vector2(10f, 10f);
-            innerRt.offsetMax = new Vector2(-10f, -10f);
-            var innerImg = innerFrame.AddComponent<Image>();
-            innerImg.color = new Color(0f, 0f, 0f, 0f);
-            innerImg.raycastTarget = false;
-            var innerOutline = innerFrame.AddComponent<Outline>();
-            innerOutline.effectColor = new Color(0.84f, 0.66f, 0.32f, 0.28f);
-            innerOutline.effectDistance = new Vector2(1.5f, -1.5f);
-
-            var headerBand = CreateUIObject("HeaderBand", cardGo.transform);
-            var hbRt = headerBand.GetComponent<RectTransform>();
-            hbRt.anchorMin = new Vector2(0f, 1f);
-            hbRt.anchorMax = new Vector2(1f, 1f);
-            hbRt.pivot = new Vector2(0.5f, 1f);
-            hbRt.anchoredPosition = new Vector2(0f, -12f);
-            hbRt.sizeDelta = new Vector2(-24f, 96f);
-            var hbImg = headerBand.AddComponent<Image>();
-            hbImg.color = new Color(0.045f, 0.035f, 0.065f, 0.95f);
-            hbImg.raycastTarget = false;
-
-            var hTitle = CreateText("HowToPlayTitle", headerBand.transform, uiFont, "HOW TO PLAY", 38, FontStyle.Bold,
-                new Color(0.98f, 0.86f, 0.56f, 1f), TextAnchor.MiddleCenter);
-            AnchorTop(hTitle.rectTransform, -8f, 48f);
-            AddTextOutlineAndShadow(hTitle.gameObject, new Color(0f, 0f, 0f, 0.9f), new Vector2(1.5f, -1.5f));
-
-            var hSub = CreateText("HowToPlaySubtitle", headerBand.transform, uiFont,
-                "Panduan Resmi Bertahan Hidup di Bleed to Ascend", 18, FontStyle.Italic,
-                new Color(0.78f, 0.74f, 0.68f, 1f), TextAnchor.MiddleCenter);
-            AnchorTop(hSub.rectTransform, -58f, 28f);
-
-            var divider = CreateUIObject("HeaderDivider", cardGo.transform);
-            var divRt = divider.GetComponent<RectTransform>();
-            divRt.anchorMin = new Vector2(0.06f, 1f);
-            divRt.anchorMax = new Vector2(0.94f, 1f);
-            divRt.pivot = new Vector2(0.5f, 0.5f);
-            divRt.anchoredPosition = new Vector2(0f, -112f);
-            divRt.sizeDelta = new Vector2(0f, 2f);
-            var divImg = divider.AddComponent<Image>();
-            divImg.color = new Color(0.84f, 0.66f, 0.32f, 0.65f);
-            divImg.raycastTarget = false;
+            AddModalChrome(cardGo, uiFont, "HeaderBand", "HowToPlayTitle", "HOW TO PLAY",
+                "HowToPlaySubtitle", "Panduan Resmi Bertahan Hidup di Bleed to Ascend",
+                goldAccent, new Color(0.98f, 0.86f, 0.56f, 1f));
 
             // Body container split cleanly into Left (Controls) & Right (Stages + Hazards)
             var controlsCard = CreateSectionCard("ControlsCard", cardGo.transform,
-                new Vector2(36f, 108f), new Vector2(-504f, -130f), new Color(0.84f, 0.66f, 0.32f, 0.45f));
+                new Vector2(36f, 108f), new Vector2(-504f, -126f), new Color(0.84f, 0.66f, 0.32f, 0.45f));
 
-            var ctrlHeader = CreateText("ControlsHeader", controlsCard.transform, uiFont, "KONTROL PERMAINAN", 22, FontStyle.Bold,
+            var ctrlHeader = CreateText("ControlsHeader", controlsCard.transform, uiFont, "KONTROL PERMAINAN", 21, FontStyle.Bold,
                 new Color(0.98f, 0.86f, 0.56f, 1f), TextAnchor.MiddleLeft);
             var chRt = ctrlHeader.rectTransform;
             chRt.anchorMin = new Vector2(0f, 1f);
@@ -541,9 +527,9 @@ namespace RFCatacombs.Editor
 
             // Right Top Card: 3-Stage Flow
             var stagesCard = CreateSectionCard("StagesCard", cardGo.transform,
-                new Vector2(476f, 304f), new Vector2(-36f, -130f), new Color(0.42f, 0.86f, 0.96f, 0.45f));
+                new Vector2(476f, 286f), new Vector2(-36f, -126f), new Color(0.42f, 0.86f, 0.96f, 0.45f));
 
-            var stgHeader = CreateText("StagesHeader", stagesCard.transform, uiFont, "ALUR 3 STAGE & TUJUAN", 22, FontStyle.Bold,
+            var stgHeader = CreateText("StagesHeader", stagesCard.transform, uiFont, "ALUR 3 STAGE & TUJUAN", 21, FontStyle.Bold,
                 cyanAccent, TextAnchor.MiddleLeft);
             var shRt = stgHeader.rectTransform;
             shRt.anchorMin = new Vector2(0f, 1f);
@@ -554,14 +540,13 @@ namespace RFCatacombs.Editor
 
             string stagesBody =
                 "• Stage 1 (4 HP) & Stage 2 (7 HP):\n" +
-                "  Jelajahi ruangan Catacombs dan periksa peti tengkorak\n" +
-                "  dengan tombol [E] untuk menemukan Panah Emas.\n" +
-                "  Tekan [E] sekali lagi saat Panah Emas muncul.\n\n" +
+                "  Jelajahi dungeon dan periksa peti tengkorak [E] untuk\n" +
+                "  menemukan Panah Emas. Tekan [E] lagi saat Panah muncul.\n\n" +
                 "• Stage 3 — Boss Arena (12 HP):\n" +
                 "  Hadapi Witch Doctor dan kalahkan dengan 20 serangan\n" +
                 "  Klik Kiri agar terbebas dari dungeon!";
 
-            var stgText = CreateText("StagesBody", stagesCard.transform, uiFont, stagesBody, 17, FontStyle.Normal,
+            var stgText = CreateText("StagesBody", stagesCard.transform, uiFont, stagesBody, 16, FontStyle.Normal,
                 new Color(0.92f, 0.91f, 0.88f, 1f), TextAnchor.UpperLeft);
             stgText.lineSpacing = 1.15f;
             var sbRt = stgText.rectTransform;
@@ -572,9 +557,9 @@ namespace RFCatacombs.Editor
 
             // Right Bottom Card: Obstacles & Tips
             var hazardsCard = CreateSectionCard("HazardsCard", cardGo.transform,
-                new Vector2(476f, 108f), new Vector2(-36f, -372f), new Color(0.92f, 0.50f, 0.36f, 0.45f));
+                new Vector2(476f, 108f), new Vector2(-36f, -390f), new Color(0.92f, 0.50f, 0.36f, 0.45f));
 
-            var hazHeader = CreateText("HazardsHeader", hazardsCard.transform, uiFont, "RINTANGAN & TIPS", 22, FontStyle.Bold,
+            var hazHeader = CreateText("HazardsHeader", hazardsCard.transform, uiFont, "RINTANGAN & TIPS", 21, FontStyle.Bold,
                 emberAccent, TextAnchor.MiddleLeft);
             var hhRt = hazHeader.rectTransform;
             hhRt.anchorMin = new Vector2(0f, 1f);
@@ -585,10 +570,10 @@ namespace RFCatacombs.Editor
 
             string hazardsBody =
                 "• Jebakan Duri (Spike): Lewati hanya saat duri turun.\n" +
-                "• Jurang Gelap: Jangan terjatuh, HP akan berkurang 1.\n" +
-                "• Peti Panah Emas selalu berpindah acak tiap permainan.";
+                "• Jurang Gelap: Jangan terjatuh, HP berkurang 1.\n" +
+                "• Peti Panah Emas berpindah acak tiap percobaan.";
 
-            var hazText = CreateText("HazardsBody", hazardsCard.transform, uiFont, hazardsBody, 17, FontStyle.Normal,
+            var hazText = CreateText("HazardsBody", hazardsCard.transform, uiFont, hazardsBody, 16, FontStyle.Normal,
                 new Color(0.92f, 0.91f, 0.88f, 1f), TextAnchor.UpperLeft);
             hazText.lineSpacing = 1.18f;
             var hzRt = hazText.rectTransform;

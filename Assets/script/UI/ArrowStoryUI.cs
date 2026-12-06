@@ -222,7 +222,7 @@ namespace RFCatacombs.UI
                     rb.linearVelocity = Vector2.zero;
 
                 var anim = pausedMovement.GetComponent<Animator>();
-                if (anim != null)
+                if (anim != null && anim.isActiveAndEnabled && anim.isInitialized && anim.runtimeAnimatorController != null)
                     anim.SetFloat("Speed", 0f);
             }
         }

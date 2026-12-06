@@ -176,7 +176,7 @@ namespace RFCatacombs.Player
             if (playerMovement != null)
                 playerMovement.enabled = false;
 
-            if (animator != null)
+            if (animator != null && animator.isActiveAndEnabled && animator.isInitialized && animator.runtimeAnimatorController != null)
                 animator.SetFloat(SpeedHash, 0f);
 
             if (spriteRenderer != null)
