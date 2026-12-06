@@ -21,6 +21,9 @@ namespace RFCatacombs.UI
         private GameObject panelRoot;
         private Text subtitleText;
 
+        public static bool IsShowing =>
+            instance != null && instance.panelRoot != null && instance.panelRoot.activeSelf;
+
         public void SetVictorySprites(Sprite banner, Sprite playAgain, Sprite mainMenu)
         {
             youWinBannerSprite = banner;

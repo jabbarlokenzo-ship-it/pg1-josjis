@@ -24,7 +24,7 @@ namespace RFCatacombs.UI
         [SerializeField] private Image damageFlashOverlay = null;
 
         [Header("Colors")]
-        [SerializeField] private Color healthyTextColor = new Color(0.96f, 0.90f, 0.72f, 1f);
+        [SerializeField] private Color healthyTextColor = new Color(0.95f, 0.94f, 0.92f, 1f);
         [SerializeField] private Color warningTextColor = new Color(0.98f, 0.68f, 0.25f, 1f);
         [SerializeField] private Color criticalTextColor = new Color(0.95f, 0.26f, 0.26f, 1f);
         [SerializeField] private Color barHitTint = new Color(1f, 0.45f, 0.45f, 1f);

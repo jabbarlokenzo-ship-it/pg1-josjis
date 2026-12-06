@@ -113,6 +113,9 @@ namespace RFCatacombs.Gameplay
 
         private void Update()
         {
+            if (Time.timeScale <= 0f)
+                return;
+
             bool ePressed = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
             bool playerAlive = nearbyPlayer == null || !nearbyPlayer.IsDead;
 

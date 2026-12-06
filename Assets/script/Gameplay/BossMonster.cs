@@ -140,7 +140,7 @@ namespace RFCatacombs.Gameplay
 
         private void Update()
         {
-            if (isDead)
+            if (isDead || Time.timeScale <= 0f)
                 return;
 
             if (playerTarget == null)

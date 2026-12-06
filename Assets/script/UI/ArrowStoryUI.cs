@@ -35,8 +35,12 @@ namespace RFCatacombs.UI
         private float slideTextElapsed;
         private float dismissReadyTimer;
         private bool isShowing;
+        private int lastClosedFrame = -1;
         private PlayerMovement pausedMovement;
         private bool movementWasEnabled;
+
+        public static bool IsShowingOrClosedThisFrame =>
+            instance != null && (instance.isShowing || Time.frameCount == instance.lastClosedFrame);
 
         public static void Show(string message = DefaultStoryText)
         {
@@ -197,6 +201,7 @@ namespace RFCatacombs.UI
         public void Hide()
         {
             isShowing = false;
+            lastClosedFrame = Time.frameCount;
             pendingMessages.Clear();
             if (overlayRoot != null)
                 overlayRoot.SetActive(false);

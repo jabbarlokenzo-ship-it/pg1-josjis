@@ -24,6 +24,9 @@ namespace RFCatacombs.Editor
     {
         private const string HealthBarTexturePath = "Assets/asset/UI/HealthBar.png";
         private const string GameOverImagePath = "Assets/asset/UI/GameOver_YouDied_Cutout.png";
+        private const string PauseIconPath = "Assets/asset/UI/Btn_Pause_Cutout.png";
+        private const string ResumeButtonAssetPath = "Assets/asset/UI/Btn_Resume.png";
+        private const string RestartButtonAssetPath = "Assets/asset/UI/Btn_Restart.png";
         private const string RetryButtonAssetPath = "Assets/asset/UI/Btn_Retry.png";
         private const string MainMenuButtonAssetPath = "Assets/asset/UI/Btn_MainMenu.png";
         private const string PlayerPrefabPath = "Assets/asset/Characters/Swordsman/Prefabs/Player_Swordsman.prefab";
@@ -71,11 +74,17 @@ namespace RFCatacombs.Editor
                 if (!File.Exists(scenePath)) continue;
                 string sceneText = File.ReadAllText(scenePath);
                 if (!sceneText.Contains("Gameplay_HUD")
+                    || !sceneText.Contains("HealthBarGroup")
                     || !sceneText.Contains("HealthBarImage")
                     || !sceneText.Contains("GameOverCard")
                     || !sceneText.Contains("GameOverHeaderBand")
                     || !sceneText.Contains("GameOverBannerImage")
+                    || !sceneText.Contains("PauseButton")
+                    || !sceneText.Contains("PausePanel")
                     || !HasAssetInScene(sceneText, GameOverImagePath)
+                    || !HasAssetInScene(sceneText, PauseIconPath)
+                    || !HasAssetInScene(sceneText, ResumeButtonAssetPath)
+                    || !HasAssetInScene(sceneText, RestartButtonAssetPath)
                     || !HasAssetInScene(sceneText, RetryButtonAssetPath)
                     || !HasAssetInScene(sceneText, MainMenuButtonAssetPath))
                     return true;
@@ -139,7 +148,8 @@ namespace RFCatacombs.Editor
                 return;
             }
 
-            PrepareHudSprites(out Sprite[] orderedSprites, out Sprite gameOverSprite, out Sprite retryBtnSprite, out Sprite mainMenuBtnSprite);
+            PrepareHudSprites(out Sprite[] orderedSprites, out Sprite gameOverSprite, out Sprite pauseIconSprite,
+                out Sprite resumeBtnSprite, out Sprite restartBtnSprite, out Sprite retryBtnSprite, out Sprite mainMenuBtnSprite);
             EnsurePlayerHealthOnPrefab();
             EnsureTrapHazardOnSpikePrefab();
 
@@ -169,7 +179,8 @@ namespace RFCatacombs.Editor
                 }
 
                 PlayerHealth playerHealth = EnsurePlayerAndEventSystem();
-                CreateOrReplaceGameplayHud(orderedSprites, gameOverSprite, retryBtnSprite, mainMenuBtnSprite, playerHealth);
+                CreateOrReplaceGameplayHud(orderedSprites, gameOverSprite, pauseIconSprite,
+                    resumeBtnSprite, restartBtnSprite, retryBtnSprite, mainMenuBtnSprite, playerHealth);
 
                 EditorSceneManager.MarkSceneDirty(scene);
                 EditorSceneManager.SaveScene(scene, scenePath);
@@ -187,19 +198,31 @@ namespace RFCatacombs.Editor
             if (!File.Exists(HealthBarTexturePath))
                 return;
 
-            PrepareHudSprites(out Sprite[] orderedSprites, out Sprite gameOverSprite, out Sprite retryBtnSprite, out Sprite mainMenuBtnSprite);
+            PrepareHudSprites(out Sprite[] orderedSprites, out Sprite gameOverSprite, out Sprite pauseIconSprite,
+                out Sprite resumeBtnSprite, out Sprite restartBtnSprite, out Sprite retryBtnSprite, out Sprite mainMenuBtnSprite);
             PlayerHealth playerHealth = EnsurePlayerAndEventSystem();
-            CreateOrReplaceGameplayHud(orderedSprites, gameOverSprite, retryBtnSprite, mainMenuBtnSprite, playerHealth);
+            CreateOrReplaceGameplayHud(orderedSprites, gameOverSprite, pauseIconSprite,
+                resumeBtnSprite, restartBtnSprite, retryBtnSprite, mainMenuBtnSprite, playerHealth);
         }
 
         private static void PrepareHudSprites(
             out Sprite[] orderedSprites,
             out Sprite gameOverSprite,
+            out Sprite pauseIconSprite,
+            out Sprite resumeBtnSprite,
+            out Sprite restartBtnSprite,
             out Sprite retryBtnSprite,
             out Sprite mainMenuBtnSprite)
         {
             orderedSprites = SliceHealthBarSprites();
             gameOverSprite = ConfigureSingleUISprite(GameOverImagePath);
+            pauseIconSprite = File.Exists(PauseIconPath) ? ConfigureSingleUISprite(PauseIconPath) : null;
+            resumeBtnSprite = File.Exists(ResumeButtonAssetPath)
+                ? ConfigureSlicedUISprite(ResumeButtonAssetPath, "Btn_Resume_Tight", new Rect(1f, 27f, 448f, 134f))
+                : null;
+            restartBtnSprite = File.Exists(RestartButtonAssetPath)
+                ? ConfigureSlicedUISprite(RestartButtonAssetPath, "Btn_Restart_Tight", new Rect(1f, 27f, 448f, 134f))
+                : null;
             retryBtnSprite = ConfigureSlicedUISprite(RetryButtonAssetPath, "Btn_Retry_Tight", new Rect(1f, 27f, 448f, 134f));
             mainMenuBtnSprite = ConfigureSlicedUISprite(MainMenuButtonAssetPath, "Btn_MainMenu_Tight", new Rect(1f, 27f, 448f, 134f));
         }
@@ -398,6 +421,9 @@ namespace RFCatacombs.Editor
         private static void CreateOrReplaceGameplayHud(
             Sprite[] orderedSprites,
             Sprite gameOverSprite,
+            Sprite pauseIconSprite,
+            Sprite resumeBtnSprite,
+            Sprite restartBtnSprite,
             Sprite retryBtnSprite,
             Sprite mainMenuBtnSprite,
             PlayerHealth playerHealth)
@@ -409,7 +435,7 @@ namespace RFCatacombs.Editor
             var canvasGo = new GameObject("Gameplay_HUD");
             var canvas = canvasGo.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 10;
+            canvas.sortingOrder = 25;
 
             var scaler = canvasGo.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
@@ -428,22 +454,14 @@ namespace RFCatacombs.Editor
             flashImg.color = new Color(0.85f, 0.08f, 0.08f, 0f);
             flashImg.raycastTarget = false;
 
-            // 2. Top-Left Health Bar Container
-            var containerGo = CreateUIObject("HealthBarContainer", canvasGo.transform);
+            // 2. Top-Left Health Bar Group (clean borderless bar + crisp outlined HP text, no yellow box)
+            var containerGo = CreateUIObject("HealthBarGroup", canvasGo.transform);
             var containerRt = containerGo.GetComponent<RectTransform>();
             containerRt.anchorMin = new Vector2(0f, 1f);
             containerRt.anchorMax = new Vector2(0f, 1f);
             containerRt.pivot = new Vector2(0f, 1f);
             containerRt.anchoredPosition = new Vector2(36f, -32f);
-            containerRt.sizeDelta = new Vector2(324f, 122f);
-
-            var panelBg = containerGo.AddComponent<Image>();
-            panelBg.color = new Color(0.06f, 0.045f, 0.08f, 0.72f);
-            panelBg.raycastTarget = false;
-
-            var panelOutline = containerGo.AddComponent<Outline>();
-            panelOutline.effectColor = new Color(0.68f, 0.54f, 0.28f, 0.85f);
-            panelOutline.effectDistance = new Vector2(2f, -2f);
+            containerRt.sizeDelta = new Vector2(300f, 114f);
 
             // Health Bar Sprite Image (288 x 78 -> exact 6x scale of 48 x 13)
             var barImgGo = CreateUIObject("HealthBarImage", containerGo.transform);
@@ -451,7 +469,7 @@ namespace RFCatacombs.Editor
             barImgRt.anchorMin = new Vector2(0.5f, 1f);
             barImgRt.anchorMax = new Vector2(0.5f, 1f);
             barImgRt.pivot = new Vector2(0.5f, 1f);
-            barImgRt.anchoredPosition = new Vector2(0f, -12f);
+            barImgRt.anchoredPosition = new Vector2(0f, -4f);
             barImgRt.sizeDelta = new Vector2(288f, 78f);
 
             var barImg = barImgGo.AddComponent<Image>();
@@ -468,8 +486,8 @@ namespace RFCatacombs.Editor
             hpTextRt.anchorMin = new Vector2(0f, 0f);
             hpTextRt.anchorMax = new Vector2(1f, 0f);
             hpTextRt.pivot = new Vector2(0.5f, 0f);
-            hpTextRt.anchoredPosition = new Vector2(0f, 8f);
-            hpTextRt.sizeDelta = new Vector2(-24f, 28f);
+            hpTextRt.anchoredPosition = new Vector2(0f, 4f);
+            hpTextRt.sizeDelta = new Vector2(-16f, 28f);
 
             int initialHp = playerHealth != null ? playerHealth.MaxHealth : 4;
             var hpText = hpTextGo.AddComponent<Text>();
@@ -477,7 +495,7 @@ namespace RFCatacombs.Editor
             hpText.text = $"HP  {initialHp} / {initialHp}";
             hpText.fontSize = 21;
             hpText.fontStyle = FontStyle.Bold;
-            hpText.color = new Color(0.96f, 0.90f, 0.72f, 1f);
+            hpText.color = new Color(0.95f, 0.94f, 0.92f, 1f);
             hpText.alignment = TextAnchor.MiddleCenter;
             hpText.raycastTarget = false;
             AddTextOutlineAndShadow(hpTextGo);
@@ -606,7 +624,23 @@ namespace RFCatacombs.Editor
 
             gameOverGo.SetActive(false);
 
-            // Wire HealthBarUI controller
+            // 4. Top-Right HUD Pause Button (using user's transparent pause icon) + [ESC] hint
+            var pauseBtn = CreateHudPauseButton(canvasGo.transform, uiFont, pauseIconSprite);
+
+            // 5. Layered Gothic Pause Menu Overlay (triggered via ESC or HUD Pause Button)
+            var pausePanel = CreatePauseModal(
+                canvasGo.transform,
+                uiFont,
+                pauseIconSprite,
+                resumeBtnSprite,
+                restartBtnSprite,
+                mainMenuBtnSprite,
+                out Button resumeBtn,
+                out Button pauseRestartBtn,
+                out Button pauseMenuBtn);
+            pausePanel.SetActive(false);
+
+            // Wire HealthBarUI & PauseMenuUI controllers
             var hud = canvasGo.AddComponent<HealthBarUI>();
             hud.SetReferences(
                 playerHealth,
@@ -618,6 +652,235 @@ namespace RFCatacombs.Editor
                 gameOverGo,
                 retryBtn,
                 menuBtn);
+
+            var pauseCtrl = canvasGo.AddComponent<PauseMenuUI>();
+            pauseCtrl.SetReferences(
+                playerHealth,
+                pauseBtn,
+                pausePanel,
+                resumeBtn,
+                pauseRestartBtn,
+                pauseMenuBtn);
+        }
+
+        private static Button CreateHudPauseButton(Transform parent, Font uiFont, Sprite pauseIconSprite)
+        {
+            Color goldBorder = new Color(0.76f, 0.58f, 0.28f, 0.92f);
+
+            var go = CreateUIObject("PauseButton", parent);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(1f, 1f);
+            rt.anchorMax = new Vector2(1f, 1f);
+            rt.pivot = new Vector2(1f, 1f);
+            rt.anchoredPosition = new Vector2(-36f, -32f);
+            rt.sizeDelta = new Vector2(72f, 72f);
+
+            var bgImg = go.AddComponent<Image>();
+            bgImg.color = Color.white;
+
+            var outline = go.AddComponent<Outline>();
+            outline.effectColor = goldBorder;
+            outline.effectDistance = new Vector2(2f, -2f);
+
+            var btn = go.AddComponent<Button>();
+            btn.targetGraphic = bgImg;
+            var colors = btn.colors;
+            colors.normalColor = new Color(0.06f, 0.045f, 0.08f, 0.78f);
+            colors.highlightedColor = new Color(0.16f, 0.12f, 0.20f, 0.94f);
+            colors.selectedColor = new Color(0.16f, 0.12f, 0.20f, 0.94f);
+            colors.pressedColor = new Color(0.04f, 0.03f, 0.06f, 0.96f);
+            colors.colorMultiplier = 1f;
+            colors.fadeDuration = 0.08f;
+            btn.colors = colors;
+
+            var iconGo = CreateUIObject("PauseIcon", go.transform);
+            var iconRt = iconGo.GetComponent<RectTransform>();
+            iconRt.anchorMin = new Vector2(0.5f, 0.5f);
+            iconRt.anchorMax = new Vector2(0.5f, 0.5f);
+            iconRt.pivot = new Vector2(0.5f, 0.5f);
+            iconRt.anchoredPosition = new Vector2(0f, 4f);
+            iconRt.sizeDelta = new Vector2(36f, 36f);
+
+            if (pauseIconSprite != null)
+            {
+                var iconImg = iconGo.AddComponent<Image>();
+                iconImg.sprite = pauseIconSprite;
+                iconImg.preserveAspect = true;
+                iconImg.color = Color.white;
+                iconImg.raycastTarget = false;
+                var shadow = iconGo.AddComponent<Shadow>();
+                shadow.effectColor = new Color(0f, 0f, 0f, 0.85f);
+                shadow.effectDistance = new Vector2(1.5f, -1.5f);
+            }
+            else
+            {
+                var fallbackTxt = iconGo.AddComponent<Text>();
+                fallbackTxt.font = uiFont;
+                fallbackTxt.text = "II";
+                fallbackTxt.fontSize = 26;
+                fallbackTxt.fontStyle = FontStyle.Bold;
+                fallbackTxt.color = new Color(0.97f, 0.92f, 0.78f, 1f);
+                fallbackTxt.alignment = TextAnchor.MiddleCenter;
+                fallbackTxt.raycastTarget = false;
+            }
+
+            var hintGo = CreateUIObject("PauseEscHint", go.transform);
+            var hintRt = hintGo.GetComponent<RectTransform>();
+            hintRt.anchorMin = new Vector2(0f, 0f);
+            hintRt.anchorMax = new Vector2(1f, 0f);
+            hintRt.pivot = new Vector2(0.5f, 0f);
+            hintRt.anchoredPosition = new Vector2(0f, 4f);
+            hintRt.sizeDelta = new Vector2(0f, 18f);
+
+            var hintTxt = hintGo.AddComponent<Text>();
+            hintTxt.font = uiFont;
+            hintTxt.text = "ESC";
+            hintTxt.fontSize = 13;
+            hintTxt.fontStyle = FontStyle.Bold;
+            hintTxt.color = new Color(0.92f, 0.82f, 0.56f, 0.95f);
+            hintTxt.alignment = TextAnchor.MiddleCenter;
+            hintTxt.raycastTarget = false;
+            AddTextOutlineAndShadow(hintGo);
+
+            return btn;
+        }
+
+        private static GameObject CreatePauseModal(
+            Transform parent,
+            Font uiFont,
+            Sprite pauseIconSprite,
+            Sprite resumeBtnSprite,
+            Sprite restartBtnSprite,
+            Sprite mainMenuBtnSprite,
+            out Button resumeBtn,
+            out Button restartBtn,
+            out Button mainMenuBtn)
+        {
+            Color goldAccent = new Color(0.84f, 0.66f, 0.32f, 0.96f);
+
+            var pauseGo = CreateUIObject("PausePanel", parent);
+            StretchFull(pauseGo);
+            var backdrop = pauseGo.AddComponent<Image>();
+            backdrop.color = new Color(0.015f, 0.012f, 0.025f, 0.76f);
+
+            var cardGo = CreateUIObject("PauseCard", pauseGo.transform);
+            var cardRt = cardGo.GetComponent<RectTransform>();
+            cardRt.anchorMin = new Vector2(0.5f, 0.5f);
+            cardRt.anchorMax = new Vector2(0.5f, 0.5f);
+            cardRt.pivot = new Vector2(0.5f, 0.5f);
+            cardRt.anchoredPosition = Vector2.zero;
+            cardRt.sizeDelta = new Vector2(480f, 452f);
+
+            var cardImg = cardGo.AddComponent<Image>();
+            cardImg.color = new Color(0.085f, 0.068f, 0.115f, 0.98f);
+            var cardOutline = cardGo.AddComponent<Outline>();
+            cardOutline.effectColor = goldAccent;
+            cardOutline.effectDistance = new Vector2(3f, -3f);
+
+            var innerFrameGo = CreateUIObject("InnerFrame", cardGo.transform);
+            var innerRt = innerFrameGo.GetComponent<RectTransform>();
+            innerRt.anchorMin = Vector2.zero;
+            innerRt.anchorMax = Vector2.one;
+            innerRt.offsetMin = new Vector2(10f, 10f);
+            innerRt.offsetMax = new Vector2(-10f, -10f);
+            var innerImg = innerFrameGo.AddComponent<Image>();
+            innerImg.color = new Color(0.11f, 0.09f, 0.14f, 0.85f);
+            innerImg.raycastTarget = false;
+            var innerOutline = innerFrameGo.AddComponent<Outline>();
+            innerOutline.effectColor = new Color(0.58f, 0.45f, 0.22f, 0.65f);
+            innerOutline.effectDistance = new Vector2(1.5f, -1.5f);
+
+            var headerBandGo = CreateUIObject("PauseHeaderBand", cardGo.transform);
+            var bandRt = headerBandGo.GetComponent<RectTransform>();
+            bandRt.anchorMin = new Vector2(0f, 1f);
+            bandRt.anchorMax = new Vector2(1f, 1f);
+            bandRt.pivot = new Vector2(0.5f, 1f);
+            bandRt.anchoredPosition = new Vector2(0f, -12f);
+            bandRt.sizeDelta = new Vector2(-24f, 96f);
+            var bandImg = headerBandGo.AddComponent<Image>();
+            bandImg.color = new Color(0.045f, 0.04f, 0.06f, 0.96f);
+            bandImg.raycastTarget = false;
+
+            CreateCornerStud(cardGo.transform, new Vector2(0f, 1f), new Vector2(14f, -14f), goldAccent);
+            CreateCornerStud(cardGo.transform, new Vector2(1f, 1f), new Vector2(-14f, -14f), goldAccent);
+            CreateCornerStud(cardGo.transform, new Vector2(0f, 0f), new Vector2(14f, 14f), goldAccent);
+            CreateCornerStud(cardGo.transform, new Vector2(1f, 0f), new Vector2(-14f, 14f), goldAccent);
+
+            if (pauseIconSprite != null)
+            {
+                var hIconGo = CreateUIObject("PauseHeaderIcon", headerBandGo.transform);
+                var hiRt = hIconGo.GetComponent<RectTransform>();
+                hiRt.anchorMin = new Vector2(0.5f, 0.5f);
+                hiRt.anchorMax = new Vector2(0.5f, 0.5f);
+                hiRt.pivot = new Vector2(0.5f, 0.5f);
+                hiRt.anchoredPosition = new Vector2(-104f, 0f);
+                hiRt.sizeDelta = new Vector2(34f, 34f);
+
+                var hIconImg = hIconGo.AddComponent<Image>();
+                hIconImg.sprite = pauseIconSprite;
+                hIconImg.preserveAspect = true;
+                hIconImg.color = new Color(0.98f, 0.88f, 0.58f, 1f);
+                hIconImg.raycastTarget = false;
+            }
+
+            var pTitleGo = CreateUIObject("PauseTitle", headerBandGo.transform);
+            var pTitleRt = pTitleGo.GetComponent<RectTransform>();
+            pTitleRt.anchorMin = new Vector2(0.5f, 0.5f);
+            pTitleRt.anchorMax = new Vector2(0.5f, 0.5f);
+            pTitleRt.pivot = new Vector2(0.5f, 0.5f);
+            pTitleRt.anchoredPosition = pauseIconSprite != null ? new Vector2(20f, 0f) : Vector2.zero;
+            pTitleRt.sizeDelta = new Vector2(240f, 60f);
+            var pTitleTxt = pTitleGo.AddComponent<Text>();
+            pTitleTxt.font = uiFont;
+            pTitleTxt.text = "PAUSED";
+            pTitleTxt.fontSize = 40;
+            pTitleTxt.fontStyle = FontStyle.Bold;
+            pTitleTxt.color = new Color(0.98f, 0.86f, 0.52f, 1f);
+            pTitleTxt.alignment = TextAnchor.MiddleCenter;
+            pTitleTxt.raycastTarget = false;
+            AddTextOutlineAndShadow(pTitleGo);
+
+            var dividerGo = CreateUIObject("HeaderDivider", cardGo.transform);
+            var divRt = dividerGo.GetComponent<RectTransform>();
+            divRt.anchorMin = new Vector2(0.5f, 1f);
+            divRt.anchorMax = new Vector2(0.5f, 1f);
+            divRt.pivot = new Vector2(0.5f, 1f);
+            divRt.anchoredPosition = new Vector2(0f, -112f);
+            divRt.sizeDelta = new Vector2(420f, 2f);
+            var divImg = dividerGo.AddComponent<Image>();
+            divImg.color = new Color(0.84f, 0.66f, 0.32f, 0.82f);
+            divImg.raycastTarget = false;
+
+            var subGo = CreateUIObject("PauseSubtitle", cardGo.transform);
+            var subRt = subGo.GetComponent<RectTransform>();
+            subRt.anchorMin = new Vector2(0f, 1f);
+            subRt.anchorMax = new Vector2(1f, 1f);
+            subRt.pivot = new Vector2(0.5f, 1f);
+            subRt.anchoredPosition = new Vector2(0f, -124f);
+            subRt.sizeDelta = new Vector2(-48f, 34f);
+            var subTxt = subGo.AddComponent<Text>();
+            subTxt.font = uiFont;
+            subTxt.text = "Permainan dijeda — Tekan ESC untuk lanjut";
+            subTxt.fontSize = 18;
+            subTxt.color = new Color(0.88f, 0.86f, 0.82f, 1f);
+            subTxt.alignment = TextAnchor.MiddleCenter;
+            subTxt.raycastTarget = false;
+            AddTextOutlineAndShadow(subGo);
+
+            resumeBtn = resumeBtnSprite != null
+                ? CreateSpriteActionButton("ResumeButton", cardGo.transform, resumeBtnSprite, new Vector2(0f, 14f), new Vector2(250f, 75f))
+                : CreateActionButton("ResumeButton", cardGo.transform, uiFont, "RESUME",
+                    new Vector2(0f, 14f), new Color(0.45f, 0.14f, 0.14f, 1f), new Color(0.88f, 0.68f, 0.34f, 1f));
+            restartBtn = restartBtnSprite != null
+                ? CreateSpriteActionButton("PauseRestartButton", cardGo.transform, restartBtnSprite, new Vector2(0f, -73f), new Vector2(250f, 75f))
+                : CreateActionButton("PauseRestartButton", cardGo.transform, uiFont, "RESTART",
+                    new Vector2(0f, -73f), new Color(0.18f, 0.14f, 0.24f, 1f), new Color(0.76f, 0.60f, 0.32f, 1f));
+            mainMenuBtn = mainMenuBtnSprite != null
+                ? CreateSpriteActionButton("PauseMainMenuButton", cardGo.transform, mainMenuBtnSprite, new Vector2(0f, -160f), new Vector2(250f, 75f))
+                : CreateActionButton("PauseMainMenuButton", cardGo.transform, uiFont, "MAIN MENU",
+                    new Vector2(0f, -160f), new Color(0.14f, 0.12f, 0.19f, 1f), new Color(0.62f, 0.52f, 0.32f, 1f));
+
+            return pauseGo;
         }
 
         private static GameObject CreateUIObject(string name, Transform parent)
