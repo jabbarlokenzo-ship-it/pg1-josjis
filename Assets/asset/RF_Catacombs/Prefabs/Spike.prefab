@@ -177,3 +177,6 @@ MonoBehaviour:
   damage: 1
   returnToSafePosition: 0
   respectInvulnerability: 1
+  spikeAnimationSpeed: 0.42
+  onlyDamageWhenExtended: 1
+  minHazardousSpikeFrame: 3

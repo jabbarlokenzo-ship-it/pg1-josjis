@@ -56,6 +56,8 @@ namespace RFCatacombs.Editor
 
             if (File.Exists(MainTilesetPng) && (!File.Exists(ScenePath) || NeedsExpandedRebuild()))
                 BuildAll();
+            else if (File.Exists(MainTilesetPng) && NeedsSolidPropColliderSync())
+                SyncSolidPropColliders();
         }
 
         private static bool NeedsExpandedRebuild()
@@ -66,6 +68,118 @@ namespace RFCatacombs.Editor
                 || !content.Contains("Zone_North_Apex")
                 || !content.Contains("m_GeometryType: 1")
                 || !content.Contains("CleanArchitecture_v1");
+        }
+
+        private static bool NeedsSolidPropColliderSync()
+        {
+            if (!HasSolidBoxCollider($"{PrefabsPath}/CandleA.prefab"))
+                return true;
+            if (!HasSolidBoxCollider($"{PrefabsPath}/CandleB.prefab"))
+                return true;
+            if (!HasSolidBoxCollider($"{PrefabsPath}/Pot_Brown_Lg_Broken.prefab"))
+                return true;
+
+            var sarco = AssetDatabase.LoadAssetAtPath<GameObject>($"{PrefabsPath}/Sarcophagus_V_Intact.prefab");
+            var sarcoCol = sarco != null ? sarco.GetComponent<BoxCollider2D>() : null;
+            if (sarcoCol == null || sarcoCol.isTrigger || sarcoCol.size.y < 1.5f)
+                return true;
+
+            return false;
+        }
+
+        private static bool HasSolidBoxCollider(string prefabPath)
+        {
+            if (!File.Exists(prefabPath))
+                return true;
+
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+            if (prefab == null)
+                return true;
+
+            var col = prefab.GetComponent<BoxCollider2D>();
+            return col != null && !col.isTrigger;
+        }
+
+        [MenuItem("Tools/RF Catacombs/Sync Solid Prop Colliders")]
+        public static void SyncSolidPropColliders()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogWarning("[RF Catacombs] Exit Play Mode before syncing prop colliders.");
+                return;
+            }
+
+            SetAnimatedPrefabSolidCollider($"{PrefabsPath}/CandleA.prefab", new Vector2(0.45f, 0.36f), new Vector2(0f, 0.18f));
+            SetAnimatedPrefabSolidCollider($"{PrefabsPath}/CandleB.prefab", new Vector2(0.75f, 0.40f), new Vector2(0f, 0.20f));
+
+            string[] solidStaticToSync =
+            {
+                "Sarcophagus_H_Intact", "Sarcophagus_H_Cracked", "Sarcophagus_H_Open",
+                "Sarcophagus_H_MossIntact", "Sarcophagus_H_MossCrack", "Sarcophagus_H_MossOpen",
+                "Sarcophagus_V_Intact", "Sarcophagus_V_Cracked", "Sarcophagus_V_Open",
+                "Pot_Brown_XL_Broken", "Pot_Brown_Lg_Broken", "Pot_Brown_Md_Broken",
+                "Pot_Green_XL_Broken", "Pot_Green_Lg_Broken", "Pot_Green_Md_Broken"
+            };
+
+            foreach (string propName in solidStaticToSync)
+                EnsureStaticPrefabSolidCollider($"{PrefabsPath}/{propName}.prefab", propName);
+
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+            Debug.Log("[RF Catacombs] Synced solid BoxCollider2D on CandleA, CandleB, broken pots, and sarcophagi.");
+        }
+
+        private static void SetAnimatedPrefabSolidCollider(string prefabPath, Vector2 size, Vector2 offset)
+        {
+            if (!File.Exists(prefabPath))
+                return;
+
+            GameObject root = PrefabUtility.LoadPrefabContents(prefabPath);
+            if (root == null)
+                return;
+
+            try
+            {
+                var col = root.GetComponent<BoxCollider2D>();
+                if (col == null)
+                    col = root.AddComponent<BoxCollider2D>();
+                col.isTrigger = false;
+                col.size = size;
+                col.offset = offset;
+                PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        private static void EnsureStaticPrefabSolidCollider(string prefabPath, string propName)
+        {
+            if (!File.Exists(prefabPath))
+                return;
+
+            GameObject root = PrefabUtility.LoadPrefabContents(prefabPath);
+            if (root == null)
+                return;
+
+            try
+            {
+                var sr = root.GetComponent<SpriteRenderer>();
+                if (sr != null && sr.sprite != null)
+                {
+                    var col = root.GetComponent<BoxCollider2D>();
+                    if (col == null)
+                        col = root.AddComponent<BoxCollider2D>();
+                    col.isTrigger = false;
+                    ApplyStaticPropColliderBounds(col, propName, sr.sprite.bounds);
+                    PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+                }
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
         }
 
         [MenuItem("Tools/RF Catacombs/Build Everything")]
@@ -511,12 +625,14 @@ namespace RFCatacombs.Editor
             prefabs["CandleA"] = CreateAnimatedPrefab("CandleA",
                 AssetDatabase.LoadAssetAtPath<Sprite>($"{SpritesPath}/Animated/CandleA/candleA_01.png"),
                 $"{AnimsPath}/CandleA.controller", 4,
-                addLight: true, lightColor: new Color(1f, 0.72f, 0.35f), innerR: 0.15f, outerR: 2.4f, intensity: 0.95f, lightOffsetY: 0.5f);
+                addLight: true, lightColor: new Color(1f, 0.72f, 0.35f), innerR: 0.15f, outerR: 2.4f, intensity: 0.95f, lightOffsetY: 0.5f,
+                addTriggerCollider: false, addSolidCollider: true, solidSize: new Vector2(0.45f, 0.36f), solidOffset: new Vector2(0f, 0.18f));
 
             prefabs["CandleB"] = CreateAnimatedPrefab("CandleB",
                 AssetDatabase.LoadAssetAtPath<Sprite>($"{SpritesPath}/Animated/CandleB/candleB_01.png"),
                 $"{AnimsPath}/CandleB.controller", 4,
-                addLight: true, lightColor: new Color(1f, 0.72f, 0.35f), innerR: 0.2f, outerR: 2.8f, intensity: 1.05f, lightOffsetY: 0.5f);
+                addLight: true, lightColor: new Color(1f, 0.72f, 0.35f), innerR: 0.2f, outerR: 2.8f, intensity: 1.05f, lightOffsetY: 0.5f,
+                addTriggerCollider: false, addSolidCollider: true, solidSize: new Vector2(0.75f, 0.40f), solidOffset: new Vector2(0f, 0.20f));
 
             prefabs["Spike"] = CreateAnimatedPrefab("Spike",
                 AssetDatabase.LoadAssetAtPath<Sprite>($"{SpritesPath}/Animated/Spike/spike_0.png"),
@@ -539,7 +655,9 @@ namespace RFCatacombs.Editor
                 "Sarcophagus_H_MossIntact", "Sarcophagus_H_MossCrack", "Sarcophagus_H_MossOpen",
                 "Sarcophagus_V_Intact", "Sarcophagus_V_Cracked", "Sarcophagus_V_Open",
                 "Chest_Large_Closed_A", "Chest_Large_Open_A", "Chest_Small_Closed_A", "Chest_Small_Open_A",
-                "Pot_Brown_XL", "Pot_Brown_Lg", "Pot_Brown_Md", "Pot_Green_XL", "Pot_Green_Lg", "Pot_Green_Md"
+                "Pot_Brown_XL", "Pot_Brown_Lg", "Pot_Brown_Md", "Pot_Green_XL", "Pot_Green_Lg", "Pot_Green_Md",
+                "Pot_Brown_XL_Broken", "Pot_Brown_Lg_Broken", "Pot_Brown_Md_Broken",
+                "Pot_Green_XL_Broken", "Pot_Green_Lg_Broken", "Pot_Green_Md_Broken"
             };
 
             foreach (var pName in solidProps)
@@ -552,9 +670,7 @@ namespace RFCatacombs.Editor
             string[] nonSolidProps =
             {
                 "HangingBrazier_Empty", "HangingBrazier_Lit", "Chains_Double", "Chains_Short", "Chains_Long",
-                "Bones_Pair", "Bones_Cluster", "Bones_Single", "Skull_Fragment", "Pillar_BrokenTop",
-                "Pot_Brown_XL_Broken", "Pot_Brown_Lg_Broken", "Pot_Brown_Md_Broken",
-                "Pot_Green_XL_Broken", "Pot_Green_Lg_Broken", "Pot_Green_Md_Broken"
+                "Bones_Pair", "Bones_Cluster", "Bones_Single", "Skull_Fragment", "Pillar_BrokenTop"
             };
 
             foreach (var pName in nonSolidProps)
@@ -571,7 +687,8 @@ namespace RFCatacombs.Editor
         private static GameObject CreateAnimatedPrefab(
             string name, Sprite initialSprite, string controllerPath, int sortingOrder,
             bool addLight, Color lightColor, float innerR, float outerR, float intensity, float lightOffsetY,
-            bool addTriggerCollider = false)
+            bool addTriggerCollider = false, bool addSolidCollider = false,
+            Vector2? solidSize = null, Vector2? solidOffset = null)
         {
             var go = new GameObject(name);
             var sr = go.AddComponent<SpriteRenderer>();
@@ -587,6 +704,13 @@ namespace RFCatacombs.Editor
                 col.isTrigger = true;
                 col.size = new Vector2(0.75f, 0.65f);
                 col.offset = new Vector2(0f, 0.35f);
+            }
+            else if (addSolidCollider)
+            {
+                var col = go.AddComponent<BoxCollider2D>();
+                col.isTrigger = false;
+                col.size = solidSize ?? new Vector2(0.55f, 0.38f);
+                col.offset = solidOffset ?? new Vector2(0f, 0.19f);
             }
 
             if (addLight)
@@ -609,6 +733,24 @@ namespace RFCatacombs.Editor
             return prefab;
         }
 
+        private static void ApplyStaticPropColliderBounds(BoxCollider2D col, string propName, Bounds bounds)
+        {
+            if (col == null)
+                return;
+
+            if (propName.StartsWith("Sarcophagus", StringComparison.Ordinal))
+            {
+                // Stone sarcophagi lie flat on the floor, so cover nearly the entire coffin footprint
+                col.size = new Vector2(Mathf.Max(0.5f, bounds.size.x * 0.88f), Mathf.Max(0.6f, bounds.size.y * 0.84f));
+                col.offset = new Vector2(bounds.center.x, bounds.center.y - 0.04f);
+                return;
+            }
+
+            // Keep base footprint collider neat for tall 2.5D pillars, chests, and pots
+            col.size = new Vector2(Mathf.Max(0.4f, bounds.size.x * 0.85f), Mathf.Min(bounds.size.y, 0.9f));
+            col.offset = new Vector2(bounds.center.x, bounds.min.y + col.size.y * 0.5f);
+        }
+
         private static GameObject CreateStaticPropPrefab(string name, Sprite sprite, int sortingOrder, bool addCollider, bool isLitBrazier)
         {
             var go = new GameObject(name);
@@ -619,10 +761,8 @@ namespace RFCatacombs.Editor
             if (addCollider)
             {
                 var col = go.AddComponent<BoxCollider2D>();
-                var bounds = sprite.bounds;
-                // Keep base footprint collider neat for 2.5D top-down feel
-                col.size = new Vector2(Mathf.Max(0.4f, bounds.size.x * 0.85f), Mathf.Min(bounds.size.y, 0.9f));
-                col.offset = new Vector2(bounds.center.x, bounds.min.y + col.size.y * 0.5f);
+                col.isTrigger = false;
+                ApplyStaticPropColliderBounds(col, name, sprite.bounds);
             }
 
             if (isLitBrazier)

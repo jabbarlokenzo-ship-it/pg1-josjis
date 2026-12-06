@@ -19,9 +19,14 @@ namespace RFCatacombs.UI
 
         [Header("Menu Buttons")]
         [SerializeField] private Button playButton = null;
+        [SerializeField] private Button howToPlayButton = null;
         [SerializeField] private Button settingsButton = null;
         [SerializeField] private Button creditButton = null;
         [SerializeField] private Button quitButton = null;
+
+        [Header("How To Play Modal")]
+        [SerializeField] private GameObject howToPlayPanel = null;
+        [SerializeField] private Button closeHowToPlayButton = null;
 
         [Header("Settings Modal")]
         [SerializeField] private GameObject settingsPanel = null;
@@ -37,6 +42,12 @@ namespace RFCatacombs.UI
         {
             if (playButton != null)
                 playButton.onClick.AddListener(PlayGame);
+
+            if (howToPlayButton != null)
+                howToPlayButton.onClick.AddListener(OpenHowToPlay);
+
+            if (closeHowToPlayButton != null)
+                closeHowToPlayButton.onClick.AddListener(CloseHowToPlay);
 
             if (settingsButton != null)
                 settingsButton.onClick.AddListener(OpenSettings);
@@ -54,6 +65,9 @@ namespace RFCatacombs.UI
                 quitButton.onClick.AddListener(QuitGame);
 
             InitSettingsValues();
+
+            if (howToPlayPanel != null)
+                howToPlayPanel.SetActive(false);
 
             if (settingsPanel != null)
                 settingsPanel.SetActive(false);
@@ -87,7 +101,9 @@ namespace RFCatacombs.UI
         {
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
             {
-                if (settingsPanel != null && settingsPanel.activeSelf)
+                if (howToPlayPanel != null && howToPlayPanel.activeSelf)
+                    CloseHowToPlay();
+                else if (settingsPanel != null && settingsPanel.activeSelf)
                     CloseSettings();
                 else if (creditPanel != null && creditPanel.activeSelf)
                     CloseCredit();
@@ -97,6 +113,8 @@ namespace RFCatacombs.UI
         private void OnDestroy()
         {
             if (playButton != null) playButton.onClick.RemoveListener(PlayGame);
+            if (howToPlayButton != null) howToPlayButton.onClick.RemoveListener(OpenHowToPlay);
+            if (closeHowToPlayButton != null) closeHowToPlayButton.onClick.RemoveListener(CloseHowToPlay);
             if (settingsButton != null) settingsButton.onClick.RemoveListener(OpenSettings);
             if (closeSettingsButton != null) closeSettingsButton.onClick.RemoveListener(CloseSettings);
             if (creditButton != null) creditButton.onClick.RemoveListener(OpenCredit);
@@ -114,9 +132,24 @@ namespace RFCatacombs.UI
                 SceneManager.LoadScene(gameSceneName);
         }
 
+        /// <summary>Opens the How To Play modal.</summary>
+        public void OpenHowToPlay()
+        {
+            if (settingsPanel != null) settingsPanel.SetActive(false);
+            if (creditPanel != null) creditPanel.SetActive(false);
+            if (howToPlayPanel != null) howToPlayPanel.SetActive(true);
+        }
+
+        /// <summary>Closes the How To Play modal.</summary>
+        public void CloseHowToPlay()
+        {
+            if (howToPlayPanel != null) howToPlayPanel.SetActive(false);
+        }
+
         /// <summary>Opens the Settings modal.</summary>
         public void OpenSettings()
         {
+            if (howToPlayPanel != null) howToPlayPanel.SetActive(false);
             if (creditPanel != null) creditPanel.SetActive(false);
             if (settingsPanel != null) settingsPanel.SetActive(true);
         }
@@ -130,6 +163,7 @@ namespace RFCatacombs.UI
         /// <summary>Opens the Credit modal.</summary>
         public void OpenCredit()
         {
+            if (howToPlayPanel != null) howToPlayPanel.SetActive(false);
             if (settingsPanel != null) settingsPanel.SetActive(false);
             if (creditPanel != null) creditPanel.SetActive(true);
         }

@@ -130,7 +130,7 @@ namespace RFCatacombs.UI
             StretchFull(panelRoot);
 
             var backdrop = panelRoot.AddComponent<Image>();
-            backdrop.color = new Color(0.01f, 0.01f, 0.02f, 0.72f);
+            backdrop.color = new Color(0.015f, 0.015f, 0.025f, 0.74f);
 
             var cardGo = new GameObject("VictoryCard", typeof(RectTransform));
             cardGo.transform.SetParent(panelRoot.transform, false);
@@ -139,25 +139,60 @@ namespace RFCatacombs.UI
             cardRt.anchorMax = new Vector2(0.5f, 0.5f);
             cardRt.pivot = new Vector2(0.5f, 0.5f);
             cardRt.anchoredPosition = Vector2.zero;
-            cardRt.sizeDelta = new Vector2(480f, 340f);
+            cardRt.sizeDelta = new Vector2(500f, 380f);
 
             var cardImg = cardGo.AddComponent<Image>();
-            cardImg.color = new Color(0f, 0f, 0f, 0.96f);
+            cardImg.color = new Color(0.085f, 0.068f, 0.115f, 0.98f);
 
             var cardOutline = cardGo.AddComponent<Outline>();
             cardOutline.effectColor = new Color(0.88f, 0.68f, 0.30f, 0.95f);
-            cardOutline.effectDistance = new Vector2(2.5f, -2.5f);
+            cardOutline.effectDistance = new Vector2(3f, -3f);
+
+            // Inner beveled border frame
+            var innerFrameGo = new GameObject("InnerFrame", typeof(RectTransform));
+            innerFrameGo.transform.SetParent(cardGo.transform, false);
+            var innerRt = innerFrameGo.GetComponent<RectTransform>();
+            innerRt.anchorMin = Vector2.zero;
+            innerRt.anchorMax = Vector2.one;
+            innerRt.offsetMin = new Vector2(10f, 10f);
+            innerRt.offsetMax = new Vector2(-10f, -10f);
+            var innerImg = innerFrameGo.AddComponent<Image>();
+            innerImg.color = new Color(0.11f, 0.09f, 0.14f, 0.85f);
+            innerImg.raycastTarget = false;
+            var innerOutline = innerFrameGo.AddComponent<Outline>();
+            innerOutline.effectColor = new Color(0.58f, 0.45f, 0.22f, 0.65f);
+            innerOutline.effectDistance = new Vector2(1.5f, -1.5f);
+
+            // Recessed header plaque holding the Victory image
+            var headerBandGo = new GameObject("VictoryHeaderBand", typeof(RectTransform));
+            headerBandGo.transform.SetParent(cardGo.transform, false);
+            var bandRt = headerBandGo.GetComponent<RectTransform>();
+            bandRt.anchorMin = new Vector2(0f, 1f);
+            bandRt.anchorMax = new Vector2(1f, 1f);
+            bandRt.pivot = new Vector2(0.5f, 1f);
+            bandRt.anchoredPosition = new Vector2(0f, -12f);
+            bandRt.sizeDelta = new Vector2(-24f, 98f);
+            var bandImg = headerBandGo.AddComponent<Image>();
+            bandImg.color = new Color(0.045f, 0.04f, 0.06f, 0.96f);
+            bandImg.raycastTarget = false;
+
+            // 4 corner gold studs
+            Color goldStud = new Color(0.92f, 0.72f, 0.32f, 0.95f);
+            CreateCornerStud(cardGo.transform, new Vector2(0f, 1f), new Vector2(14f, -14f), goldStud);
+            CreateCornerStud(cardGo.transform, new Vector2(1f, 1f), new Vector2(-14f, -14f), goldStud);
+            CreateCornerStud(cardGo.transform, new Vector2(0f, 0f), new Vector2(14f, 14f), goldStud);
+            CreateCornerStud(cardGo.transform, new Vector2(1f, 0f), new Vector2(-14f, 14f), goldStud);
 
             Font uiFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 
             var titleGo = new GameObject("VictoryTitle", typeof(RectTransform));
-            titleGo.transform.SetParent(cardGo.transform, false);
+            titleGo.transform.SetParent(headerBandGo.transform, false);
             var titleRt = titleGo.GetComponent<RectTransform>();
-            titleRt.anchorMin = new Vector2(0.5f, 1f);
-            titleRt.anchorMax = new Vector2(0.5f, 1f);
-            titleRt.pivot = new Vector2(0.5f, 1f);
-            titleRt.anchoredPosition = new Vector2(0f, -18f);
-            titleRt.sizeDelta = new Vector2(340f, 68f);
+            titleRt.anchorMin = new Vector2(0.5f, 0.5f);
+            titleRt.anchorMax = new Vector2(0.5f, 0.5f);
+            titleRt.pivot = new Vector2(0.5f, 0.5f);
+            titleRt.anchoredPosition = Vector2.zero;
+            titleRt.sizeDelta = new Vector2(330f, 64f);
 
             if (youWinBannerSprite != null)
             {
@@ -166,6 +201,9 @@ namespace RFCatacombs.UI
                 titleImg.preserveAspect = true;
                 titleImg.color = Color.white;
                 titleImg.raycastTarget = false;
+                var shadow = titleGo.AddComponent<Shadow>();
+                shadow.effectColor = new Color(0f, 0f, 0f, 0.85f);
+                shadow.effectDistance = new Vector2(2f, -2f);
             }
             else
             {
@@ -180,13 +218,26 @@ namespace RFCatacombs.UI
                 AddTextOutline(titleGo);
             }
 
+            // Gold divider below header
+            var dividerGo = new GameObject("HeaderDivider", typeof(RectTransform));
+            dividerGo.transform.SetParent(cardGo.transform, false);
+            var divRt = dividerGo.GetComponent<RectTransform>();
+            divRt.anchorMin = new Vector2(0.5f, 1f);
+            divRt.anchorMax = new Vector2(0.5f, 1f);
+            divRt.pivot = new Vector2(0.5f, 1f);
+            divRt.anchoredPosition = new Vector2(0f, -112f);
+            divRt.sizeDelta = new Vector2(440f, 2f);
+            var divImg = dividerGo.AddComponent<Image>();
+            divImg.color = new Color(0.88f, 0.68f, 0.30f, 0.85f);
+            divImg.raycastTarget = false;
+
             var subGo = new GameObject("VictorySubtitle", typeof(RectTransform));
             subGo.transform.SetParent(cardGo.transform, false);
             var subRt = subGo.GetComponent<RectTransform>();
             subRt.anchorMin = new Vector2(0f, 1f);
             subRt.anchorMax = new Vector2(1f, 1f);
             subRt.pivot = new Vector2(0.5f, 1f);
-            subRt.anchoredPosition = new Vector2(0f, -94f);
+            subRt.anchoredPosition = new Vector2(0f, -124f);
             subRt.sizeDelta = new Vector2(-48f, 38f);
 
             subtitleText = subGo.AddComponent<Text>();
@@ -200,24 +251,24 @@ namespace RFCatacombs.UI
             if (playAgainSprite != null)
             {
                 CreateSpriteButton("PlayAgainButton", cardGo.transform, playAgainSprite,
-                    new Vector2(0f, -20f), new Vector2(250f, 75f), RestartFromBeginning);
+                    new Vector2(0f, -26f), new Vector2(250f, 75f), RestartFromBeginning);
             }
             else
             {
                 CreateButton("PlayAgainButton", cardGo.transform, uiFont, "PLAY AGAIN",
-                    new Vector2(0f, -20f), new Color(0.42f, 0.12f, 0.12f, 1f), new Color(0.88f, 0.68f, 0.34f, 1f),
+                    new Vector2(0f, -26f), new Color(0.42f, 0.12f, 0.12f, 1f), new Color(0.88f, 0.68f, 0.34f, 1f),
                     RestartFromBeginning);
             }
 
             if (mainMenuSprite != null)
             {
                 CreateSpriteButton("MainMenuButton", cardGo.transform, mainMenuSprite,
-                    new Vector2(0f, -104f), new Vector2(250f, 75f), ReturnToMainMenu);
+                    new Vector2(0f, -114f), new Vector2(250f, 75f), ReturnToMainMenu);
             }
             else
             {
                 CreateButton("MainMenuButton", cardGo.transform, uiFont, "MAIN MENU",
-                    new Vector2(0f, -104f), new Color(0.14f, 0.12f, 0.20f, 1f), new Color(0.62f, 0.52f, 0.32f, 1f),
+                    new Vector2(0f, -114f), new Color(0.14f, 0.12f, 0.20f, 1f), new Color(0.62f, 0.52f, 0.32f, 1f),
                     ReturnToMainMenu);
             }
         }
@@ -328,6 +379,21 @@ namespace RFCatacombs.UI
             rt.anchorMax = Vector2.one;
             rt.offsetMin = Vector2.zero;
             rt.offsetMax = Vector2.zero;
+        }
+
+        private static void CreateCornerStud(Transform parent, Vector2 anchor, Vector2 offset, Color color)
+        {
+            var go = new GameObject("CornerStud", typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = anchor;
+            rt.anchorMax = anchor;
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = offset;
+            rt.sizeDelta = new Vector2(8f, 8f);
+            var img = go.AddComponent<Image>();
+            img.color = color;
+            img.raycastTarget = false;
         }
 
         private static void AddTextOutline(GameObject go)

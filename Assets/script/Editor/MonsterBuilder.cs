@@ -28,7 +28,7 @@ namespace RFCatacombs.Editor
         private const string IdleSheet = BasePath + "/Witch_Doctor_Idle.png";
         private const string MoveSheet = BasePath + "/Witch_Doctor_Move.png";
         private const string SkillSheet = BasePath + "/Witch_Doctor_Skill.png";
-        private const string YouWinBannerPath = "Assets/asset/UI/Victory_YouWin.jpg";
+        private const string YouWinBannerPath = "Assets/asset/UI/Victory_YouWin_Cutout.png";
         private const string PlayAgainBtnPath = "Assets/asset/UI/Btn_PlayAgain.png";
         private const string MainMenuBtnPath = "Assets/asset/UI/Btn_MainMenu.png";
 
@@ -482,7 +482,7 @@ namespace RFCatacombs.Editor
             if (existingVictory != null)
                 UnityEngine.Object.DestroyImmediate(existingVictory);
 
-            Sprite youWinSpr = HealthBarBuilder.ConfigureSlicedUISprite(YouWinBannerPath, "Victory_YouWin_Compact", new Rect(76f, 211f, 482f, 95f));
+            Sprite youWinSpr = HealthBarBuilder.ConfigureSingleUISprite(YouWinBannerPath);
             Sprite playAgainSpr = HealthBarBuilder.ConfigureSlicedUISprite(PlayAgainBtnPath, "Btn_PlayAgain_Tight", new Rect(1f, 27f, 448f, 134f));
             Sprite mainMenuSpr = HealthBarBuilder.ConfigureSlicedUISprite(MainMenuBtnPath, "Btn_MainMenu_Tight", new Rect(1f, 27f, 448f, 134f));
 
